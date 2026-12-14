@@ -1,0 +1,257 @@
+(()=>{
+'use strict';
+const atlas=window.ORBIT_ATLAS_DATA;
+if(!atlas || atlas.cards.length!==9)return;
+const isEn=()=>window.atlasLanguage.current==='en';
+const tr=(fa,en)=>isEn()?en:fa;
+const translated=text=>isEn()?(window.ATLAS_EN[text]??text):text;
+const get=id=>document.getElementById(id), menu=get('atlas-menu'), pane=get('orbit-readout');
+const ring=get('orbit-dial'), hit=get('dial-capture'), dialNotches=get('dial-notches'), mark=get('dial-marker');
+const samples=[...get('orbit-samples').querySelectorAll('button')], age=get('orbit-dutch-age');
+let sample='female';
+const stop=get('orbit-stop'), vals=get('orbit-values'), guide=get('orbit-guide');
+const leavesHost=get('orbit-leaves'), caption=get('orbit-caption');
+const fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
+const en=new Intl.NumberFormat('en',{maximumFractionDigits:1,useGrouping:false});
+let idle=true,n=0, ab=0, src='ansur', idx=2, drag=null, displayedCode=null;
+const leaf=()=>atlas.cards[n].leaves[ab];
+const data=()=>leaf().sources?.[src];
+const stops=()=>leaf().kind==='quant'?data().p:leaf().kind==='age'?leaf().ages:leaf().guides.map((_,i)=>i+1);
+const wrap=(i,len)=>((i%len)+len)%len;
+function safeText(target,t){target.textContent=t}
+function xy(r,a){return [120+Math.sin(a)*r,120-Math.cos(a)*r]}
+function stroke(r1,r2,a){const p=xy(r1,a),q=xy(r2,a);return 'M'+p.map(x=>x.toFixed(3)).join(' ')+'L'+q.map(x=>x.toFixed(3)).join(' ')}
+const tau=Math.PI*2;
+get('dial-ticks').setAttribute('d',Array.from({length:365},(_,i)=>stroke(i%5===0?111.5:115,118.1,i*tau/365)).join(' '));
+get('dial-quarter').setAttribute('d',Array.from({length:4},(_,i)=>stroke(108,119.5,i*tau/4)).join(' '));
+function buttons(){
+ atlas.cards.forEach((c,i)=>{
+  const li=document.createElement('div'), b=document.createElement('button'), reveal=document.createElement('span'), name=document.createElement('span');
+  li.className='menu-entry';b.className='menu-slot';b.type='button';b.style.setProperty('--tone',c.color);
+  b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label',(i+1)+' · '+c.name);b.setAttribute('aria-pressed',String(!idle&&i===n));b.setAttribute('aria-controls','orbit-readout');
+  reveal.className='menu-reveal';reveal.setAttribute('aria-hidden','true');safeText(name,c.name);reveal.append(name);
+  b.addEventListener('click',()=>{if(!idle&&n===i){setAtlasIdle(true);return}
+   n=i;ab=0;setAtlasIdle(false);configure();});
+  li.append(reveal,b);menu.append(li);
+ });
+}
+function setAtlasIdle(next){
+ if(idle===next)return;
+ idle=next;
+ document.body.classList.toggle("orbit-idle",next);
+ pane.hidden=next;
+ ring.setAttribute('aria-hidden',String(next));
+ ring.tabIndex=next?-1:0;
+ if(next)menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+ window.dispatchEvent(new CustomEvent('atlas:idle',{detail:next}));
+}
+get('orbit-reset').addEventListener('click',()=>{
+ if(idle)window.dispatchEvent(new CustomEvent('atlas:idle',{detail:true}));
+ else setAtlasIdle(true);
+});
+document.addEventListener('keydown',e=>{
+ if(e.defaultPrevented||e.key!=='Escape'||idle)return;
+ const selected=menu.querySelector('[aria-pressed=true]');
+ setAtlasIdle(true);selected?.focus({preventScroll:true});
+});
+function translateView(){
+ pane.dir=tr('rtl','ltr');
+ get('status').dir=pane.dir;
+ if(get('status').dataset.mapError)safeText(get('status'),tr('نقشهٔ زمین بارگیری نشد.','The Earth map could not load.'));
+ for(const [i,li] of [...menu.children].entries()){
+  const name=translated(atlas.cards[i].name);
+  li.querySelector('.menu-reveal span').textContent=name;
+  li.querySelector('button').setAttribute('aria-label',(i+1)+' · '+name);
+ }
+ configure(true);
+}
+window.addEventListener('atlas:language',translateView);
+function configure(keep=false){
+ if(leaf().kind==='quant'&&!leaf().sources[src])src='ansur';
+ if(displayedCode!==leaf().code){pane.scrollTop=0;displayedCode=leaf().code;}
+ pane.style.setProperty('--reading-tone',atlas.cards[n].color);
+ safeText(get('orbit-title'),translated(leaf().name));
+ [...menu.querySelectorAll('button')].forEach((b,i)=>b.setAttribute('aria-pressed',String(!idle&&i===n)));
+ leavesHost.replaceChildren();
+ atlas.cards[n].leaves.forEach((l,i)=>{
+  const b=document.createElement('button');b.type='button';b.textContent=translated(l.name);b.setAttribute('aria-pressed',String(i===ab));
+  b.onclick=()=>{if(ab!==i){ab=i;configure();leavesHost.children[i].focus()}};leavesHost.append(b);
+ });
+ const kind=leaf().kind;
+ get('orbit-controls').hidden=kind!=='quant'||src!=='dined';
+ refreshSamples();
+ refreshCountries();
+ const k=stops().length;
+ if(!keep)idx=kind==='guide'?0:kind==='age'?Math.floor(k/2):Math.max(0,stops().indexOf(50));
+ else idx=Math.min(idx,k-1);
+ dialNotches.setAttribute('d',Array.from({length:k},(_,i)=>stroke(106.5,119.4,i*tau/k)).join(' '));
+ render(true);
+}
+function refreshSamples(){
+ const kind=leaf().kind;
+ for(const button of samples){
+  const female=button.dataset.sample==='female';
+  const label=kind==='age'?(female?tr('دختر','Girl'):tr('پسر','Boy')):(female?tr('زن','Women'):tr('مرد','Men'));
+  button.dataset.label=label;
+  button.setAttribute('aria-label',kind==='age'?(female?tr('نمونهٔ دختران','Girls’ sample'):tr('نمونهٔ پسران','Boys’ sample')):(female?tr('نمونهٔ زنان','Women’s sample'):tr('نمونهٔ مردان','Men’s sample')));
+  button.disabled=kind==='guide';
+  button.setAttribute('aria-pressed',String(kind!=='guide'&&button.dataset.sample===sample));
+ }
+}
+function addMetric(name,v,metricKey){
+ const li=document.createElement('li'), a=document.createElement('span'), b=document.createElement('strong');
+ a.textContent=name;b.textContent=v==null?'—':window.orbitUnits.format(v);li.dataset.measureKey=metricKey;li.append(a,b);vals.append(li);return {key:metricKey,name,value:b.textContent};
+}
+window.addEventListener('atlas:unit',()=>render());
+function render(full=false){
+ const l=leaf(), s=stops(), k=s.length; const label=l.kind==='quant'?tr('صدک P','Percentile P')+s[idx]:l.kind==='age'?tr('سن '+fa.format(s[idx])+' سال','Age '+s[idx]+' years'):translated(l.guides[idx][0]);
+ ring.setAttribute('aria-valuemax',String(k));ring.setAttribute('aria-valuenow',String(idx+1));ring.setAttribute('aria-valuetext',label);
+ paintPin(idx*tau/k,l.kind==='quant'?'P'+s[idx]:l.kind==='age'?s[idx]+'Y':String(idx+1).padStart(2,'0'));
+ stop.replaceChildren();const b=document.createElement('bdi');b.textContent=l.kind==='quant'?'P'+s[idx]:l.kind==='age'?en.format(s[idx])+' Y':String(idx+1).padStart(2,'0');stop.append(b,document.createTextNode(l.kind==='quant'?tr(' · صدک',' · Percentile'):l.kind==='age'?tr(' · سن',' · Age'):tr(' · راهنمای کیفی',' · Qualitative guide')));
+ const measurements=[];
+ vals.replaceChildren();guide.replaceChildren();guide.hidden=l.kind!=='guide';vals.hidden=l.kind==='guide';
+ if(l.kind==='quant'){
+  const d=data(), rows=(src==='dined'?(d.ageValues?.[age.value]??d.values):d.values)[sample];
+  d.metrics.forEach((m,i)=>measurements.push(addMetric(translated(m),rows[i][idx],window.ATLAS_EN[m]??m)));
+  safeText(caption,translated(l.note));
+ }else if(l.kind==='age'){
+  l.percent.forEach((p,j)=>measurements.push(addMetric(tr('قد · P','Stature · P')+p,l.values[sample][idx][j],'Growth P'+p)));
+  safeText(caption,translated(l.note));
+ }else{
+  const [h,body]=l.guides[idx];const a=document.createElement('p'),b=document.createElement('p');
+  a.className='orbit-guide-topic';b.className='orbit-guide-text';a.textContent=translated(h);b.textContent=translated(body);guide.append(a,b);
+  safeText(caption,tr('این برگ راهنمای کیفی است و صدک عددی ندارد.','This is a qualitative guide; no numeric percentiles apply.'));
+ }
+ typeWords(full?[get('orbit-title'),...leavesHost.children,stop,l.kind==='guide'?guide:vals,caption]:[stop,l.kind==='guide'?guide:vals]);
+ if(!idle)window.dispatchEvent(new CustomEvent('atlas:sheet',{detail:{code:l.code,kind:l.kind,guide:l.kind==='guide'?idx:null, ageIndex:l.kind==='age'?idx:null,measurements,name:translated(l.name)}}));
+}
+const typingMotion=matchMedia('(prefers-reduced-motion: reduce)');
+function typeWords(elements){
+ if(typingMotion.matches)return;
+ const words=[];
+ for(const el of elements){
+  const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode())if(walker.currentNode.data.trim())words.push(walker.currentNode);
+ }
+ const count=words.reduce((n,node)=>n+(node.data.match(/\S+/gu)?.length??0),0);
+ const step=Math.min(30,510/Math.max(1,count-1));let i=0;
+ for(const node of words){
+  const f=document.createDocumentFragment();
+  for(const token of node.data.split(/(\s+)/u)){
+   if(!token)continue;
+   if(!token.trim()){f.append(token);continue;}
+   const word=document.createElement('span');word.className='orbit-word';
+   word.style.setProperty('--word-delay',(step*i++).toFixed(1)+'ms');
+   word.textContent=token;f.append(word);
+  }
+  node.replaceWith(f);
+ }
+ const cursor=pane.querySelector('.orbit-cursor');
+ cursor.getAnimations().forEach(a=>a.cancel());
+ cursor.animate([{opacity:1},{opacity:.15,offset:.65},{opacity:.85}],{duration:Math.min(625,step*count+105),easing:'steps(4,end)'});
+}
+function set(i){if(idle)return;const next=wrap(i,stops().length);if(idx!==next){idx=next;render()}}
+function angle(e){const b=ring.getBoundingClientRect();return Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))}
+hit.addEventListener('pointerdown',e=>{
+ if(idle||e.button!==0)return;e.preventDefault();hit.setPointerCapture(e.pointerId);ring.focus({preventScroll:true});
+ const a=angle(e);drag={id:e.pointerId,startIndex:idx,last:a,sum:0,changed:false};ring.classList.add('dragging');
+});
+hit.addEventListener('pointermove',e=>{
+ if(drag?.id!==e.pointerId)return;const a=angle(e);drag.sum+=((a-drag.last+3*Math.PI)%tau)-Math.PI;drag.last=a;
+ if(Math.abs(drag.sum)>.055)drag.changed=true;
+ if(drag.changed)set(drag.startIndex+Math.round(drag.sum/tau*stops().length));
+});
+function end(e){if(drag?.id!==e.pointerId)return;if(e.type==='pointerup'&&!drag.changed)set(Math.round(angle(e)/tau*stops().length));drag=null;ring.classList.remove('dragging')}
+['pointerup','pointercancel','lostpointercapture'].forEach(x=>hit.addEventListener(x,end));
+hit.addEventListener('wheel',e=>{e.preventDefault();if(!e.deltaY)return;const now=Date.now();if(now-(hit.lastStep||0)<150)return;hit.lastStep=now;set(idx+(e.deltaY>0?1:-1))},{passive:false});
+ring.addEventListener('keydown',e=>{
+ const delta={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1};
+ if(delta[e.key]){e.preventDefault();set(idx+delta[e.key]);}
+ else if(['Home','End','Enter',' '].includes(e.key)){e.preventDefault();set(e.key==='Home'?0:e.key==='End'?stops().length-1:idx);}
+});
+
+function paintPin(a,label){
+ const p=xy(121,a), t=xy(134,a), right=Math.sin(a)>=0;
+ mark.setAttribute('d',stroke(104,121,a));
+ const line=get('dial-pin-line'), dot=get('dial-pin-dot'), box=get('dial-pin-box'), txt=get('dial-pin-value');
+ const off=right?4:-4, ex=t[0]+off, ey=t[1];
+ line.setAttribute('d','M'+p.map(x=>x.toFixed(2)).join(' ')+'L'+t.map(x=>x.toFixed(2)).join(' ')+'L'+ex.toFixed(2)+' '+ey.toFixed(2));
+ dot.setAttribute('cx',p[0].toFixed(2));dot.setAttribute('cy',p[1].toFixed(2));
+ box.setAttribute('x',(right?ex:ex-31).toFixed(2));box.setAttribute('y',(ey-7.5).toFixed(2));
+ txt.setAttribute('x',(ex+(right?15.5:-15.5)).toFixed(2));txt.setAttribute('y',ey.toFixed(2));txt.textContent=label;
+}
+const countries=[
+ {code:'US',data:'ansur',name:'آمریکا',en:'United States',lat:39,lon:-98},
+ {code:'NL',data:'dined',name:'هلند',en:'Netherlands',lat:52.14,lon:5.29},
+ {code:'DE',data:'baua',name:'آلمان',en:'Germany',lat:51.05,lon:10.28},
+ {code:'IR',data:'iran',name:'ایران',en:'Iran',lat:32.35,lon:54.31},
+ {code:'JP',data:'aist',name:'ژاپن',en:'Japan',lat:35.68,lon:139.69}
+];
+const geo=get('geo-layer'), wires=get('geo-wires'), xmlns='http://www.w3.org/2000/svg';
+const rad=Math.PI/180;
+let globeView=window.readAtlasGlobeView();
+function canSelect(c){return leaf().kind==='quant'?Object.hasOwn(leaf().sources,c.data):leaf().kind==='age'&&c.data==='ansur'}
+function nameCountry(c){
+ if(leaf().kind==='age'&&c.data==='ansur')return tr('آمریکا · CDC','United States · CDC');
+ return tr(c.name,c.en)+(canSelect(c)?' · '+(c.data==='iran'?tr('صارمی و کاظم‌حقیقی','Saremi and Kazemhaghighi'):atlas.sources[c.data][0].split(' · ')[0]):tr(' · برای این برگ داده ندارد',' · No data for this sheet'));
+}
+function initCountries(){
+ for(const c of countries){
+  c.line=document.createElementNS(xmlns,'path');c.line.setAttribute('class','geo-line');
+  c.dot=document.createElementNS(xmlns,'circle');c.dot.setAttribute('r','1.45');c.dot.setAttribute('class','geo-dot');
+  wires.append(c.line,c.dot);
+  c.btn=document.createElement('button');c.btn.type='button';c.btn.className='geo-btn';c.btn.dataset.country=c.code;
+  c.btn.textContent=c.code;c.tip=document.createElement('span');c.tip.className='geo-caption';c.tip.setAttribute('aria-hidden','true');c.btn.append(c.tip);
+  c.btn.addEventListener('pointerdown',e=>e.stopPropagation());
+  c.btn.addEventListener('click',e=>{
+   e.stopPropagation();if(idle||!canSelect(c))return;
+   if(leaf().kind==='quant'){
+    const last=stops()[idx];src=c.data;const i=stops().indexOf(last);
+    idx=i<0?Math.floor(stops().length/2):i;configure(true);
+   }
+  });
+  geo.append(c.btn);
+ }
+}
+function refreshCountries(){
+ const color=atlas.cards[n].color;
+ geo.style.setProperty('--geo-accent',color);ring.style.setProperty('--dial-accent',color);
+ for(const c of countries){
+  const can=canSelect(c), active=can&&(leaf().kind==='age'?c.data==='ansur':src===c.data);
+  c.btn.setAttribute('aria-disabled',String(!can));c.btn.setAttribute('aria-pressed',String(active));
+  const n=nameCountry(c);c.btn.setAttribute('aria-label',n);c.tip.textContent=n;
+  c.dot.style.opacity=can?(active?'1':'.83'):'.36';c.line.style.opacity=can?'1':'.40';
+ }
+ placeCountries();
+}
+function placeCountries(){
+ const {longitude,tilt}=globeView, cos=Math.cos(tilt), sin=Math.sin(tilt);
+ const dim=geo.getBoundingClientRect().width||170, gap=100*23/dim, displacement=100*12/dim;
+ for(const c of countries){
+  const delta=c.lon*rad-longitude,lat=c.lat*rad;
+  const east=Math.cos(lat)*Math.sin(delta),north=Math.sin(lat),z=Math.cos(lat)*Math.cos(delta);
+  c.visible=z>.10;
+  c.x=50+50*(east*cos+north*sin);c.y=50+50*(east*sin-north*cos);
+  c.bx=c.x;c.by=c.y;
+ }
+ const eu=countries.filter(c=>c.visible&&['NL','DE'].includes(c.code));
+ if(eu.length===2&&Math.hypot(eu[0].x-eu[1].x,eu[0].y-eu[1].y)<gap){
+  const [l,r]=[...eu].sort((a,b)=>a.x-b.x);
+  l.bx-=displacement;r.bx+=displacement;l.by-=displacement*.45;r.by-=displacement*.45;
+ }
+ for(const c of countries){
+  c.btn.hidden=!c.visible;c.dot.style.display=c.visible?'':'none';c.line.style.display=c.visible?'':'none';
+  if(!c.visible)continue;
+  c.btn.style.left=c.bx.toFixed(3)+'%';c.btn.style.top=c.by.toFixed(3)+'%';
+  c.dot.setAttribute('cx',c.x.toFixed(3));c.dot.setAttribute('cy',c.y.toFixed(3));
+  c.line.setAttribute('d','M'+c.x.toFixed(3)+' '+c.y.toFixed(3)+'L'+c.bx.toFixed(3)+' '+c.by.toFixed(3));
+ }
+}
+window.addEventListener('atlas:globe-view',e=>{globeView=e.detail;placeCountries()});
+new ResizeObserver(placeCountries).observe(geo);
+for(const button of samples)button.onclick=()=>{
+ if(sample!==button.dataset.sample){sample=button.dataset.sample;refreshSamples();render();}
+};
+age.onchange=()=>render();
+initCountries();buttons();ring.setAttribute('aria-hidden','true');ring.tabIndex=-1;if(isEn())translateView();else configure();
+})();

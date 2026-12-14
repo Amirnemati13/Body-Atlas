@@ -1,0 +1,230 @@
+@font-face{font-family:Orbit Interface;src:url('./oxanium.ttf') format('truetype');font-weight:200 800;font-display:swap}
+@font-face{font-family:Atlas Interface;src:url('./changa.ttf') format('truetype');font-weight:200 800;font-display:swap}
+html,body{font-family:"Orbit Interface","Atlas Interface",Tahoma,system-ui,sans-serif}
+.mat-number{font-size:.30px}
+.mat-number,.fib-proportion{font-family:"Orbit Interface",ui-monospace,monospace;letter-spacing:.025em}
+#status{font-family:"Atlas Interface",Tahoma,sans-serif}
+.side-menu{z-index:5}
+.menu-slots{gap:9px;direction:ltr}
+.menu-entry{position:relative;width:44px;height:44px}
+.menu-slot{position:relative;z-index:1;padding:0;color:var(--tone);border-color:color-mix(in srgb,var(--tone) 54%,#24252b);font:600 14px/1 "Orbit Interface",monospace;letter-spacing:.06em;cursor:pointer;transition:color .22s,border-color .22s,background-color .22s}
+.menu-slot[aria-pressed="true"]{border-style:solid;border-color:var(--tone);background:color-mix(in srgb,var(--tone) 11%,#0c0d10)}
+.menu-slot:focus-visible,.orbit-readout button:focus-visible,.orbit-readout select:focus-visible{outline:1px solid #67cbc1;outline-offset:3px}
+.menu-reveal{position:absolute;right:100%;top:0;width:max-content;max-width:min(285px,55vw);height:44px;padding-right:7px;overflow:hidden;pointer-events:none;visibility:hidden;transition:visibility 0s linear .33s}
+.menu-reveal span{display:flex;align-items:center;justify-content:flex-start;direction:rtl;white-space:nowrap;height:100%;padding:0 12px;background:#0c0807;border:1px solid #f0422366;border-right:2px solid #f04223;border-radius:5px;color:#f46b4e;font:500 16px/1.2 "Atlas Interface",Tahoma,sans-serif;transform:translateX(104%);opacity:0;transition:transform .34s cubic-bezier(.22,.72,.2,1),opacity .18s}
+.menu-entry:hover .menu-reveal,.menu-entry:focus-within .menu-reveal{visibility:visible;transition-delay:0s}
+.menu-entry:hover .menu-reveal span,.menu-entry:focus-within .menu-reveal span{transform:translateX(0);opacity:1}
+/* Stay below the dial and inside the second square and the radius-13 arc. */
+.orbit-readout{position:absolute;z-index:3;left:14.26470588%;top:45.47619048%;width:22.94117647%;height:40%;overflow:auto;overscroll-behavior:contain;padding:clamp(6px,.85vw,12px);color:#e2e7eb;direction:rtl;font:400 12px/1.55 "Atlas Interface",Tahoma,sans-serif;overflow-wrap:anywhere;scrollbar-width:thin;scrollbar-color:transparent transparent;text-shadow:0 1px 3px #000,0 0 7px #000;background:radial-gradient(ellipse 65% 62% at 50% 49%,#10171cc4 0%,#0d1519a8 30%,#080f1466 58%,#080f1428 77%,transparent 100%)}
+.orbit-readout:hover,.orbit-readout:focus-within{scrollbar-color:#46545970 transparent}
+.orbit-samples{position:absolute;inset:0;z-index:3;pointer-events:none}
+/* Stars centered on half-unit grid intersections, with a soft, borderless halo. */
+.orbit-sample{position:absolute;transform:translate(-50%,-50%);width:32px;height:32px;padding:0;border:0;border-radius:2px;--star-halo:#c1dfef46;background:radial-gradient(circle 11px at center,var(--star-halo),transparent 100%),radial-gradient(circle 16px at center,#0c151bdf 0%,#090f1480 54%,transparent 100%);color:#e0ebf0;pointer-events:auto;cursor:pointer}
+.orbit-sample[data-sample=female]{left:13.23529412%;top:14.28571429%}
+.orbit-sample[data-sample=male]{left:10.29411765%;top:23.80952381%}
+.orbit-sample::before{content:"";position:absolute;width:7px;height:7px;top:50%;left:50%;transform:translate(-50%,-50%);background:currentColor;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%)}
+.orbit-sample::after{content:attr(data-label);display:none;position:absolute;z-index:1;top:7px;left:calc(100% - 2px);white-space:nowrap;padding:1px 5px;border:1px solid #354048;background:#0c1114;color:#dcf3ef;font:500 10px/1.5 "Orbit Interface","Atlas Interface",Tahoma,sans-serif}
+.orbit-sample[aria-pressed=true]{color:#92ebdf;--star-halo:#67cbc174}
+.orbit-sample:not(:disabled):is(:hover,:focus-visible){--star-halo:#9cded383}
+.orbit-sample:not(:disabled):hover::after,.orbit-sample:focus-visible::after{display:block}
+.orbit-sample:disabled{opacity:.38;cursor:default}
+.orbit-sample:focus-visible{outline:1px solid #67cbc1;outline-offset:0}
+.orbit-word{animation:word-write 85ms steps(2,end) both;animation-delay:var(--word-delay,0ms)}
+@keyframes word-write{0%{opacity:0}55%{opacity:.65;text-shadow:0 0 5px #67cbc1}100%{opacity:1;text-shadow:none}}
+.orbit-cursor{flex:none;width:5px;height:9px;background:#67cbc1;box-shadow:0 0 5px #67cbc167;opacity:.85}
+@media(prefers-reduced-motion:reduce){.orbit-word{animation:none}}
+.orbit-readout header{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.orbit-readout h2{font-size:14px;font-weight:550;line-height:1.55;margin:0;color:#ececed}
+.orbit-readout button,.orbit-readout select{font:inherit;color:inherit;background:transparent;border:none;border-radius:0;padding:2px 4px;text-shadow:inherit}.orbit-readout select option{background:#12171b;color:#e2e7eb}
+.orbit-readout button{cursor:pointer;min-height:26px}
+.orbit-leaves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin:5px 0}
+.orbit-leaves button{font-size:10.5px;line-height:1.5;text-align:start;min-height:25px}
+.orbit-leaves button[aria-pressed=true]{color:#fff;text-decoration:underline;text-decoration-color:var(--reading-tone);text-underline-offset:4px}.orbit-leaves button:hover{color:#fff}
+.orbit-source-control{margin:7px 0;display:grid;gap:5px;font-size:12px}
+.orbit-source-control[hidden]{display:none}
+.orbit-source-control label{display:grid;grid-template-columns:63px minmax(0,1fr);align-items:center;gap:5px}
+.orbit-source-control label[hidden]{display:none}
+.orbit-source-control select{width:100%;text-overflow:ellipsis}
+.orbit-stop{color:#67cbc1;padding:3px 0;font-weight:500}
+.orbit-stop bdi,.orbit-values strong{font-family:"Orbit Interface",monospace;font-variant-numeric:tabular-nums}
+.orbit-values{margin:3px 0 0;padding:0;list-style:none}
+.orbit-values li{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:2px 0;font-size:12px}
+.orbit-values strong{white-space:nowrap;font-size:11.5px;color:#f0f0f0;font-weight:560;direction:ltr}
+.orbit-readout small{display:block;color:#a2a6aa;margin-top:6px;font:400 10.5px/1.55 "Atlas Interface",Tahoma,sans-serif}
+.orbit-guide-topic{margin:8px 0 1px;color:#e8ede8;font-weight:600}
+.orbit-guide-text{margin:0;color:#c9cbd0}
+.dial-ring{position:absolute;z-index:1;left:30.347641328%;top:25.324752626%;width:18.105882353%;aspect-ratio:1;transform:translate(-50%,-50%);overflow:visible;pointer-events:none;touch-action:none;outline:none}
+.dial-ring:focus-visible .dial-edge,.dial-ring:hover .dial-edge{stroke:#67cbc1;stroke-opacity:.7}
+.dial-capture{fill:transparent;pointer-events:fill;cursor:grab;touch-action:none}
+.dial-ring.dragging .dial-capture{cursor:grabbing}
+.dial-edge{fill:none;stroke:#9aa1ab;stroke-opacity:.44;stroke-width:.52;vector-effect:non-scaling-stroke}
+.dial-ticks,.dial-quarter,.dial-stop-notch,.dial-pointer{fill:none;stroke-linecap:butt;vector-effect:non-scaling-stroke;pointer-events:none}
+.dial-ticks{stroke:#99a2ae;stroke-opacity:.55;stroke-width:.5}
+.dial-quarter{stroke:#b0b9c2;stroke-opacity:.78;stroke-width:.85}
+.dial-stop-notch{stroke:#67cbc1;stroke-opacity:.81;stroke-width:1.1}
+.dial-pointer{stroke:#f04223;stroke-width:2;stroke-linecap:round}
+@media(prefers-reduced-motion:reduce){.menu-reveal,.menu-reveal span,.menu-slot{transition:none}}
+
+/* Globe anchors and the references control share the existing rail layout. */
+.side-menu{flex-direction:column}
+.orbit-refs a{color:#b9cec9;text-decoration:underline;text-underline-offset:3px}
+.orbit-refs p{font-size:12px;color:#aeb3b8;margin:7px 0}
+.orbit-refs ul{padding:0;margin:6px 0 0;list-style:none;display:grid;gap:4px;font-size:13px}
+.orbit-refs .orbit-license{border-top:1px solid #323638;padding-top:6px}
+.dial-ring{width:22%}
+.dial-pointer{stroke:var(--dial-accent,#f04223)}
+.dial-pin-shape{fill:#0a0c0e;stroke:var(--dial-accent,#f04223);stroke-width:1px;vector-effect:non-scaling-stroke}
+.dial-pin-dot{fill:var(--dial-accent,#f04223);stroke:#080808;stroke-width:.5;vector-effect:non-scaling-stroke}
+.dial-pin-text{fill:#e4e6e6;font:600 9.2px/1 "Orbit Interface",monospace;letter-spacing:.025em;direction:ltr;pointer-events:none}
+.dial-pin-line{stroke:var(--dial-accent,#f04223);stroke-width:.75px;vector-effect:non-scaling-stroke;fill:none}
+.geo-layer{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;z-index:4;isolation:isolate;overflow:visible}
+.geo-wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.geo-dot{fill:var(--geo-accent,#67cbc1);stroke:#070707;stroke-width:.9px;vector-effect:non-scaling-stroke}
+.geo-line{stroke:var(--geo-accent,#67cbc1);stroke-width:.65px;stroke-opacity:.76;vector-effect:non-scaling-stroke;fill:none}
+.geo-btn{position:absolute;z-index:2;transform:translate(-50%,-50%);min-width:18px;height:14px;padding:0 3px;border:1px solid var(--geo-accent,#67cbc1);border-radius:2px;background:#11171cf2;color:#ecf0f0;pointer-events:auto;touch-action:manipulation;cursor:pointer;font:600 8px/1 "Orbit Interface",monospace;letter-spacing:.03em;transition:background-color .18s,border-color .18s}
+.geo-btn[hidden]{display:none}
+.geo-btn[aria-pressed="true"]{background:color-mix(in srgb,var(--geo-accent) 42%,#101316);border-color:var(--geo-accent);box-shadow:0 0 5px color-mix(in srgb,var(--geo-accent) 43%,transparent)}
+.geo-btn[aria-disabled="true"]{border-color:#6b7078;color:#b1b6be;background:#101217;cursor:default}
+.geo-btn:focus-visible{outline:1px solid white;outline-offset:2px;z-index:5}
+.geo-btn:hover{z-index:5}
+.geo-btn .geo-caption{display:block;position:absolute;bottom:100%;left:50%;transform:translate(-50%,-4px);margin-bottom:4px;padding:3px 7px;white-space:nowrap;background:#0d1012;border:1px solid #767d85;color:#eff2f2;font:400 12px/1.6 "Atlas Interface",Tahoma,sans-serif;opacity:0;visibility:hidden;pointer-events:none;direction:rtl;transition:opacity .16s}
+.geo-btn:hover .geo-caption,.geo-btn:focus-visible .geo-caption{opacity:1;visibility:visible}
+
+/* Keep the numbered stack in place; new controls sit above and below it. */
+.orbit-refs-entry{position:absolute;top:calc(100% + 9px);right:0}
+.orbit-refs-trigger{--tone:#f4cb46;background:#f4cb461c;text-decoration:none;font:600 12px/1 "Orbit Interface","Atlas Interface",Tahoma,sans-serif;letter-spacing:0}
+.orbit-refs-trigger:hover{border-color:var(--tone);background:#f4cb4636}
+.orbit-refs-entry .menu-reveal span{border-color:#f4cb4677;border-right-color:#f4cb46;color:#f4cb46;background:#131007}
+.orbit-reset{position:absolute;top:calc(100% + 55px);left:50%;transform:translateX(-50%);display:grid;place-items:center;width:30px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#83d9d0;cursor:pointer}
+.orbit-reset::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;box-shadow:0 0 7px #67cbc180;transition:transform .2s,box-shadow .2s}
+.orbit-reset:is(:hover,:focus-visible)::before{transform:scale(1.35);box-shadow:0 0 9px #67cbc1}
+.orbit-reset:focus-visible{outline:1px solid #67cbc1;outline-offset:-3px}
+@media(max-height:610px){.orbit-reset{top:calc(100% + 48px)}}
+@media(prefers-reduced-motion:reduce){.orbit-reset::before{transition:none}}
+.orbit-languages{position:absolute;right:0;bottom:calc(100% + 10px);width:44px;display:flex;align-items:center;justify-content:space-between;direction:ltr}
+.orbit-languages button{width:20px;height:20px;display:grid;place-items:center;flex:none;padding:0;border:1px solid #555c64;border-radius:50%;color:#bdc2c9;background:#101214;font:600 9px/1 "Orbit Interface","Atlas Interface",Tahoma,sans-serif;cursor:pointer}
+.orbit-languages button[aria-pressed="true"]{color:#8aeee3;border-color:#67cbc1;background:#19312e}
+.orbit-languages button:focus-visible{outline:1px solid #67cbc1;outline-offset:2px}
+.orbit-readout{direction:inherit}
+.orbit-readout[dir="rtl"]{direction:rtl}
+.orbit-readout[dir="ltr"]{direction:ltr}
+html[lang="en"] :is(.menu-reveal span,.geo-caption,#status){direction:ltr;font-family:"Orbit Interface",system-ui,sans-serif}
+html[lang="en"] :is(.orbit-readout,.orbit-readout small){font-family:"Orbit Interface",system-ui,sans-serif}
+@media(max-height:610px){.menu-slots{gap:5px}.menu-entry,.menu-slot{height:38px;width:38px}.menu-reveal{height:38px}.orbit-languages{width:38px;gap:2px}.orbit-languages button{width:18px;height:18px}}
+
+/* Idle atlas: the illustrations and telemetry leave the underlying geometry untouched. */
+.orbit-idle-figure,.idle-trace,.idle-telemetry{display:none;pointer-events:none}
+/* Use the same board proportions in both modes; the circle is inscribed. */
+.orbit-idle .orbit-idle-figure{display:block;position:absolute;z-index:1;left:38.23529412%;top:0;width:61.76470588%;height:100%;margin:0}
+.orbit-idle-figure svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.orbit-idle-figure image{opacity:.93}
+.orbit-idle-figure :is(circle,rect){fill:none;stroke:#c9d7e5;stroke-opacity:.45;stroke-width:1;vector-effect:non-scaling-stroke}
+.orbit-idle-figure rect{stroke-opacity:.40}
+.orbit-idle .idle-trace{display:block;position:absolute;z-index:2;inset:0;width:100%;height:100%;overflow:visible}
+.idle-distance-lines{opacity:0;transition:opacity .14s ease}
+.idle-distance-lines.is-measuring{opacity:1}
+.idle-distance-lines line{stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 4;stroke-opacity:.67}
+.idle-distance-female{stroke:#67cbc1}
+.idle-distance-male{stroke:#f46b4e}
+.orbit-idle .idle-telemetry:not([hidden]){display:grid;position:absolute;z-index:2;left:2.2%;top:29.2%;width:clamp(86px,10.5vw,136px);gap:2px;padding:6px 9px;color:#b9d1d4;background:radial-gradient(ellipse at 45% 53%,#101b20f2,#0d1619d9 53%,transparent 100%);font:500 11px/1.35 "Orbit Interface","Atlas Interface",sans-serif;text-shadow:0 0 6px #10242d,0 1px 2px #000;animation:grid-scan .24s ease-out both}
+.idle-telemetry div{display:flex;align-items:baseline;justify-content:space-between;gap:5px;direction:ltr;border-inline-start:1px solid #67cbc175;padding-inline:5px}
+.idle-telemetry div+div{border-color:#f46b4e75}
+.idle-telemetry strong{font:600 12px/1.3 "Orbit Interface",monospace;font-variant-numeric:tabular-nums;color:#adeee6}
+.idle-telemetry div+div strong{color:#ffab9a}
+.idle-telemetry-caption,.idle-telemetry-unit{font-size:10px;color:#849aa1}
+.idle-telemetry-caption{letter-spacing:.06em}
+@keyframes grid-scan{from{clip-path:inset(0 0 100%);opacity:.5}to{clip-path:inset(0);opacity:1}}
+.orbit-idle #orbit-readout{display:none}
+.orbit-idle .geo-layer,.orbit-idle :is(#dial-marker,#dial-pin,#dial-notches){visibility:hidden}
+.orbit-idle .dial-capture{pointer-events:none}
+@media(prefers-reduced-motion:reduce){.idle-distance-lines{transition:none}.orbit-idle .idle-telemetry:not([hidden]){animation:none}}
+
+/* The unit dot splits into three independent, softly lit labels. No menu surface. */
+.orbit-units{position:absolute;right:0;bottom:calc(100% + 38px);width:44px;display:grid;justify-items:center;direction:ltr;z-index:2}
+.orbit-unit-trigger{position:relative;width:28px;height:24px;padding:0;border:0;background:none;color:#a5b2b9;cursor:pointer;display:grid;justify-items:center;align-content:center;gap:3px;font:600 9px/1 "Orbit Interface",monospace}
+.orbit-unit-trigger::before{content:"";width:4px;height:4px;border-radius:50%;background:#a1ddd4;box-shadow:0 0 7px 2px #67cbc159;transition:transform .25s ease,background-color .25s ease}
+.orbit-unit-trigger span{transition:opacity .18s ease,transform .25s ease}
+.orbit-unit-trigger[aria-expanded=true]::before{transform:scale(1.28);background:#cefff6}
+.orbit-unit-trigger[aria-expanded=true] span{opacity:0;transform:translateY(-5px) scale(.6)}
+.orbit-unit-trigger:focus-visible,.orbit-unit-list button:focus-visible{outline:1px solid #67cbc1;outline-offset:1px;border-radius:50%}
+.orbit-unit-wrap,.orbit-unit-list{position:absolute;left:50%;top:50%;width:0;height:0}
+.orbit-unit-wrap{visibility:hidden;transition:visibility 0s linear .32s}
+.orbit-units.is-open .orbit-unit-wrap{visibility:visible;transition-delay:0s}
+.orbit-unit-list button{position:absolute;left:0;top:0;display:grid;place-items:center;width:38px;height:20px;padding:0;border:0;border-radius:50%;background:radial-gradient(ellipse 50% 50% at center,#243d43a3,#12232857 54%,transparent 100%);color:#d3e1e5;text-shadow:0 0 5px #7acbcd55,0 0 8px #000;cursor:pointer;font:600 11px/1 "Orbit Interface",monospace;opacity:0;transform:translate(-50%,-50%) scale(.2);transition:opacity .19s ease,transform .32s cubic-bezier(.2,.75,.24,1.07);pointer-events:none}
+.orbit-unit-list button:nth-child(1){--rise:64px;--delay:48ms}
+.orbit-unit-list button:nth-child(2){--rise:43px;--delay:24ms}
+.orbit-unit-list button:nth-child(3){--rise:22px;--delay:0ms}
+.orbit-units.is-open .orbit-unit-list button{opacity:1;transform:translate(calc(-50% + var(--shift-x,0px)),calc(-50% - var(--rise))) scale(1);transition-delay:var(--delay);pointer-events:auto}
+.orbit-unit-list button[aria-pressed=true],.orbit-unit-list button:hover{color:#bbfff0;background:radial-gradient(ellipse 50% 50% at center,#346361bb,#19332f72 51%,transparent 100%);text-shadow:0 0 6px #67cbc1aa}
+.orbit-unit-list button span{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-height:746px){
+ .orbit-unit-list button:nth-child(1){--shift-x:-38px;--rise:18px}
+ .orbit-unit-list button:nth-child(2){--shift-x:-38px;--rise:-4px}
+ .orbit-unit-list button:nth-child(3){--shift-x:-38px;--rise:-26px}
+}
+@media(max-height:610px){.orbit-units{width:38px;bottom:calc(100% + 35px)}}
+@media(prefers-reduced-motion:reduce){.orbit-unit-wrap,.orbit-unit-list button,.orbit-unit-trigger::before,.orbit-unit-trigger span{transition:none}}
+
+/* Active A/B illustrations occupy a golden inner frame of the 21-unit square. */
+.orbit-poses{position:absolute;z-index:1;left:38.23529412%;top:0;width:61.76470588%;height:100%;margin:0;pointer-events:none}
+.orbit-poses[hidden],.orbit-pose-tools[hidden]{display:none}
+.orbit-pose-art{display:block;width:100%;height:100%;overflow:hidden}
+.orbit-pose-enter{animation:pose-enter .27s ease-out both}
+@keyframes pose-enter{from{opacity:0}to{opacity:1}}
+.orbit-pose-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.orbit-pose-tools{position:absolute;left:11.8034%;right:11.8034%;top:102%;display:flex;justify-content:center;align-items:center;gap:5px 12px;flex-wrap:wrap;direction:rtl;pointer-events:none}
+html[lang=en] .orbit-pose-tools{direction:ltr}
+.orbit-pose-tools button{pointer-events:auto;cursor:pointer;padding:2px 5px;border:0;border-radius:0;color:#afbec2;background:radial-gradient(ellipse at center,#142427ac,transparent 75%);text-shadow:0 0 5px #000,0 0 3px #000;font:550 11px/1.35 "Orbit Interface","Atlas Interface",Tahoma,sans-serif}
+.orbit-pose-tools button:hover,.orbit-pose-tools button[aria-pressed=true]{color:#adf1e8}
+.orbit-pose-tools button[aria-pressed=true]{text-decoration:underline;text-decoration-color:#67cbc185;text-underline-offset:4px}
+.orbit-pose-tools button:focus-visible{outline:1px solid #67cbc1;outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.orbit-pose-enter{animation:none}}
+
+/* Schematic measuring rails align inside the image square, not to the viewport. */
+.orbit-measure-lines,.orbit-measure-stars{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;pointer-events:none}
+.orbit-measure-lines{z-index:1}
+.orbit-measure-stars{z-index:2}
+.orbit-measure-lines line{vector-effect:non-scaling-stroke;fill:none}
+.measure-rail{stroke:#9cb5bb;stroke-opacity:.53;stroke-width:.75}
+.measure-tick{stroke:#a5b9bf;stroke-opacity:.44;stroke-width:.65}
+.measure-dim{stroke:#82e8dc;stroke-width:1.55;filter:drop-shadow(0 0 3px #67cbc188)}
+.measure-extension{stroke:#82e8dc;stroke-opacity:.71;stroke-width:.75}
+.measure-connector{stroke:#67cbc1;stroke-opacity:.42;stroke-width:.75;stroke-dasharray:3 4}
+.orbit-measure-star{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);width:clamp(14px,1.7vw,24px);height:clamp(14px,1.7vw,24px);padding:0;border:0;border-radius:50%;color:#c8ebed;background:radial-gradient(circle 8px,#4b979c75,transparent 100%),radial-gradient(circle 12px,#0d161cbc,transparent 100%);cursor:pointer}
+.orbit-measure-star::before{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;transform:translate(-50%,-50%);background:currentColor;clip-path:polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%)}
+.orbit-measure-star:is(:hover,:focus-visible,[aria-pressed=true]){color:#effffb;background:radial-gradient(circle 10px,#67cbc1b0,transparent 100%)}
+.orbit-measure-star:focus-visible{outline:1px solid #67cbc1;outline-offset:-2px}
+.orbit-measure-focus{display:flex;align-items:baseline;justify-content:space-between;gap:8px;min-height:22px;padding:2px 4px;margin:1px 0 3px;color:#aaf4e9;background:radial-gradient(ellipse at center,#1b393d8f,transparent 76%);font-weight:630}
+.orbit-measure-focus[hidden]{display:none}
+.orbit-measure-focus strong{white-space:nowrap;font-family:"Orbit Interface",monospace}
+.orbit-values li[data-measure-active]{color:#b5f1e8;text-shadow:0 0 6px #549b9d}
+.orbit-values li[data-measure-active] strong{color:#adf4e5}
+.orbit-pose-tools{z-index:3}
+
+/* A drafting crosshair is separate from the measurement guide. */
+.orbit-cad-crosshair{opacity:0;fill:none;stroke:#a8d1d4;stroke-width:.8;vector-effect:non-scaling-stroke;pointer-events:none}
+.orbit-cad-crosshair.visible{opacity:.39}
+.orbit-measure-stars,.orbit-measure-lines{overflow:visible}
+/* Keep hit targets inside the square; the visible star tips meet the edges. */
+.orbit-measure-star[data-axis=v]{--edge-glow:calc(100% - 4px) 50%;transform:translate(-100%,-50%)}
+.orbit-measure-star[data-axis=h]{--edge-glow:50% calc(100% - 4px);transform:translate(-50%,-100%)}
+.orbit-measure-star[data-axis]{background:radial-gradient(circle 8px at var(--edge-glow),#4b979c75,transparent 100%),radial-gradient(circle 12px at var(--edge-glow),#0d161cbc,transparent 100%)}
+.orbit-measure-star[data-axis]:is(:hover,:focus-visible,[aria-pressed=true]){background:radial-gradient(circle 10px at var(--edge-glow),#67cbc1b0,transparent 100%)}
+.orbit-measure-star[data-axis=v]::before{left:calc(100% - 4px)}
+.orbit-measure-star[data-axis=h]::before{top:calc(100% - 4px)}
+
+/* The readout can select a CAD dimension without changing its own layout. */
+.orbit-readout .orbit-measure-row{display:block;min-height:0;padding:0;text-align:start}
+.orbit-values li:has(.orbit-measure-row){cursor:crosshair}
+.orbit-values li[data-measure-active] .orbit-measure-row{color:inherit}
+.orbit-measure-focus{position:absolute;width:1px;height:1px;min-height:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;margin:0}
+.orbit-dimension-lock .orbit-cad-crosshair{opacity:0}
+.orbit-measure-star[data-in-flight]{opacity:0}
+.measure-cad-lock{stroke:#bcd8df;stroke-width:.8;stroke-dasharray:3 4;opacity:.37}
+.measure-circumference{fill:none;vector-effect:non-scaling-stroke}
+.measure-target-star{fill:#e3fff9;filter:drop-shadow(0 0 .1px #82e8dc) drop-shadow(0 0 .12px #82e8dc)}
+.measure-meteor-flight{animation:orbit-meteor-flight .46s cubic-bezier(.22,.69,.24,1) var(--flight-delay) both;transform-box:view-box}
+.measure-meteor-tail{stroke:#9af3e9;stroke-linecap:round;stroke-width:1.45;filter:drop-shadow(0 0 3px #82e8dc);animation:orbit-meteor-tail .46s ease-out var(--flight-delay) both}
+@keyframes orbit-meteor-flight{from{transform:translate(var(--flight-x),var(--flight-y))}to{transform:translate(0,0)}}
+@keyframes orbit-meteor-tail{0%{opacity:0}25%{opacity:.7}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.measure-meteor-flight{animation:none}.measure-meteor-tail{animation:none;opacity:0}}
