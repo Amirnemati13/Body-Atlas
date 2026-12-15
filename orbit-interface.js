@@ -13,7 +13,7 @@ const stop=get('orbit-stop'), vals=get('orbit-values'), guide=get('orbit-guide')
 const leavesHost=get('orbit-leaves'), caption=get('orbit-caption');
 const fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
 const en=new Intl.NumberFormat('en',{maximumFractionDigits:1,useGrouping:false});
-let idle=true,n=0, ab=0, src='ansur', idx=2, drag=null, displayedCode=null;
+let idle=true,social=false,n=0, ab=0, src='ansur', idx=2, drag=null, displayedCode=null;
 const leaf=()=>atlas.cards[n].leaves[ab];
 const data=()=>leaf().sources?.[src];
 const stops=()=>leaf().kind==='quant'?data().p:leaf().kind==='age'?leaf().ages:leaf().guides.map((_,i)=>i+1);
@@ -30,8 +30,8 @@ function buttons(){
   li.className='menu-entry';b.className='menu-slot';b.type='button';b.style.setProperty('--tone',c.color);
   b.textContent=String(i+1).padStart(2,'0');b.setAttribute('aria-label',(i+1)+' · '+c.name);b.setAttribute('aria-pressed',String(!idle&&i===n));b.setAttribute('aria-controls','orbit-readout');
   reveal.className='menu-reveal';reveal.setAttribute('aria-hidden','true');safeText(name,c.name);reveal.append(name);
-  b.addEventListener('click',()=>{if(!idle&&n===i){setAtlasIdle(true);return}
-   n=i;ab=0;setAtlasIdle(false);configure();});
+  b.addEventListener('click',()=>{if(!social&&!idle&&n===i){setAtlasIdle(true);return}
+   setSocial(false);n=i;ab=0;setAtlasIdle(false);configure();});
   li.append(reveal,b);menu.append(li);
  });
 }
@@ -45,14 +45,32 @@ function setAtlasIdle(next){
  if(next)menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
  window.dispatchEvent(new CustomEvent('atlas:idle',{detail:next}));
 }
+const socialToggle=get('orbit-social-toggle'), socialPane=get('orbit-social'), socialPins=get('social-map-pins');
+function setSocial(next){
+ if(next===social)return;
+ social=next;
+ if(next)setAtlasIdle(false);
+ document.body.classList.toggle('orbit-social-mode',next);
+ socialPane.hidden=!next;socialPins.hidden=!next;
+ pane.hidden=next||idle;pane.inert=next;
+ ring.setAttribute('aria-hidden',String(next||idle));ring.tabIndex=next||idle?-1:0;
+ socialToggle.setAttribute('aria-pressed',String(next));
+ if(next)menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
+ window.dispatchEvent(new CustomEvent('atlas:social',{detail:next}));
+}
+socialToggle.addEventListener('click',()=>{
+ if(social){setSocial(false);setAtlasIdle(true);}
+ else setSocial(true);
+});
 get('orbit-reset').addEventListener('click',()=>{
+ setSocial(false);
  if(idle)window.dispatchEvent(new CustomEvent('atlas:idle',{detail:true}));
  else setAtlasIdle(true);
 });
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.key!=='Escape'||idle)return;
- const selected=menu.querySelector('[aria-pressed=true]');
- setAtlasIdle(true);selected?.focus({preventScroll:true});
+ const selected=social?socialToggle:menu.querySelector('[aria-pressed=true]');
+ setSocial(false);setAtlasIdle(true);selected?.focus({preventScroll:true});
 });
 function translateView(){
  pane.dir=tr('rtl','ltr');
@@ -63,7 +81,7 @@ function translateView(){
   li.querySelector('.menu-reveal span').textContent=name;
   li.querySelector('button').setAttribute('aria-label',(i+1)+' · '+name);
  }
- configure(true);
+ if(!social)configure(true);
 }
 window.addEventListener('atlas:language',translateView);
 function configure(keep=false){
@@ -123,7 +141,7 @@ function render(full=false){
   safeText(caption,tr('این برگ راهنمای کیفی است و صدک عددی ندارد.','This is a qualitative guide; no numeric percentiles apply.'));
  }
  typeWords(full?[get('orbit-title'),...leavesHost.children,stop,l.kind==='guide'?guide:vals,caption]:[stop,l.kind==='guide'?guide:vals]);
- if(!idle)window.dispatchEvent(new CustomEvent('atlas:sheet',{detail:{code:l.code,kind:l.kind,guide:l.kind==='guide'?idx:null, ageIndex:l.kind==='age'?idx:null,measurements,name:translated(l.name)}}));
+ if(!idle&&!social)window.dispatchEvent(new CustomEvent('atlas:sheet',{detail:{code:l.code,kind:l.kind,guide:l.kind==='guide'?idx:null, ageIndex:l.kind==='age'?idx:null,measurements,name:translated(l.name)}}));
 }
 const typingMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function typeWords(elements){

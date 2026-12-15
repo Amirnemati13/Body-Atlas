@@ -39,14 +39,16 @@ html[lang="en"] #orbit-intro{direction:ltr}
 @keyframes orbit-intro-fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 #orbit-intro p{margin:0;color:#ececed;font-size:clamp(14px,1.5vw,22px);font-weight:550;line-height:1.65;text-align:start}
 @media(prefers-reduced-motion:reduce){.orbit-idle #orbit-intro{animation:none}}
-</style><link rel="stylesheet" href="./orbit-interface.css"></head>
+</style><link rel="stylesheet" href="./orbit-interface.css?v=11"><link rel="stylesheet" href="./orbit-3d.css?v=12">
+<link rel="stylesheet" href="./orbit-social.css?v=13">
+</head>
 <body class="solid-black orbit-idle"><header class="side-menu"><div class="orbit-units" id="orbit-unit-picker">
 <button class="orbit-unit-trigger" id="orbit-unit-trigger" type="button" aria-label="واحد اندازه‌گیری" data-en-label="Measurement unit" aria-expanded="false" aria-controls="orbit-unit-list"><span id="orbit-unit-current">mm</span></button>
 <div class="orbit-unit-wrap" id="orbit-unit-list" inert><div class="orbit-unit-list" role="group" aria-label="واحدهای اندازه‌گیری" data-en-label="Measurement units">
 <button type="button" data-unit="mm" aria-pressed="true"><b>mm</b><span data-en="Millimeters">میلی‌متر</span></button>
 <button type="button" data-unit="cm" aria-pressed="false"><b>cm</b><span data-en="Centimeters">سانتی‌متر</span></button>
 <button type="button" data-unit="in" aria-pressed="false"><b>in</b><span data-en="Inches">اینچ</span></button>
-</div></div></div><div class="orbit-languages" role="group" aria-label="زبان سایت" data-en-label="Site language"><button type="button" lang="fa" data-atlas-lang="fa" aria-label="فارسی" aria-pressed="true">فا</button><button type="button" lang="en" data-atlas-lang="en" aria-label="English" aria-pressed="false">EN</button></div><div class="menu-slots" id="atlas-menu" role="group" aria-label="۹ منوی اطلس بدن" data-en-label="Nine Atlas categories"></div><div class="menu-entry orbit-refs-entry"><span class="menu-reveal" aria-hidden="true"><span data-en="Sources &amp; Licenses">منابع و مجوزها</span></span><a class="menu-slot orbit-refs-trigger" href="./sources.html" data-language-link aria-label="منابع و مجوزها" data-en-label="Sources &amp; Licenses"><span data-en="Info">منابع</span></a></div><button class="orbit-reset" id="orbit-reset" type="button" aria-label="بازگشت به انیمیشن آغازین" data-en-label="Restart opening animation"></button></header><main class="scene" aria-label="تختهٔ برش ۳۴ در ۲۱ واحد، کرهٔ زمین و مربع‌های فیبوناچی" data-en-label="34 by 21 cutting grid, Earth and Fibonacci squares">
+</div></div></div><div class="orbit-languages" role="group" aria-label="زبان سایت" data-en-label="Site language"><button type="button" lang="fa" data-atlas-lang="fa" aria-label="فارسی" aria-pressed="true">فا</button><button type="button" lang="en" data-atlas-lang="en" aria-label="English" aria-pressed="false">EN</button></div><div class="menu-slots" id="atlas-menu" role="group" aria-label="منوهای اطلس بدن" data-en-label="Body Atlas categories"></div><div class="menu-entry orbit-social-entry"><span class="menu-reveal" aria-hidden="true"><span data-en="Social data">داده‌های اجتماعی</span></span><button type="button" id="orbit-social-toggle" class="menu-slot" aria-pressed="false" aria-controls="orbit-social" aria-label="۱۰ · داده‌های اجتماعی" data-en-label="10 · Social data">10</button></div><div class="menu-entry orbit-refs-entry"><span class="menu-reveal" aria-hidden="true"><span data-en="Sources &amp; Licenses">منابع و مجوزها</span></span><a class="menu-slot orbit-refs-trigger" href="./sources.html" data-language-link aria-label="منابع و مجوزها" data-en-label="Sources &amp; Licenses"><span data-en="Info">منابع</span></a></div><button class="orbit-reset" id="orbit-reset" type="button" aria-label="بازنشانی: بازگشت به انیمیشن آغازین" data-en-label="Reset: restart opening animation"><span class="atlas-reset-label" aria-hidden="true" data-en="Reset">بازنشانی</span></button></header><main class="scene" aria-label="تختهٔ برش ۳۴ در ۲۱ واحد، کرهٔ زمین و مربع‌های فیبوناچی" data-en-label="34 by 21 cutting grid, Earth and Fibonacci squares">
 <div class="space" aria-hidden="true"><canvas class="star-layer" id="sky"></canvas><canvas class="star-layer" id="star-mid"></canvas><canvas class="star-layer" id="star-near"></canvas></div>
 <svg class="construction" viewBox="0 0 34 21" aria-hidden="true">
 <defs>
@@ -64,18 +66,33 @@ html[lang="en"] #orbit-intro{direction:ltr}
  <circle class="dial-edge" cx="120" cy="120" r="118.8"/><path class="dial-ticks" id="dial-ticks"/><path class="dial-quarter" id="dial-quarter"/><path class="dial-stop-notch" id="dial-notches"/><path class="dial-pointer" id="dial-marker"/><g id="dial-pin" pointer-events="none" aria-hidden="true"><path class="dial-pin-line" id="dial-pin-line"/><circle class="dial-pin-dot" r="2.4" id="dial-pin-dot"/><rect class="dial-pin-shape" rx="2.8" width="31" height="15" id="dial-pin-box"/><text class="dial-pin-text" text-anchor="middle" dominant-baseline="central" id="dial-pin-value"/></g>
  <path id="dial-capture" class="dial-capture" fill-rule="evenodd" d="M120 0 a120 120 0 1 1 0 240 a120 120 0 1 1 0 -240 Z M120 24 a96 96 0 1 0 0 192 a96 96 0 1 0 0 -192 Z"/>
 </svg>
-<div class="earth" id="earth" tabindex="0" role="group" aria-label="کرهٔ زمین با محور ثابت ۲۳٫۴۴ درجه؛ با کشیدن در راستای استوا یا کلیدهای چپ و راست بچرخانید" data-en-label="Earth tilted at a fixed 23.44°. Drag along the equator or use the left and right arrow keys to rotate."><canvas id="planet" width="310" height="310" aria-hidden="true"></canvas><div id="geo-layer" class="geo-layer" aria-label="کشورهای منبع داده روی کره" data-en-label="Dataset countries on Earth"><svg id="geo-wires" class="geo-wires" viewBox="0 0 100 100" aria-hidden="true"></svg></div></div>
+<div class="earth" id="earth" tabindex="0" role="group" aria-label="کرهٔ زمین با محور ثابت ۲۳٫۴۴ درجه؛ با کشیدن در راستای استوا یا کلیدهای چپ و راست بچرخانید" data-en-label="Earth tilted at a fixed 23.44°. Drag along the equator or use the left and right arrow keys to rotate."><canvas id="planet" width="310" height="310" aria-hidden="true"></canvas><div id="social-map-pins" class="social-map-pins" hidden></div><div id="geo-layer" class="geo-layer" aria-label="کشورهای منبع داده روی کره" data-en-label="Dataset countries on Earth"><svg id="geo-wires" class="geo-wires" viewBox="0 0 100 100" aria-hidden="true"></svg></div></div>
 <div id="status" dir="rtl" role="status"></div>
 <!-- Coastline data: Natural Earth 1:110m physical vectors (public domain): https://www.naturalearthdata.com/downloads/110m-physical-vectors/ -->
+<svg class="atlas-locked-cube" viewBox="0 0 21 21" aria-hidden="true">
+  <path class="atlas-cube-front" d="M0 0H21V21H0Z"/>
+  <path class="atlas-cube-back" d="M1.76 1.43H17.93V17.60H1.76Z"/>
+  <path class="atlas-cube-depth" d="M0 0L1.76 1.43M21 0L17.93 1.43M21 21L17.93 17.60M0 21L1.76 17.60"/>
+</svg>
 <figure class="orbit-idle-figure" aria-label="آدمک ویتروویوسی، دو حالت ایستادن در یک دایره" data-en-label="Vitruvian mannequin, two standing poses inside a circle">
  <svg viewBox="0 0 21 21" aria-hidden="true">
-  <rect width="21" height="21"/>
   <circle cx="10.5" cy="10.5" r="10.5"/>
-  <image href="./30-Vitruvian-Neutral-Mannequin.png" x="-1.7597765" y="-1.4638070" width="24.5195531" height="23.5335121" preserveAspectRatio="none"/>
+  
  </svg>
+ <div class="atlas-vit-orbit" id="atlas-vit-orbit" tabindex="0" role="group" aria-label="آدمک ویتروویوسی؛ با کشیدن ماوس یا کلیدهای جهت‌دار بچرخانید" data-en-label="Vitruvian mannequin; drag or use the arrow keys to orbit"></div>
+ <button class="atlas-star-control atlas-vit-pose-star" id="atlas-vit-pose" type="button" aria-pressed="false" aria-label="تغییر حالت ایستادن" data-en-label="Change standing pose" disabled><span class="atlas-star-glyph" aria-hidden="true"></span></button>
+ <span class="atlas-vit-label" id="atlas-vit-label" aria-live="polite"></span>
 </figure>
 <figure class="orbit-poses" id="orbit-poses" hidden aria-labelledby="orbit-pose-alt">
- <figcaption id="orbit-pose-alt" class="orbit-pose-sr"></figcaption>
+ <section id="atlas-3d" class="atlas-3d" aria-label="نمای سه‌بعدی اطلس بدن" data-en-label="Body Atlas 3D view" hidden>
+<div id="atlas-3d-canvas" class="atlas-3d-canvas" tabindex="0" role="group" aria-label="با کشیدن ماوس یا کلیدهای جهت‌دار بچرخانید" data-en-label="Drag or use arrow keys to orbit"></div>
+<svg id="atlas-3d-guide" class="atlas-3d-guide" aria-hidden="true"></svg>
+<p class="atlas-3d-message" id="atlas-3d-message" role="status"></p>
+<div id="atlas-3d-toolbar" class="atlas-3d-toolbar" role="group" aria-label="کنترل نماهای سه‌بعدی" data-en-label="3D view controls" hidden>
+<button type="button" class="atlas-star-control" data-view="angle" aria-pressed="true" aria-label="نمای سه‌رخ" data-en-label="Three-quarter view"><span class="atlas-star-glyph" aria-hidden="true"></span></button><button type="button" class="atlas-star-control" data-view="front" aria-pressed="false" aria-label="نمای روبه‌رو" data-en-label="Front view"><span class="atlas-star-glyph" aria-hidden="true"></span></button><button type="button" class="atlas-star-control" data-view="side" aria-pressed="false" aria-label="نمای پهلو" data-en-label="Side view"><span class="atlas-star-glyph" aria-hidden="true"></span></button>
+</div><div id="atlas-3d-variants" class="atlas-3d-variants" role="group" aria-label="حالت‌های تکمیلی این پوز" data-en-label="Additional pose views" hidden></div></section>
+
+<figcaption id="orbit-pose-alt" class="orbit-pose-sr"></figcaption>
  <svg class="orbit-pose-art" id="orbit-pose-art" viewBox="0 0 21 21" aria-hidden="true"></svg>
  <svg class="orbit-measure-lines" id="orbit-measure-lines" viewBox="0 0 21 21" aria-hidden="true"><g id="orbit-measure-ticks"></g><g id="orbit-measure-active"></g></svg>
  <div class="orbit-measure-stars" id="orbit-measure-stars" role="group" aria-label="ستاره‌های اندازه‌گیری روی خط‌کش‌ها" data-en-label="Measurement stars on the rulers"></div>
@@ -84,7 +101,7 @@ html[lang="en"] #orbit-intro{direction:ltr}
 <svg class="idle-trace" viewBox="0 0 34 21" aria-hidden="true">
  <defs><radialGradient id="idle-stellar-halo"><stop stop-color="#89ede4" stop-opacity=".54"/><stop offset="1" stop-color="#67cbc1" stop-opacity="0"/></radialGradient></defs>
  <g id="idle-distance-lines" class="idle-distance-lines">
-  <line class="idle-distance-female"/><line class="idle-distance-male"/>
+  <line class="idle-distance-female"/><line class="idle-distance-male"/><line class="idle-distance-pose"/>
  </g>
  <g id="idle-runner" transform="translate(34 0)">
   <circle r=".52" fill="url(#idle-stellar-halo)"/>
@@ -95,6 +112,7 @@ html[lang="en"] #orbit-intro{direction:ltr}
  <span class="idle-telemetry-caption" data-en="GRID DISTANCE">فاصله روی گرید</span>
  <div><span data-en="Women">زن</span><strong id="idle-length-female">0.00</strong></div>
  <div><span data-en="Men">مرد</span><strong id="idle-length-male">0.00</strong></div>
+ <div class="idle-telemetry-pose"><span data-en="Pose">پوز</span><strong id="idle-length-pose">0.00</strong></div>
  <span class="idle-telemetry-unit" data-en="Grid units">واحد گرید</span>
 </div>
 <div id="orbit-samples" class="orbit-samples" role="group" aria-label="جنسیت گروه داده" data-en-label="Data sample sex">
@@ -114,6 +132,30 @@ html[lang="en"] #orbit-intro{direction:ltr}
 <div id="orbit-measure-focus" class="orbit-measure-focus" hidden role="status"><span></span><strong dir="ltr"></strong></div>
 <ul class="orbit-values" id="orbit-values"></ul><div id="orbit-guide" hidden></div><small id="orbit-caption"></small>
 </aside>
+<section id="orbit-social" class="orbit-social-panel" hidden aria-labelledby="social-title">
+ <p class="social-kicker" dir="ltr">10 / CONTEXT</p>
+ <h2 id="social-title" data-en="Social and economic context">زمینهٔ اجتماعی و اقتصادی</h2>
+ <div class="social-filters">
+  <label><span data-en="Indicator">شاخص</span><select id="social-metric"></select></label>
+ </div>
+ <p id="social-status" role="status"></p>
+ <div id="social-result" hidden>
+  <div class="social-reading"><h3 id="social-place"></h3><strong id="social-value"></strong></div>
+  <div class="social-chart-head">
+   <div class="social-chart-tabs" role="group" aria-label="نوع نمودار" data-en-label="Chart type">
+    <button type="button" data-social-chart="line" aria-pressed="true" data-en="Line">خطی</button>
+    <button type="button" data-social-chart="bar" aria-pressed="false" data-en="Columns">ستونی</button>
+   </div>
+   <p id="social-date"></p>
+  </div>
+  <div class="social-plot" id="social-plot">
+   <svg id="social-chart" viewBox="0 0 360 228" role="img"></svg>
+   <output id="social-tip" dir="auto" hidden></output>
+  </div>
+  <p class="social-legend"><span id="social-scale-low"></span><i aria-hidden="true"></i><span id="social-scale-high"></span></p>
+  <p id="social-note"></p>
+ </div>
+</section>
 </main>
 
 <script>
@@ -214,7 +256,17 @@ function paint(){
 function queue(){if(!pending){pending=true;requestAnimationFrame(paint)}}
 function rotate(delta){if(Math.abs(delta)<1e-6)return;theta=(theta+delta)%T;queue()}
 window.stepAtlasIdleGlobe=(delta)=>{if(!grab)rotate(delta)};
-pad.addEventListener('pointerdown',e=>{if(grab||e.button!==0)return;grab={id:e.pointerId,x:e.clientX,y:e.clientY};pad.setPointerCapture(e.pointerId)});
+let globeSettle=0;
+window.aimAtlasGlobe=(longitude,animate=true)=>{
+ if(!Number.isFinite(longitude))return;
+ if(globeSettle)cancelAnimationFrame(globeSettle);globeSettle=0;
+ const origin=theta, delta=Math.atan2(Math.sin(longitude-origin),Math.cos(longitude-origin));
+ if(!animate||reduce.matches||Math.abs(delta)<.015){theta=longitude;queue();return;}
+ const start=performance.now();
+ const step=ts=>{const t=Math.min(1,(ts-start)/520);theta=origin+delta*(1-(1-t)**3);queue();globeSettle=t<1?requestAnimationFrame(step):0;};
+ globeSettle=requestAnimationFrame(step);
+};
+pad.addEventListener('pointerdown',e=>{if(grab||e.button!==0||e.target.closest('.social-pin'))return;if(globeSettle)cancelAnimationFrame(globeSettle);globeSettle=0;grab={id:e.pointerId,x:e.clientX,y:e.clientY};pad.setPointerCapture(e.pointerId)});
 pad.addEventListener('pointermove',e=>{if(grab?.id!==e.pointerId)return;const d=pad.clientWidth;const alongEquator=(grab.x-e.clientX)*ctAxis+(grab.y-e.clientY)*stAxis;rotate(alongEquator*2.8/d);grab.x=e.clientX;grab.y=e.clientY});
 for(const n of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(n,e=>{if(grab?.id===e.pointerId)grab=null});
 pad.addEventListener('keydown',e=>{const m={ArrowLeft:.25,ArrowRight:-.25};if(m[e.key]){e.preventDefault();rotate(m[e.key])}});
@@ -223,5 +275,14 @@ map.onload=()=>{const b=document.createElement('canvas');TW=b.width=map.naturalW
 map.onerror=()=>{const status=document.querySelector('#status');status.dataset.mapError='true';status.textContent=window.atlasLanguage?.current==='en'?'The Earth map could not load.':'نقشهٔ زمین بارگیری نشد.'};
 map.src='./land.png';
 </script>
-<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js"></script><script src="./orbit-idle.js"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js"></script><script src="./orbit-measures.js"></script>
+<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js?v=12"></script><script src="./orbit-idle.js?v=12"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=12"></script>
+<script type="module" src="./orbit-3d.js?v=12"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if ((location.pathname.endsWith('/sheet-02.html') || new URL(location.href).searchParams.get('view')==='02') &&
+      !document.querySelector('#atlas-menu button[aria-pressed="true"]')) {
+    document.querySelectorAll('#atlas-menu button')[1]?.click();
+  }
+}, {once:true});
+</script>
 </body></html>

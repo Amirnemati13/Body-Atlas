@@ -1,0 +1,4 @@
+Body Atlas sheet 02 — 3D mannequin study.
+Base topology and skeletal rig data: MakeHuman Community / MPFB2 (CC0 asset data).
+https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md
+Model has been posed and simplified for visualization. The browser model illustrates measurement locations. Numeric values are taken from the dataset selected in Body Atlas; they are not measurements of the display model.

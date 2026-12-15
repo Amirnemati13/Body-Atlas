@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="fa"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title data-en="Body Atlas | Orbit">اطلس بدن | قاب کهکشانی</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#030407;color:#b0b5c4;font:15px system-ui,sans-serif}
+body{min-height:100svh;display:grid;place-items:center;isolation:isolate;padding:72px 16px 44px;background:radial-gradient(ellipse at 32% 40%,#0a101b 0,#05070c 42%,#020305 78%)}
+.scene{position:relative;--board-width:min(93vw,calc(100vw - 92px),calc((100svh - 126px)*1.61905),1440px);width:var(--board-width);left:min(0px,calc((100vw - var(--board-width))/2 - 76px));aspect-ratio:34/21;margin:auto;isolation:isolate}
+.space,.star-layer,.construction{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.space{position:absolute;inset:0;overflow:hidden;perspective:920px;pointer-events:none;contain:paint}
+.star-layer{position:absolute;inset:0;will-change:transform;transform:scale(1.045)}
+.construction{overflow:visible}
+:root{--atlas-turquoise:#67cbc1;--atlas-orange:#f04223}
+.tile-glow{fill:none;stroke:var(--atlas-orange);stroke-width:2;vector-effect:non-scaling-stroke;opacity:0;transition:opacity .18s ease;stroke-linejoin:round}
+.tile-glow.on{opacity:1;filter:drop-shadow(0 0 4px #f042234a)}
+.spiral.selected{stroke:var(--atlas-turquoise);stroke-width:2.2;filter:drop-shadow(0 0 4px #67cbc175)}
+@media(prefers-reduced-motion:reduce){.tile-glow{transition:none}}
+.guides{fill:none;stroke:#9da8b8;stroke-opacity:.34;stroke-width:.7;vector-effect:non-scaling-stroke}
+.spiral{fill:none;stroke:url(#arcTone);stroke-width:1.45;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.earth{position:absolute;left:30.347641328%;top:25.324752626%;width:15.000000000%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;outline:none;cursor:grab;touch-action:none;user-select:none;box-shadow:none;border:1px solid #8a8c9252;background:#111}
+.earth::after{content:"";pointer-events:none;position:absolute;left:50%;top:50%;height:133%;width:1px;transform:translate(-50%,-50%) rotate(23.44deg);background:linear-gradient(to bottom,#b3b8c2 0 10%,transparent 10% 90%,#b3b8c2 90% 100%);opacity:0;transition:opacity .15s ease}
+.earth:hover::after,.earth:focus-visible::after,.earth:active::after{opacity:.76}
+.earth:active{cursor:grabbing}.earth:focus-visible{outline:2px solid #cbe3ff;outline-offset:5px}.earth canvas{display:block;width:100%;height:100%;border-radius:50%}
+.note{position:absolute;top:calc(100% + 13px);inset-inline:0;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 2px}.note p{margin:0;color:#a6adbe;text-align:right;font-size:14px}.note a{color:#929bad;text-decoration:none;font-size:13px;white-space:nowrap}.note a:hover,.note a:focus-visible{text-decoration:underline;color:#dce8ff}
+#status:not(:empty){position:absolute;top:53%;left:5%;font-size:14px;color:#ffdaaf}
+.side-menu{position:absolute;z-index:2;top:50%;right:16px;transform:translateY(-50%);display:flex;align-items:center;justify-content:center}
+.menu-slots{width:max-content;display:flex;flex-direction:column;gap:9px;align-items:center;justify-content:flex-start;direction:rtl}
+.menu-slot{height:44px;width:44px;aspect-ratio:1/1;display:grid;place-items:center;border:1px dashed #a0a9ba63;border-radius:5px;color:#acb3c2;font-size:12px;background:#11131a70}
+
+body.solid-black{background:#000}body.solid-black .space{display:none}
+.mat-major{fill:none;stroke:#70757e;stroke-opacity:.24;stroke-width:.68;vector-effect:non-scaling-stroke}
+.mat-ticks{fill:none;stroke:#9499a2;stroke-opacity:.46;stroke-width:.72;vector-effect:non-scaling-stroke}
+.mat-number,.fib-number,.fib-proportion{fill:#53565c;font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums;paint-order:stroke fill;stroke:#000;stroke-width:.080;stroke-linejoin:round}
+.mat-number{font-size:.33px}
+.fib-number{font-size:.60px;fill:#5b5f65}
+.fib-number.small{font-size:.46px}
+.fib-proportion{font-size:.33px;fill:#484c52}
+#orbit-intro{display:none;height:auto;overflow:visible;pointer-events:none;direction:rtl}
+html[lang="en"] #orbit-intro{direction:ltr}
+.orbit-idle #orbit-intro{display:block;animation:orbit-intro-fade .95s cubic-bezier(.21,.65,.32,1) both}
+@keyframes orbit-intro-fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#orbit-intro p{margin:0;color:#ececed;font-size:clamp(14px,1.5vw,22px);font-weight:550;line-height:1.65;text-align:start}
+@media(prefers-reduced-motion:reduce){.orbit-idle #orbit-intro{animation:none}}
+</style><link rel="stylesheet" href="./orbit-interface.css?v=11"><link rel="stylesheet" href="./orbit-3d.css?v=12">
+<link rel="stylesheet" href="./orbit-social.css?v=13">
+</head>
+<body class="solid-black orbit-idle"><header class="side-menu"><div class="orbit-units" id="orbit-unit-picker">
+<button class="orbit-unit-trigger" id="orbit-unit-trigger" type="button" aria-label="واحد اندازه‌گیری" data-en-label="Measurement unit" aria-expanded="false" aria-controls="orbit-unit-list"><span id="orbit-unit-current">mm</span></button>
+<div class="orbit-unit-wrap" id="orbit-unit-list" inert><div class="orbit-unit-list" role="group" aria-label="واحدهای اندازه‌گیری" data-en-label="Measurement units">
+<button type="button" data-unit="mm" aria-pressed="true"><b>mm</b><span data-en="Millimeters">میلی‌متر</span></button>
+<button type="button" data-unit="cm" aria-pressed="false"><b>cm</b><span data-en="Centimeters">سانتی‌متر</span></button>
+<button type="button" data-unit="in" aria-pressed="false"><b>in</b><span data-en="Inches">اینچ</span></button>
+</div></div></div><div class="orbit-languages" role="group" aria-label="زبان سایت" data-en-label="Site language"><button type="button" lang="fa" data-atlas-lang="fa" aria-label="فارسی" aria-pressed="true">فا</button><button type="button" lang="en" data-atlas-lang="en" aria-label="English" aria-pressed="false">EN</button></div><div class="menu-slots" id="atlas-menu" role="group" aria-label="منوهای اطلس بدن" data-en-label="Body Atlas categories"></div><div class="menu-entry orbit-social-entry"><span class="menu-reveal" aria-hidden="true"><span data-en="Social data">داده‌های اجتماعی</span></span><button type="button" id="orbit-social-toggle" class="menu-slot" aria-pressed="false" aria-controls="orbit-social" aria-label="۱۰ · داده‌های اجتماعی" data-en-label="10 · Social data">10</button></div><div class="menu-entry orbit-refs-entry"><span class="menu-reveal" aria-hidden="true"><span data-en="Sources &amp; Licenses">منابع و مجوزها</span></span><a class="menu-slot orbit-refs-trigger" href="./sources.html" data-language-link aria-label="منابع و مجوزها" data-en-label="Sources &amp; Licenses"><span data-en="Info">منابع</span></a></div><button class="orbit-reset" id="orbit-reset" type="button" aria-label="بازنشانی: بازگشت به انیمیشن آغازین" data-en-label="Reset: restart opening animation"><span class="atlas-reset-label" aria-hidden="true" data-en="Reset">بازنشانی</span></button></header><main class="scene" aria-label="تختهٔ برش ۳۴ در ۲۱ واحد، کرهٔ زمین و مربع‌های فیبوناچی" data-en-label="34 by 21 cutting grid, Earth and Fibonacci squares">
+<div class="space" aria-hidden="true"><canvas class="star-layer" id="sky"></canvas><canvas class="star-layer" id="star-mid"></canvas><canvas class="star-layer" id="star-near"></canvas></div>
+<svg class="construction" viewBox="0 0 34 21" aria-hidden="true">
+<defs>
+<pattern id="mat-grid" width=".5" height=".5" patternUnits="userSpaceOnUse"><path d="M0.008 .5V0.008H.5" fill="none" stroke="#666b75" stroke-opacity=".24" stroke-width=".016"/></pattern>
+<linearGradient id="arcTone" x1="0" y1="10" x2="34" y2="2" gradientUnits="userSpaceOnUse"><stop stop-color="#dde8fa" stop-opacity=".82"/><stop offset=".78" stop-color="#b9cbdf" stop-opacity=".66"/><stop offset="1" stop-color="#8796b1" stop-opacity=".35"/></linearGradient></defs>
+<g id="cutting-mat"><rect width="34" height="21" fill="url(#mat-grid)"/><path class="mat-major" d="M5 0V21 M10 0V21 M15 0V21 M20 0V21 M25 0V21 M30 0V21 M0 5H34 M0 10H34 M0 15H34 M0 20H34"/><path class="mat-ticks" d="M1 0v0.1 M2 0v0.1 M3 0v0.1 M4 0v0.1 M5 0v0.22 M6 0v0.1 M7 0v0.1 M8 0v0.1 M9 0v0.1 M10 0v0.22 M11 0v0.1 M12 0v0.1 M13 0v0.1 M14 0v0.1 M15 0v0.22 M16 0v0.1 M17 0v0.1 M18 0v0.1 M19 0v0.1 M20 0v0.22 M21 0v0.1 M22 0v0.1 M23 0v0.1 M24 0v0.1 M25 0v0.22 M26 0v0.1 M27 0v0.1 M28 0v0.1 M29 0v0.1 M30 0v0.22 M31 0v0.1 M32 0v0.1 M33 0v0.1 M0 1h0.1 M0 2h0.1 M0 3h0.1 M0 4h0.1 M0 5h0.22 M0 6h0.1 M0 7h0.1 M0 8h0.1 M0 9h0.1 M0 10h0.22 M0 11h0.1 M0 12h0.1 M0 13h0.1 M0 14h0.1 M0 15h0.22 M0 16h0.1 M0 17h0.1 M0 18h0.1 M0 19h0.1 M0 20h0.22"/></g>
+<path class="guides" d="M0 0H34V21H0Z M13 0V21 M0 8H13 M8 0V8 M8 5H13 M10 5V8 M9 5V6 M8 6H10"/>
+<g id="tiles"></g>
+<path class="spiral" d="M34 0 A21 21 0 0 1 13 21 A13 13 0 0 1 0 8 A8 8 0 0 1 8 0 A5 5 0 0 1 13 5 A3 3 0 0 1 12.121320344 7.121320344"/>
+<path id="orbit-cad-crosshair" class="orbit-cad-crosshair" aria-hidden="true"/>
+<g id="ruler-numbers"><text class="mat-number" x="0.24" y="-0.28" text-anchor="start" direction="ltr">0</text><text class="mat-number" x="5" y="-0.28" text-anchor="middle" direction="ltr">5</text><text class="mat-number" x="10" y="-0.28" text-anchor="middle" direction="ltr">10</text><text class="mat-number" x="15" y="-0.28" text-anchor="middle" direction="ltr">15</text><text class="mat-number" x="20" y="-0.28" text-anchor="middle" direction="ltr">20</text><text class="mat-number" x="25" y="-0.28" text-anchor="middle" direction="ltr">25</text><text class="mat-number" x="30" y="-0.28" text-anchor="middle" direction="ltr">30</text><text class="mat-number" x="33.74" y="-0.28" text-anchor="end" direction="ltr">34</text><text class="mat-number" x="-0.06" y="5.12" text-anchor="end" direction="ltr">5</text><text class="mat-number" x="-0.06" y="10.12" text-anchor="end" direction="ltr">10</text><text class="mat-number" x="-0.06" y="15.12" text-anchor="end" direction="ltr">15</text><text class="mat-number" x="-0.06" y="20.12" text-anchor="end" direction="ltr">20</text></g>
+<g id="proportions"><text class="fib-proportion" x="33.25" y="21.58" text-anchor="end" direction="ltr">1 · 1 · 2 · 3 · 5 · 8 · 13 · 21</text><text class="fib-proportion" x="33.25" y="22.20" text-anchor="end" direction="ltr">34 : 21 ≈ 1.619  |  φ ≈ 1.618</text></g>
+</svg>
+<svg id="orbit-dial" class="dial-ring" viewBox="0 0 240 240" tabindex="0" role="slider" aria-label="نقالهٔ انتخاب صدک یا حالت" data-en-label="Percentile or mode dial" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3">
+ <circle class="dial-edge" cx="120" cy="120" r="118.8"/><path class="dial-ticks" id="dial-ticks"/><path class="dial-quarter" id="dial-quarter"/><path class="dial-stop-notch" id="dial-notches"/><path class="dial-pointer" id="dial-marker"/><g id="dial-pin" pointer-events="none" aria-hidden="true"><path class="dial-pin-line" id="dial-pin-line"/><circle class="dial-pin-dot" r="2.4" id="dial-pin-dot"/><rect class="dial-pin-shape" rx="2.8" width="31" height="15" id="dial-pin-box"/><text class="dial-pin-text" text-anchor="middle" dominant-baseline="central" id="dial-pin-value"/></g>
+ <path id="dial-capture" class="dial-capture" fill-rule="evenodd" d="M120 0 a120 120 0 1 1 0 240 a120 120 0 1 1 0 -240 Z M120 24 a96 96 0 1 0 0 192 a96 96 0 1 0 0 -192 Z"/>
+</svg>
+<div class="earth" id="earth" tabindex="0" role="group" aria-label="کرهٔ زمین با محور ثابت ۲۳٫۴۴ درجه؛ با کشیدن در راستای استوا یا کلیدهای چپ و راست بچرخانید" data-en-label="Earth tilted at a fixed 23.44°. Drag along the equator or use the left and right arrow keys to rotate."><canvas id="planet" width="310" height="310" aria-hidden="true"></canvas><div id="social-map-pins" class="social-map-pins" hidden></div><div id="geo-layer" class="geo-layer" aria-label="کشورهای منبع داده روی کره" data-en-label="Dataset countries on Earth"><svg id="geo-wires" class="geo-wires" viewBox="0 0 100 100" aria-hidden="true"></svg></div></div>
+<div id="status" dir="rtl" role="status"></div>
+<!-- Coastline data: Natural Earth 1:110m physical vectors (public domain): https://www.naturalearthdata.com/downloads/110m-physical-vectors/ -->
+<svg class="atlas-locked-cube" viewBox="0 0 21 21" aria-hidden="true">
+  <path class="atlas-cube-front" d="M0 0H21V21H0Z"/>
+  <path class="atlas-cube-back" d="M1.76 1.43H17.93V17.60H1.76Z"/>
+  <path class="atlas-cube-depth" d="M0 0L1.76 1.43M21 0L17.93 1.43M21 21L17.93 17.60M0 21L1.76 17.60"/>
+</svg>
+<figure class="orbit-idle-figure" aria-label="آدمک ویتروویوسی، دو حالت ایستادن در یک دایره" data-en-label="Vitruvian mannequin, two standing poses inside a circle">
+ <svg viewBox="0 0 21 21" aria-hidden="true">
+  <circle cx="10.5" cy="10.5" r="10.5"/>
+  
+ </svg>
+ <div class="atlas-vit-orbit" id="atlas-vit-orbit" tabindex="0" role="group" aria-label="آدمک ویتروویوسی؛ با کشیدن ماوس یا کلیدهای جهت‌دار بچرخانید" data-en-label="Vitruvian mannequin; drag or use the arrow keys to orbit"></div>
+ <button class="atlas-star-control atlas-vit-pose-star" id="atlas-vit-pose" type="button" aria-pressed="false" aria-label="تغییر حالت ایستادن" data-en-label="Change standing pose" disabled><span class="atlas-star-glyph" aria-hidden="true"></span></button>
+ <span class="atlas-vit-label" id="atlas-vit-label" aria-live="polite"></span>
+</figure>
+<figure class="orbit-poses" id="orbit-poses" hidden aria-labelledby="orbit-pose-alt">
+ <section id="atlas-3d" class="atlas-3d" aria-label="نمای سه‌بعدی اطلس بدن" data-en-label="Body Atlas 3D view" hidden>
+<div id="atlas-3d-canvas" class="atlas-3d-canvas" tabindex="0" role="group" aria-label="با کشیدن ماوس یا کلیدهای جهت‌دار بچرخانید" data-en-label="Drag or use arrow keys to orbit"></div>
+<svg id="atlas-3d-guide" class="atlas-3d-guide" aria-hidden="true"></svg>
+<p class="atlas-3d-message" id="atlas-3d-message" role="status"></p>
+<div id="atlas-3d-toolbar" class="atlas-3d-toolbar" role="group" aria-label="کنترل نماهای سه‌بعدی" data-en-label="3D view controls" hidden>
+<button type="button" class="atlas-star-control" data-view="angle" aria-pressed="true" aria-label="نمای سه‌رخ" data-en-label="Three-quarter view"><span class="atlas-star-glyph" aria-hidden="true"></span></button><button type="button" class="atlas-star-control" data-view="front" aria-pressed="false" aria-label="نمای روبه‌رو" data-en-label="Front view"><span class="atlas-star-glyph" aria-hidden="true"></span></button><button type="button" class="atlas-star-control" data-view="side" aria-pressed="false" aria-label="نمای پهلو" data-en-label="Side view"><span class="atlas-star-glyph" aria-hidden="true"></span></button>
+</div><div id="atlas-3d-variants" class="atlas-3d-variants" role="group" aria-label="حالت‌های تکمیلی این پوز" data-en-label="Additional pose views" hidden></div></section>
+
+<figcaption id="orbit-pose-alt" class="orbit-pose-sr"></figcaption>
+ <svg class="orbit-pose-art" id="orbit-pose-art" viewBox="0 0 21 21" aria-hidden="true"></svg>
+ <svg class="orbit-measure-lines" id="orbit-measure-lines" viewBox="0 0 21 21" aria-hidden="true"><g id="orbit-measure-ticks"></g><g id="orbit-measure-active"></g></svg>
+ <div class="orbit-measure-stars" id="orbit-measure-stars" role="group" aria-label="ستاره‌های اندازه‌گیری روی خط‌کش‌ها" data-en-label="Measurement stars on the rulers"></div>
+ <div class="orbit-pose-tools" id="orbit-pose-tools" role="group" aria-label="نماهای تکمیلی" data-en-label="Detail views" hidden></div>
+</figure>
+<svg class="idle-trace" viewBox="0 0 34 21" aria-hidden="true">
+ <defs><radialGradient id="idle-stellar-halo"><stop stop-color="#89ede4" stop-opacity=".54"/><stop offset="1" stop-color="#67cbc1" stop-opacity="0"/></radialGradient></defs>
+ <g id="idle-distance-lines" class="idle-distance-lines">
+  <line class="idle-distance-female"/><line class="idle-distance-male"/><line class="idle-distance-pose"/>
+ </g>
+ <g id="idle-runner" transform="translate(34 0)">
+  <circle r=".52" fill="url(#idle-stellar-halo)"/>
+  <path d="M0 -.18 .045 -.045 .18 0 .045 .045 0 .18 -.045 .045 -.18 0 -.045 -.045Z" fill="#d9fff8"/>
+ </g>
+</svg>
+<div id="idle-telemetry" class="idle-telemetry" hidden aria-hidden="true">
+ <span class="idle-telemetry-caption" data-en="GRID DISTANCE">فاصله روی گرید</span>
+ <div><span data-en="Women">زن</span><strong id="idle-length-female">0.00</strong></div>
+ <div><span data-en="Men">مرد</span><strong id="idle-length-male">0.00</strong></div>
+ <div class="idle-telemetry-pose"><span data-en="Pose">پوز</span><strong id="idle-length-pose">0.00</strong></div>
+ <span class="idle-telemetry-unit" data-en="Grid units">واحد گرید</span>
+</div>
+<div id="orbit-samples" class="orbit-samples" role="group" aria-label="جنسیت گروه داده" data-en-label="Data sample sex">
+<button type="button" class="orbit-sample" data-sample="female" aria-pressed="true" aria-controls="orbit-readout" aria-label="نمونهٔ زنان" data-label="زن"></button>
+<button type="button" class="orbit-sample" data-sample="male" aria-pressed="false" aria-controls="orbit-readout" aria-label="نمونهٔ مردان" data-label="مرد"></button>
+</div>
+<div class="orbit-readout" id="orbit-intro" dir="auto">
+<p data-en="If life on Earth has shaped our bodies, how might life on Mars reshape them?">اگر بدن ما حاصل زندگی روی زمین است، زندگی روی مریخ چه بدنی خواهد ساخت؟</p>
+</div>
+<aside class="orbit-readout" id="orbit-readout" hidden dir="rtl" aria-label="اندازه‌های اطلس" data-en-label="Atlas measurements">
+<header><h2 id="orbit-title"></h2><span class="orbit-cursor" aria-hidden="true"></span></header>
+<div id="orbit-leaves" class="orbit-leaves"></div>
+<div id="orbit-controls" class="orbit-source-control">
+<label id="orbit-age-wrap" hidden><span data-en="Age group">گروه سنی</span><select id="orbit-dutch-age"><option value="4" data-en="20–60 years">۲۰ تا ۶۰ سال</option><option value="1" data-en="20–30 years">۲۰ تا ۳۰ سال</option><option value="2" data-en="31–60 years">۳۱ تا ۶۰ سال</option><option value="3" data-en="60 years and older">۶۰ سال به بالا</option></select></label>
+</div>
+<div class="orbit-stop" id="orbit-stop" aria-live="polite"></div>
+<div id="orbit-measure-focus" class="orbit-measure-focus" hidden role="status"><span></span><strong dir="ltr"></strong></div>
+<ul class="orbit-values" id="orbit-values"></ul><div id="orbit-guide" hidden></div><small id="orbit-caption"></small>
+</aside>
+<section id="orbit-social" class="orbit-social-panel" hidden aria-labelledby="social-title">
+ <p class="social-kicker" dir="ltr">10 / CONTEXT</p>
+ <h2 id="social-title" data-en="Social and economic context">زمینهٔ اجتماعی و اقتصادی</h2>
+ <div class="social-filters">
+  <label><span data-en="Indicator">شاخص</span><select id="social-metric"></select></label>
+ </div>
+ <p id="social-status" role="status"></p>
+ <div id="social-result" hidden>
+  <div class="social-reading"><h3 id="social-place"></h3><strong id="social-value"></strong></div>
+  <div class="social-chart-head">
+   <div class="social-chart-tabs" role="group" aria-label="نوع نمودار" data-en-label="Chart type">
+    <button type="button" data-social-chart="line" aria-pressed="true" data-en="Line">خطی</button>
+    <button type="button" data-social-chart="bar" aria-pressed="false" data-en="Columns">ستونی</button>
+   </div>
+   <p id="social-date"></p>
+  </div>
+  <div class="social-plot" id="social-plot">
+   <svg id="social-chart" viewBox="0 0 360 228" role="img"></svg>
+   <output id="social-tip" dir="auto" hidden></output>
+  </div>
+  <p class="social-legend"><span id="social-scale-low"></span><i aria-hidden="true"></i><span id="social-scale-high"></span></p>
+  <p id="social-note"></p>
+ </div>
+</section>
+</main>
+
+<script>
+const scene=document.querySelector('.scene');
+const layers=['#sky','#star-mid','#star-near'].map(x=>document.querySelector(x));
+function drawSky(){
+ const r=scene.getBoundingClientRect(), d=Math.min(devicePixelRatio||1,2);
+ const [c,mid,near]=layers.map(layer=>{
+  layer.width=Math.max(1,Math.round(r.width*d));layer.height=Math.max(1,Math.round(r.height*d));
+  const context=layer.getContext('2d');context.setTransform(layer.width,0,0,layer.height,0,0);return context;
+ });
+ let z=15143;const rng=()=>((z=(1664525*z+1013904223)>>>0)/4294967296);
+ function blob(x,y,a,b,color){c.save();c.translate(x,y);c.scale(a,b);const g=c.createRadialGradient(0,0,0,0,0,1);g.addColorStop(0,color);g.addColorStop(1,'transparent');c.fillStyle=g;c.fillRect(-1,-1,2,2);c.restore()}
+ for(let i=0;i<65;i++){let x=rng(), y=.69-.34*x+(rng()-.5)*.38;blob(x,y,.05+rng()*.18,.08+rng()*.20,i%4?'rgba(36,56,85,.052)':'rgba(92,71,110,.058)')}
+ const n=r.width<600?290:720;
+ for(let i=0;i<n;i++){let x=rng(),y=i%4===0?.66-.31*x+(rng()-.5)*.42:rng();let a=.10+Math.pow(rng(),2)*.55, s=(.32+Math.pow(rng(),6)*1.05)/r.width;
+ const layer=i%7===0?near:mid;
+ layer.fillStyle=i%6===1?'rgba(166,193,245,'+a+')':'rgba(217,224,234,'+a+')';layer.beginPath();layer.ellipse(x,y,s,s*r.width/r.height,0,0,Math.PI*2);layer.fill();}
+}
+const solidBlack=document.body.classList.contains('solid-black');
+if(!solidBlack)new ResizeObserver(drawSky).observe(scene);
+const curve=document.querySelector('.spiral');
+const squares=[[13,0,21],[0,8,13],[0,0,8],[8,0,5],[10,5,3],[8,6,2],[8,5,1],[9,5,1]].map(([x,y,u])=>{
+ const element=document.createElementNS('http://www.w3.org/2000/svg','rect');
+ for(const [key,val] of Object.entries({x,y,width:u,height:u,class:'tile-glow'}))element.setAttribute(key,val);
+ document.querySelector('#tiles').append(element);return {element,x,y,u};
+});
+const pathLen=curve.getTotalLength(), steps=Math.ceil(pathLen/.10);
+const arcPoints=Array.from({length:steps+1},(_,i)=>curve.getPointAtLength(pathLen*i/steps));
+let lit=null;
+function selectSquare(sq){if(lit===sq)return;lit?.element.classList.remove('on');sq?.element.classList.add('on');lit=sq}
+function highlight(x,y,pixelsPerUnit){
+ if(x<0||x>34||y<0||y>21){selectSquare(null);curve.classList.remove('selected');return}
+ const limit=12/pixelsPerUnit, d2=limit*limit;
+ const onArc=arcPoints.some(q=>(q.x-x)**2+(q.y-y)**2<=d2);
+ curve.classList.toggle('selected',onArc);
+ selectSquare(squares.find(q=>x>=q.x&&x<q.x+q.u&&y>=q.y&&y<q.y+q.u)??null);
+}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');let tx=0,ty=0,px=0,py=0,motion=0;
+function easeSky(){
+ motion=0;if(reduce.matches){for(const l of layers)l.style.transform='';px=py=0;return}
+ px+=(tx-px)*.12;py+=(ty-py)*.12;
+ if(Math.abs(tx-px)+Math.abs(ty-py)<.012){px=tx;py=ty;}
+ [3,7,13].forEach((d,i)=>{layers[i].style.transform='translate3d('+(-px*d).toFixed(2)+'px,'+(-py*d).toFixed(2)+'px,0) rotateX('+(py*d*.054).toFixed(3)+'deg) rotateY('+(-px*d*.054).toFixed(3)+'deg) scale(1.045)'});
+ if(px!==tx||py!==ty)motion=requestAnimationFrame(easeSky);
+}
+function aim(x,y){if(solidBlack)return;tx=x;ty=y;if(!motion)motion=requestAnimationFrame(easeSky)}
+const cadCrosshair=document.querySelector('#orbit-cad-crosshair');
+function updateCadCrosshair(x,y){
+ if(x<0||x>34||y<0||y>21){cadCrosshair.classList.remove('visible');return;}
+ const [u,v]=[x.toFixed(3),y.toFixed(3)];
+ const gap=.13;
+ cadCrosshair.setAttribute('d','M0 '+v+'H'+Math.max(0,x-gap).toFixed(3)+'M'+Math.min(34,x+gap).toFixed(3)+' '+v+'H34 M'+u+' 0V'+Math.max(0,y-gap).toFixed(3)+'M'+u+' '+Math.min(21,y+gap).toFixed(3)+'V21');
+ cadCrosshair.classList.add('visible');
+}
+window.addEventListener('pointermove',e=>{
+ if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
+ const b=scene.getBoundingClientRect(), scale=b.width/34;
+ const x=(e.clientX-b.left)/scale,y=(e.clientY-b.top)/scale;
+ updateCadCrosshair(x,y);
+ if(e.target.closest?.('.earth')){selectSquare(null);curve.classList.remove('selected');}
+ else highlight(x,y,scale);
+ if(!reduce.matches)aim(Math.max(-1,Math.min(1,e.clientX/innerWidth*2-1)),Math.max(-1,Math.min(1,e.clientY/innerHeight*2-1)));
+},{passive:true});
+function clearCursor(){cadCrosshair.classList.remove('visible');selectSquare(null);curve.classList.remove('selected');aim(0,0)}
+document.documentElement.addEventListener('pointerleave',clearCursor);window.addEventListener('blur',clearCursor);
+reduce.addEventListener('change',clearCursor);
+
+const C=document.querySelector('#planet'), pad=document.querySelector('#earth'), ctx=C.getContext('2d');
+const N=C.width, T=Math.PI*2, frame=ctx.createImageData(N,N), pix=frame.data;
+// Obliquity shown in an ecliptic-plane view. Only longitude changes.
+const axialTilt=23.44*Math.PI/180, ctAxis=Math.cos(axialTilt), stAxis=Math.sin(axialTilt);
+let theta=.46, texture=null, TW=0,TH=0,pending=false,grab=null;
+
+const dp=new Float32Array(N*N*4), inside=new Uint8Array(N*N);
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+ const i=y*N+x, nx=2*(x+.5)/N-1,ny=1-2*(y+.5)/N, q=nx*nx+ny*ny;
+ if(q>1)continue;inside[i]=1;const nz=Math.sqrt(1-q);dp.set([nx,ny,nz,Math.max(0,-.49*nx+.54*ny+.68*nz)],i*4);
+}
+window.readAtlasGlobeView=()=>({longitude:theta,tilt:axialTilt});
+function paint(){
+ pending=false;if(!texture)return;
+ const ct=Math.cos(theta),st=Math.sin(theta);
+ for(let i=0;i<N*N;i++){
+ if(!inside[i])continue;
+ const j=i*4,x=dp[j],y=dp[j+1],z=dp[j+2], l=dp[j+3];
+ const east=x*ctAxis-y*stAxis, v=x*stAxis+y*ctAxis;
+ const long=Math.atan2(east*ct+z*st,z*ct-east*st);
+ const u=Math.min(TW-1,Math.floor((long/T+.5)*TW));
+ const t=Math.min(TH-1,Math.max(0,Math.floor((.5-Math.asin(Math.max(-1,Math.min(1,v)))/Math.PI)*TH)));
+ const k=(t*TW+u)*4, land=texture[k]/255;
+ // Diffuse lighting only: no reflections or bright rim.
+ const water=13+10*l;
+ const white=216+30*l;
+ pix[j]=pix[j+1]=pix[j+2]=water*(1-land)+white*land;pix[j+3]=255;
+ }ctx.putImageData(frame,0,0);window.dispatchEvent(new CustomEvent('atlas:globe-view',{detail:{longitude:theta,tilt:axialTilt}}));
+}
+function queue(){if(!pending){pending=true;requestAnimationFrame(paint)}}
+function rotate(delta){if(Math.abs(delta)<1e-6)return;theta=(theta+delta)%T;queue()}
+window.stepAtlasIdleGlobe=(delta)=>{if(!grab)rotate(delta)};
+let globeSettle=0;
+window.aimAtlasGlobe=(longitude,animate=true)=>{
+ if(!Number.isFinite(longitude))return;
+ if(globeSettle)cancelAnimationFrame(globeSettle);globeSettle=0;
+ const origin=theta, delta=Math.atan2(Math.sin(longitude-origin),Math.cos(longitude-origin));
+ if(!animate||reduce.matches||Math.abs(delta)<.015){theta=longitude;queue();return;}
+ const start=performance.now();
+ const step=ts=>{const t=Math.min(1,(ts-start)/520);theta=origin+delta*(1-(1-t)**3);queue();globeSettle=t<1?requestAnimationFrame(step):0;};
+ globeSettle=requestAnimationFrame(step);
+};
+pad.addEventListener('pointerdown',e=>{if(grab||e.button!==0||e.target.closest('.social-pin'))return;if(globeSettle)cancelAnimationFrame(globeSettle);globeSettle=0;grab={id:e.pointerId,x:e.clientX,y:e.clientY};pad.setPointerCapture(e.pointerId)});
+pad.addEventListener('pointermove',e=>{if(grab?.id!==e.pointerId)return;const d=pad.clientWidth;const alongEquator=(grab.x-e.clientX)*ctAxis+(grab.y-e.clientY)*stAxis;rotate(alongEquator*2.8/d);grab.x=e.clientX;grab.y=e.clientY});
+for(const n of ['pointerup','pointercancel','lostpointercapture'])pad.addEventListener(n,e=>{if(grab?.id===e.pointerId)grab=null});
+pad.addEventListener('keydown',e=>{const m={ArrowLeft:.25,ArrowRight:-.25};if(m[e.key]){e.preventDefault();rotate(m[e.key])}});
+const map=new Image();
+map.onload=()=>{const b=document.createElement('canvas');TW=b.width=map.naturalWidth;TH=b.height=map.naturalHeight;const c=b.getContext('2d');c.drawImage(map,0,0);texture=c.getImageData(0,0,TW,TH).data;paint();pad.dataset.ready='true'};
+map.onerror=()=>{const status=document.querySelector('#status');status.dataset.mapError='true';status.textContent=window.atlasLanguage?.current==='en'?'The Earth map could not load.':'نقشهٔ زمین بارگیری نشد.'};
+map.src='./land.png';
+</script>
+<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js?v=12"></script><script src="./orbit-idle.js?v=12"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=12"></script>
+<script type="module" src="./orbit-3d.js?v=12"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if ((location.pathname.endsWith('/sheet-02.html') || new URL(location.href).searchParams.get('view')==='02') &&
+      !document.querySelector('#atlas-menu button[aria-pressed="true"]')) {
+    document.querySelectorAll('#atlas-menu button')[1]?.click();
+  }
+}, {once:true});
+</script>
+</body></html>

@@ -7,6 +7,7 @@
   button:$('#orbit-samples [data-sample="'+sample+'"]'),
   line:$('.idle-distance-'+sample), value:$('#idle-length-'+sample), x:0,y:0
  }));
+ pins.push({button:$('#atlas-vit-pose'),line:$('.idle-distance-pose'),value:$('#idle-length-pose'),x:0,y:0});
  const total=curve.getTotalLength();
  // The first arcs are the sides of the 21-, 13-, and 8-unit squares.
  const thirdStart=(21+13)*Math.PI/2, thirdEnd=(21+13+8)*Math.PI/2;
@@ -63,6 +64,9 @@
   active=e.detail;time=0;lastNumbers=-1e6;
   telemetry.hidden=true;lines.classList.remove('is-measuring');
   resume();
+ });
+ window.addEventListener('atlas:vit-heart-position',()=>{
+  registerPins();if(active&&reduced.matches)display(time,true);
  });
  document.addEventListener('visibilitychange',resume);
  reduced.addEventListener('change',resume);

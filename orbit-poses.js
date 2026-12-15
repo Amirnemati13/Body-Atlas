@@ -32,8 +32,9 @@
   '04A':[8],'04B':[9],'05A':[10],'05B':[11],'06A':[12],'06B':[13],
   '07A':[14],'07B':[15],'08A':[16],'08B':[17],'09A':[18],'09B':[19]
  };
- const extras={'01A':[20,27],'07B':[21,22,23,24,25,26]};
+ const extras={'01A':[2,20,27],'07B':[21,22,23,24,25,26]};
  const descriptions={
+  2:['ایستاده، نمای پهلو','Standing side view'],
   20:['گسترهٔ دو دست','Arm span'],21:['دسترسی بالای سر','Overhead reach'],22:['دسترسی نوک شست','Thumb-tip reach'],
   23:['دسترسی گرفتن','Grip reach'],24:['ساعد تا مرکز گرفتن','Forearm to grip'],25:['آرنج تا نوک انگشت','Elbow to fingertip'],
   26:['شانه تا آرنج','Shoulder to elbow'],27:['اندام فوقانی','Upper limb'],
@@ -88,6 +89,8 @@
   art.replaceChildren();
   window.dispatchEvent(new CustomEvent('atlas:pose-placement',{detail:null}));
   frame.hidden=false;
+  // Start 3D immediately while the existing artwork/measurement templates are resolving.
+  window.dispatchEvent(new CustomEvent('atlas:pose-selection',{detail:{code:sheet.code,ids,preview}}));
   Promise.all(ids.map(id=>{
    const preload=new Image();preload.src=path(id);return preload.decode();
   })).then(()=>{if(stamp===request)draw(ids);}).catch(()=>{
@@ -100,7 +103,7 @@
   if(key!==toolbarKey){
    toolbarKey=key;tools.replaceChildren();
    if(views.length)for(const id of [0,...views]){
-    const b=document.createElement('button');b.type='button';b.textContent=label(id);b.dataset.poseOption=id;
+    const b=document.createElement('button');b.type='button';b.className='atlas-star-control atlas-detail-star';b.setAttribute('aria-label',label(id));b.dataset.poseOption=id;const dot=document.createElement('span');dot.className='atlas-star-glyph';dot.setAttribute('aria-hidden','true');b.append(dot);
     b.addEventListener('click',()=>{if(detail===id&&!preview)return;preview=0;detail=id;toolbar();activeDraw();});
     tools.append(b);
    }
