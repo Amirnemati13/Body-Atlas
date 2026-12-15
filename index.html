@@ -39,7 +39,7 @@ html[lang="en"] #orbit-intro{direction:ltr}
 @keyframes orbit-intro-fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 #orbit-intro p{margin:0;color:#ececed;font-size:clamp(14px,1.5vw,22px);font-weight:550;line-height:1.65;text-align:start}
 @media(prefers-reduced-motion:reduce){.orbit-idle #orbit-intro{animation:none}}
-</style><link rel="stylesheet" href="./orbit-interface.css?v=11"><link rel="stylesheet" href="./orbit-3d.css?v=12">
+</style><link rel="stylesheet" href="./orbit-interface.css?v=14"><link rel="stylesheet" href="./orbit-3d.css?v=12">
 <link rel="stylesheet" href="./orbit-social.css?v=13">
 </head>
 <body class="solid-black orbit-idle"><header class="side-menu"><div class="orbit-units" id="orbit-unit-picker">
@@ -63,10 +63,13 @@ html[lang="en"] #orbit-intro{direction:ltr}
 <g id="proportions"><text class="fib-proportion" x="33.25" y="21.58" text-anchor="end" direction="ltr">1 · 1 · 2 · 3 · 5 · 8 · 13 · 21</text><text class="fib-proportion" x="33.25" y="22.20" text-anchor="end" direction="ltr">34 : 21 ≈ 1.619  |  φ ≈ 1.618</text></g>
 </svg>
 <svg id="orbit-dial" class="dial-ring" viewBox="0 0 240 240" tabindex="0" role="slider" aria-label="نقالهٔ انتخاب صدک یا حالت" data-en-label="Percentile or mode dial" aria-valuemin="1" aria-valuemax="5" aria-valuenow="3">
- <circle class="dial-edge" cx="120" cy="120" r="118.8"/><path class="dial-ticks" id="dial-ticks"/><path class="dial-quarter" id="dial-quarter"/><path class="dial-stop-notch" id="dial-notches"/><path class="dial-pointer" id="dial-marker"/><g id="dial-pin" pointer-events="none" aria-hidden="true"><path class="dial-pin-line" id="dial-pin-line"/><circle class="dial-pin-dot" r="2.4" id="dial-pin-dot"/><rect class="dial-pin-shape" rx="2.8" width="31" height="15" id="dial-pin-box"/><text class="dial-pin-text" text-anchor="middle" dominant-baseline="central" id="dial-pin-value"/></g>
- <path id="dial-capture" class="dial-capture" fill-rule="evenodd" d="M120 0 a120 120 0 1 1 0 240 a120 120 0 1 1 0 -240 Z M120 24 a96 96 0 1 0 0 192 a96 96 0 1 0 0 -192 Z"/>
+ <circle class="dial-edge" cx="120" cy="120" r="118.8"/><path class="dial-ticks" id="dial-ticks"/><path class="dial-quarter" id="dial-quarter"/><path class="dial-stop-notch" id="dial-notches"/><path class="dial-pointer" id="dial-marker"/><g id="dial-pin" aria-hidden="true"><path class="dial-pin-line" id="dial-pin-line"/><circle class="dial-pin-dot" r="2.4" id="dial-pin-dot"/><rect class="dial-pin-shape" rx="2.8" width="31" height="15" id="dial-pin-box"/><text class="dial-pin-text" text-anchor="middle" dominant-baseline="central" id="dial-pin-value"/></g>
+ <circle id="dial-capture" class="dial-capture" cx="120" cy="120" r="114" aria-hidden="true"/>
 </svg>
 <div class="earth" id="earth" tabindex="0" role="group" aria-label="کرهٔ زمین با محور ثابت ۲۳٫۴۴ درجه؛ با کشیدن در راستای استوا یا کلیدهای چپ و راست بچرخانید" data-en-label="Earth tilted at a fixed 23.44°. Drag along the equator or use the left and right arrow keys to rotate."><canvas id="planet" width="310" height="310" aria-hidden="true"></canvas><div id="social-map-pins" class="social-map-pins" hidden></div><div id="geo-layer" class="geo-layer" aria-label="کشورهای منبع داده روی کره" data-en-label="Dataset countries on Earth"><svg id="geo-wires" class="geo-wires" viewBox="0 0 100 100" aria-hidden="true"></svg></div></div>
+<aside id="orbit-country-key" class="orbit-country-key" hidden aria-labelledby="orbit-country-key-label">
+ <div id="orbit-country-key-label" data-country-key-label></div><div id="orbit-country-list"></div><div class="orbit-country-legend" data-country-key-legend></div>
+ </aside>
 <div id="status" dir="rtl" role="status"></div>
 <!-- Coastline data: Natural Earth 1:110m physical vectors (public domain): https://www.naturalearthdata.com/downloads/110m-physical-vectors/ -->
 <svg class="atlas-locked-cube" viewBox="0 0 21 21" aria-hidden="true">
@@ -274,8 +277,8 @@ map.onload=()=>{const b=document.createElement('canvas');TW=b.width=map.naturalW
 map.onerror=()=>{const status=document.querySelector('#status');status.dataset.mapError='true';status.textContent=window.atlasLanguage?.current==='en'?'The Earth map could not load.':'نقشهٔ زمین بارگیری نشد.'};
 map.src='./land.png';
 </script>
-<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js?v=12"></script><script src="./orbit-idle.js?v=12"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=13.1"></script>
-<script type="module" src="./orbit-3d.js?v=12"></script>
+<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js?v=14"></script><script src="./orbit-idle.js?v=12"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=13.1"></script>
+<script type="module" src="./orbit-3d.js?v=14"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
   if ((location.pathname.endsWith('/sheet-02.html') || new URL(location.href).searchParams.get('view')==='02') &&

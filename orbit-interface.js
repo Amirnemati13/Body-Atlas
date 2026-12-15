@@ -9,6 +9,7 @@ const get=id=>document.getElementById(id), menu=get('atlas-menu'), pane=get('orb
 const ring=get('orbit-dial'), hit=get('dial-capture'), dialNotches=get('dial-notches'), mark=get('dial-marker');
 const samples=[...get('orbit-samples').querySelectorAll('button')], age=get('orbit-dutch-age');
 let sample='female';
+const key=get('dial-pin'), countryKey=get('orbit-country-key'), countryList=get('orbit-country-list');
 const stop=get('orbit-stop'), vals=get('orbit-values'), guide=get('orbit-guide');
 const leavesHost=get('orbit-leaves'), caption=get('orbit-caption');
 const fa=new Intl.NumberFormat('fa-IR',{maximumFractionDigits:1});
@@ -39,7 +40,7 @@ function setAtlasIdle(next){
  if(idle===next)return;
  idle=next;
  document.body.classList.toggle("orbit-idle",next);
- pane.hidden=next;
+ pane.hidden=next;countryKey.hidden=next||social;
  ring.setAttribute('aria-hidden',String(next));
  ring.tabIndex=next?-1:0;
  if(next)menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
@@ -52,7 +53,7 @@ function setSocial(next){
  if(next)setAtlasIdle(false);
  document.body.classList.toggle('orbit-social-mode',next);
  socialPane.hidden=!next;socialPins.hidden=!next;
- pane.hidden=next||idle;pane.inert=next;
+ pane.hidden=next||idle;pane.inert=next;countryKey.hidden=next||idle;
  ring.setAttribute('aria-hidden',String(next||idle));ring.tabIndex=next||idle?-1:0;
  socialToggle.setAttribute('aria-pressed',String(next));
  if(next)menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
@@ -168,20 +169,38 @@ function typeWords(elements){
  cursor.getAnimations().forEach(a=>a.cancel());
  cursor.animate([{opacity:1},{opacity:.15,offset:.65},{opacity:.85}],{duration:Math.min(625,step*count+105),easing:'steps(4,end)'});
 }
-function set(i){if(idle)return;const next=wrap(i,stops().length);if(idx!==next){idx=next;render()}}
+function set(i){if(idle||social)return;const next=wrap(i,stops().length);if(idx!==next){idx=next;render()}}
 function angle(e){const b=ring.getBoundingClientRect();return Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))}
-hit.addEventListener('pointerdown',e=>{
- if(idle||e.button!==0)return;e.preventDefault();hit.setPointerCapture(e.pointerId);ring.focus({preventScroll:true});
- const a=angle(e);drag={id:e.pointerId,startIndex:idx,last:a,sum:0,changed:false};ring.classList.add('dragging');
+function stopAt(e){set(Math.round(angle(e)/tau*stops().length))}
+function begin(e){
+ if(idle||social||drag||e.button!==0||!e.isPrimary)return;
+ e.preventDefault();e.stopPropagation();
+ const a=angle(e);
+ drag={id:e.pointerId,last:a,sum:0,startIndex:idx,fromRing:e.target===hit};
+ ring.setPointerCapture(e.pointerId);ring.focus({preventScroll:true});ring.classList.add('dragging');
+ if(drag.fromRing)stopAt(e);
+}
+hit.addEventListener('pointerdown',begin);
+key.addEventListener('pointerdown',begin);
+ring.addEventListener('pointermove',e=>{
+ if(drag?.id!==e.pointerId)return;
+ const a=angle(e);
+ drag.sum+=Math.atan2(Math.sin(a-drag.last),Math.cos(a-drag.last));drag.last=a;
+ if(drag.fromRing)stopAt(e);
+ else set(drag.startIndex+Math.round(drag.sum/tau*stops().length));
 });
-hit.addEventListener('pointermove',e=>{
- if(drag?.id!==e.pointerId)return;const a=angle(e);drag.sum+=((a-drag.last+3*Math.PI)%tau)-Math.PI;drag.last=a;
- if(Math.abs(drag.sum)>.055)drag.changed=true;
- if(drag.changed)set(drag.startIndex+Math.round(drag.sum/tau*stops().length));
-});
-function end(e){if(drag?.id!==e.pointerId)return;if(e.type==='pointerup'&&!drag.changed)set(Math.round(angle(e)/tau*stops().length));drag=null;ring.classList.remove('dragging')}
-['pointerup','pointercancel','lostpointercapture'].forEach(x=>hit.addEventListener(x,end));
-hit.addEventListener('wheel',e=>{e.preventDefault();if(!e.deltaY)return;const now=Date.now();if(now-(hit.lastStep||0)<150)return;hit.lastStep=now;set(idx+(e.deltaY>0?1:-1))},{passive:false});
+function end(e){
+ if(drag?.id!==e.pointerId)return;
+ if(e.type==='pointerup'&&drag.fromRing)stopAt(e);
+ drag=null;ring.classList.remove('dragging');
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(x=>ring.addEventListener(x,end));
+ring.addEventListener('wheel',e=>{
+ if(idle||social||!e.deltaY)return;
+ e.preventDefault();
+ const now=performance.now();if(now-(ring.lastStep??-Infinity)<120)return;
+ ring.lastStep=now;set(idx+(e.deltaY>0?1:-1));
+},{passive:false});
 ring.addEventListener('keydown',e=>{
  const delta={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1};
  if(delta[e.key]){e.preventDefault();set(idx+delta[e.key]);}
@@ -208,10 +227,23 @@ const countries=[
 const geo=get('geo-layer'), wires=get('geo-wires'), xmlns='http://www.w3.org/2000/svg';
 const rad=Math.PI/180;
 let globeView=window.readAtlasGlobeView();
-function canSelect(c){return leaf().kind==='quant'?Object.hasOwn(leaf().sources,c.data):leaf().kind==='age'&&c.data==='ansur'}
+function canSelect(c){
+ const l=leaf();if(l.kind==='age')return c.data==='ansur';
+ const d=l.sources?.[c.data];
+ return l.kind==='quant'&&!!d&&((d.ageValues?.[age.value]??d.values)?.[sample]?.some(row=>row.some(Number.isFinite))??false);
+}
 function nameCountry(c){
  if(leaf().kind==='age'&&c.data==='ansur')return tr('آمریکا · CDC','United States · CDC');
  return tr(c.name,c.en)+(canSelect(c)?' · '+(c.data==='iran'?tr('صارمی و کاظم‌حقیقی','Saremi and Kazemhaghighi'):atlas.sources[c.data][0].split(' · ')[0]):tr(' · برای این برگ داده ندارد',' · No data for this sheet'));
+}
+function chooseCountry(c,center=false){
+ if(idle||social||!canSelect(c))return;
+ if(leaf().kind==='quant'&&src!==c.data){
+  const last=stops()[idx];src=c.data;
+  idx=stops().reduce((best,p,i)=>Math.abs(p-last)<Math.abs(stops()[best]-last)?i:best,0);
+  configure(true);
+ }
+ if(center)window.aimAtlasGlobe?.(c.lon*rad);
 }
 function initCountries(){
  for(const c of countries){
@@ -221,24 +253,28 @@ function initCountries(){
   c.btn=document.createElement('button');c.btn.type='button';c.btn.className='geo-btn';c.btn.dataset.country=c.code;
   c.btn.textContent=c.code;c.tip=document.createElement('span');c.tip.className='geo-caption';c.tip.setAttribute('aria-hidden','true');c.btn.append(c.tip);
   c.btn.addEventListener('pointerdown',e=>e.stopPropagation());
-  c.btn.addEventListener('click',e=>{
-   e.stopPropagation();if(idle||!canSelect(c))return;
-   if(leaf().kind==='quant'){
-    const last=stops()[idx];src=c.data;const i=stops().indexOf(last);
-    idx=i<0?Math.floor(stops().length/2):i;configure(true);
-   }
-  });
+  c.btn.addEventListener('click',e=>{e.stopPropagation();chooseCountry(c);});
+  c.key=document.createElement('button');c.key.type='button';c.key.className='geo-btn geo-key-btn';c.key.dataset.country=c.code;c.key.textContent=c.code;
+  c.key.addEventListener('click',()=>chooseCountry(c,true));
+  countryList.append(c.key);
   geo.append(c.btn);
  }
 }
 function refreshCountries(){
  const color=atlas.cards[n].color;
- geo.style.setProperty('--geo-accent',color);ring.style.setProperty('--dial-accent',color);
+ ring.style.setProperty('--dial-accent',color);
+ countryKey.querySelector('[data-country-key-label]').textContent=tr('دادهٔ کشورها','Country data');
+ countryKey.querySelector('[data-country-key-legend]').textContent=tr('فیروزه‌ای: موجود · طوسی: ناموجود · زرد: انتخاب','Teal: available · Gray: unavailable · Yellow: selected');
+ ring.title=tr('برای تغییر مقدار، حلقه یا برچسب صدک را بکشید؛ کلیک و اسکرول هم کار می‌کنند.','Drag the ring or its label to change the value; click and scroll also work.');
  for(const c of countries){
   const can=canSelect(c), active=can&&(leaf().kind==='age'?c.data==='ansur':src===c.data);
-  c.btn.setAttribute('aria-disabled',String(!can));c.btn.setAttribute('aria-pressed',String(active));
-  const n=nameCountry(c);c.btn.setAttribute('aria-label',n);c.tip.textContent=n;
-  c.dot.style.opacity=can?(active?'1':'.83'):'.36';c.line.style.opacity=can?'1':'.40';
+  const state=active?'selected':can?'available':'missing';
+  const label=nameCountry(c)+(active?tr(' · انتخاب‌شده',' · Selected'):'');
+  for(const button of [c.btn,c.key]){
+   button.dataset.state=state;button.setAttribute('aria-disabled',String(!can));button.setAttribute('aria-pressed',String(active));button.setAttribute('aria-label',label);
+  }
+  c.key.title=label;c.tip.textContent=label;
+  c.dot.dataset.state=c.line.dataset.state=state;
  }
  placeCountries();
 }
@@ -268,8 +304,8 @@ function placeCountries(){
 window.addEventListener('atlas:globe-view',e=>{globeView=e.detail;placeCountries()});
 new ResizeObserver(placeCountries).observe(geo);
 for(const button of samples)button.onclick=()=>{
- if(sample!==button.dataset.sample){sample=button.dataset.sample;refreshSamples();render();}
+ if(sample!==button.dataset.sample){sample=button.dataset.sample;refreshSamples();refreshCountries();render();}
 };
-age.onchange=()=>render();
+age.onchange=()=>{refreshCountries();render()};
 initCountries();buttons();ring.setAttribute('aria-hidden','true');ring.tabIndex=-1;if(isEn())translateView();else configure();
 })();

@@ -233,3 +233,26 @@ html[lang=en] .orbit-pose-tools{direction:ltr}
 @keyframes orbit-meteor-flight{from{transform:translate(var(--flight-x),var(--flight-y))}to{transform:translate(0,0)}}
 @keyframes orbit-meteor-tail{0%{opacity:0}25%{opacity:.7}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.measure-meteor-flight{animation:none}.measure-meteor-tail{animation:none;opacity:0}}
+
+/* Independent hit zones: ring outside the Earth, and a draggable percentile label. */
+.dial-ring{z-index:4}
+.dial-capture{fill:none;stroke:transparent;stroke-width:31;pointer-events:stroke}
+.dial-ring:focus-visible .dial-edge,.dial-ring:has(.dial-capture:hover,#dial-pin-box:hover) .dial-edge{stroke-opacity:.93}
+#dial-pin{pointer-events:none}
+#dial-pin-box{pointer-events:all;cursor:grab;touch-action:none}
+.dial-ring.dragging #dial-pin-box{cursor:grabbing}
+.orbit-idle #dial-pin-box,.orbit-social-mode #dial-pin-box{pointer-events:none}
+
+:is(.geo-btn,.geo-dot,.geo-line)[data-state=available]{--geo-accent:#6ee0d3}
+:is(.geo-btn,.geo-dot,.geo-line)[data-state=selected]{--geo-accent:#ffd252}
+:is(.geo-btn,.geo-dot,.geo-line)[data-state=missing]{--geo-accent:#91969f}
+.geo-btn{min-width:21px;height:16px;font-size:9px}
+.geo-btn[aria-pressed=true]{background:#ffdb64;color:#211700;border-color:#fff0a5;z-index:3}
+.geo-btn[aria-disabled=true]{background:#17191d;border-color:#818792;color:#c5c8ce}
+.geo-line[data-state=missing]{stroke-opacity:.55}
+.orbit-country-key{position:absolute;top:34%;left:3%;width:16%;z-index:3;color:#d8e1e5;font:500 clamp(10px,.85vw,13px)/1.35 "Orbit Interface","Atlas Interface",sans-serif;direction:ltr;text-align:left}
+.orbit-country-key[hidden]{display:none}
+html[lang=fa] .orbit-country-key{direction:rtl;text-align:right}
+#orbit-country-list{display:flex;flex-wrap:wrap;gap:4px;margin:.4em 0;direction:ltr}
+.geo-key-btn{position:relative;top:auto;left:auto;transform:none;min-width:22px;height:18px;font-size:9px}
+.orbit-country-legend{max-width:100%;color:#b8c1ca;font-size:.86em}
