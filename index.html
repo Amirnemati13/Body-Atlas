@@ -35,8 +35,9 @@ body.solid-black{background:#000}body.solid-black .space{display:none}
 .fib-proportion{font-size:.33px;fill:#484c52}
 #orbit-intro{display:none;height:auto;overflow:visible;pointer-events:none;direction:rtl}
 html[lang="en"] #orbit-intro{direction:ltr}
-.orbit-idle #orbit-intro{display:block;animation:grid-scan .3s ease-out both}
-#orbit-intro p{margin:0;color:#ececed;font-size:clamp(11px,1.1vw,15px);font-weight:550;line-height:1.65;text-align:start}
+.orbit-idle #orbit-intro{display:block;animation:orbit-intro-fade .95s cubic-bezier(.21,.65,.32,1) both}
+@keyframes orbit-intro-fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#orbit-intro p{margin:0;color:#ececed;font-size:clamp(14px,1.5vw,22px);font-weight:550;line-height:1.65;text-align:start}
 @media(prefers-reduced-motion:reduce){.orbit-idle #orbit-intro{animation:none}}
 </style><link rel="stylesheet" href="./orbit-interface.css"></head>
 <body class="solid-black orbit-idle"><header class="side-menu"><div class="orbit-units" id="orbit-unit-picker">
@@ -101,7 +102,7 @@ html[lang="en"] #orbit-intro{direction:ltr}
 <button type="button" class="orbit-sample" data-sample="male" aria-pressed="false" aria-controls="orbit-readout" aria-label="نمونهٔ مردان" data-label="مرد"></button>
 </div>
 <div class="orbit-readout" id="orbit-intro" dir="auto">
-<p data-en="We believe human body dimensions will change once humans set foot on Mars!">ما فکر می‌کنیم با قدم گذاشتن انسان روی مریخ، ابعاد فیزیکی تغییر خواهد کرد!</p>
+<p data-en="If life on Earth has shaped our bodies, how might life on Mars reshape them?">اگر بدن ما حاصل زندگی روی زمین است، زندگی روی مریخ چه بدنی خواهد ساخت؟</p>
 </div>
 <aside class="orbit-readout" id="orbit-readout" hidden dir="rtl" aria-label="اندازه‌های اطلس" data-en-label="Atlas measurements">
 <header><h2 id="orbit-title"></h2><span class="orbit-cursor" aria-hidden="true"></span></header>
