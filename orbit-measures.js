@@ -201,7 +201,7 @@
  function bindRows(){
   for(const row of values.querySelectorAll('li')){
    const k=row.dataset.measureKey,label=row.firstElementChild;
-   if(!buttons.has(k)||label?.tagName==='BUTTON')continue;
+   if(!k||!label||label.tagName==='BUTTON')continue;
    const control=document.createElement('button');
    control.type='button';control.className='orbit-measure-row';
    control.append(...label.childNodes);label.replaceWith(control);
