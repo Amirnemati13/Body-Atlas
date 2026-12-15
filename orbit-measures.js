@@ -1,7 +1,7 @@
 (()=>{
  'use strict';
  const $=s=>document.querySelector(s), svg='http://www.w3.org/2000/svg';
- const ticks=$('#orbit-measure-ticks'), overlay=$('#orbit-measure-active'), stars=$('#orbit-measure-stars');
+ const ticks=$('#orbit-measure-ticks'), overlay=$('#orbit-measure-active');
  const focus=$('#orbit-measure-focus'), focusName=focus.querySelector('span'), focusValue=focus.querySelector('strong');
  const rulerX=21,rulerY=21;
  function line(parent,kind,x1,y1,x2,y2){
@@ -74,7 +74,7 @@
   26:{'Shoulder-to-Elbow Length':V(.300,.399,.744,-.125),'Upper Arm Length':V(.300,.399,.744,-.125)},
   27:{'Upper Arm Length':V(.40,.223,.452,-.09)}
  };
- let sheet=null,pose=null,basePose=null,buttons=new Map(),keySig='',hover=null,pinned=null;
+ let sheet=null,pose=null,basePose=null,measurements=new Map(),keySig='',hover=null,pinned=null;
  let preview=0,activeGraphic='',previousSheet='';
  const values=$('#orbit-values');
  const bridge={
@@ -124,17 +124,7 @@
   for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
   parent.append(e);return e;
  }
- function targetStar(x,y,sx,sy,index){
-  const tx=sx-x,ty=sy-y,dist=Math.hypot(tx,ty)||1;
-  const group=fragment('g',{class:'measure-meteor',transform:'translate('+x+' '+y+')'});
-  group.style.setProperty('--flight-x',tx+'px');group.style.setProperty('--flight-y',ty+'px');
-  group.style.setProperty('--flight-delay',index*45+'ms');
-  const flying=fragment('g',{class:'measure-meteor-flight'},group);
-  const tail=fragment('line',{class:'measure-meteor-tail',x1:0,y1:0,x2:tx/dist*1.7,y2:ty/dist*1.7},flying);
-  tail.style.setProperty('--flight-delay',index*45+'ms');
-  fragment('path',{class:'measure-target-star',d:'M0 -.135 .035 -.035 .135 0 .035 .035 0 .135 -.035 .035 -.135 0 -.035 -.035Z'},flying);
- }
- function drawGuide(g,chosen){
+ function drawGuide(g){
   const {x1,y1,x2,y2,axis,loop}=g;
   const mx=(x1+x2)/2,my=(y1+y2)/2,vert=axis==='v';
   const x=vert?Math.max(.6,Math.min(20.4,mx+g.offset*5.5)):mx;
@@ -142,8 +132,6 @@
   // A quiet CAD crosshair stays aligned to the active dimension.
   line(overlay,'measure-cad-lock',0,y,21,y);
   line(overlay,'measure-cad-lock',x,0,x,21);
-  const sx=chosen.g.axis==='v'?rulerX-.11:chosen.coord;
-  const sy=chosen.g.axis==='v'?chosen.coord:rulerY-.11;
   if(loop){
    fragment('ellipse',{class:'measure-dim measure-circumference',cx:mx,cy:my,rx:Math.abs(x2-x1)/2,ry:loop});
   }else if(vert){
@@ -155,14 +143,6 @@
    line(overlay,'measure-dim',x1,y,x2,y);
    for(const end of [x1,x2])line(overlay,'measure-dim',end,y-.13,end,y+.13);
   }
-  // The two copies originate at this very ruler star and retain its silhouette.
-  targetStar(x1,y1,sx,sy,0);targetStar(x2,y2,sx,sy,1);
- }
- function roundNodes(list,axis){
-  const lo=1.12,hi=axis==='v'?18.64:19.27, gap=.72;
-  list.sort((a,b)=>a.target-b.target);
-  for(let i=0;i<list.length;i++)list[i].coord=Math.max(lo+i*gap,Math.min(hi-(list.length-1-i)*gap,list[i].target));
-  for(let i=1;i<list.length;i++)list[i].coord=Math.max(list[i].coord,list[i-1].coord+gap);
  }
  function tidy(){
   overlay.replaceChildren();activeGraphic='';focus.hidden=true;hover=null;pinned=null;
@@ -170,11 +150,7 @@
   for(const row of values.querySelectorAll('[data-measure-active]'))row.removeAttribute('data-measure-active');
  }
  function pick(){
-  const key=hover??pinned,chosen=buttons.get(key);
-  for(const [k,{b}] of buttons){
-   b.setAttribute('aria-pressed',String(k===pinned));
-   b.toggleAttribute('data-in-flight',k===key&&!!chosen);
-  }
+  const key=hover??pinned,chosen=measurements.get(key);
   for(const row of values.querySelectorAll('li')){
    const active=!!chosen&&row.dataset.measureKey===key;
    row.toggleAttribute('data-measure-active',active);
@@ -193,9 +169,9 @@
    if(activeGraphic)overlay.replaceChildren();
    activeGraphic='';return;
   }
-  const graphic=JSON.stringify([key,g,chosen.coord]);
+  const graphic=JSON.stringify([key,g]);
   if(graphic!==activeGraphic){
-   overlay.replaceChildren();drawGuide(g,chosen);activeGraphic=graphic;
+   overlay.replaceChildren();drawGuide(g);activeGraphic=graphic;
   }
  }
  function bindRows(){
@@ -214,37 +190,18 @@
  }
  function show(){
   if(!sheet||!basePose||sheet.code!==basePose.code){
-   keySig='';stars.replaceChildren();buttons.clear();tidy();return;
+   keySig='';measurements.clear();tidy();return;
   }
   const list=sheet.measurements.map(m=>({m,g:specs(m,basePose)})).filter(x=>x.g);
-  for(const x of list)x.target=x.g.axis==='v'?Math.min(x.g.y1,x.g.y2??x.g.y1):Math.max(x.g.x1,x.g.x2??x.g.x1);
   const sig=sheet.code+'|'+basePose.placement.map(x=>x.id)+'|'+sheet.ageIndex+'|'+list.map(x=>x.m.key+':'+x.g.axis);
   if(sig!==keySig){
-   keySig=sig;const priorPinned=pinned;tidy();stars.replaceChildren();buttons.clear();
-   const vert=list.filter(x=>x.g.axis==='v'),horiz=list.filter(x=>x.g.axis==='h');
-   roundNodes(vert,'v');roundNodes(horiz,'h');
-   for(const {m,g,coord} of [...vert,...horiz]){
-    const b=document.createElement('button');b.type='button';b.className='orbit-measure-star';
-    b.dataset.axis=g.axis;b.style.left=((g.axis==='v'?rulerX:coord)*100/21)+'%';b.style.top=((g.axis==='v'?coord:rulerY)*100/21)+'%';
-    b.addEventListener('pointerenter',()=>{hover=m.key;pick();});
-    b.addEventListener('pointerleave',()=>{if(hover===m.key&&document.activeElement!==b)hover=null;pick();});
-    b.addEventListener('focus',()=>{hover=m.key;pick();});
-    b.addEventListener('blur',()=>{if(hover===m.key)hover=null;pick();});
-    b.addEventListener('click',()=>{
-     pinned=pinned===m.key?null:m.key;pick();
-    });
-    stars.append(b);buttons.set(m.key,{b,m,g,coord});
-   }
-   if(buttons.has(priorPinned))pinned=priorPinned;
+   keySig=sig;const priorPinned=pinned;tidy();
+   if(list.some(x=>x.m.key===priorPinned))pinned=priorPinned;
   }
-  for(const obj of list){
-   const item=buttons.get(obj.m.key);if(!item)continue;
-   item.m=obj.m;item.g=obj.g;
-   item.b.setAttribute('aria-label',obj.m.name+' · '+obj.m.value);
-  }
+  measurements=new Map(list.map(x=>[x.m.key,x]));
   bindRows();
   const underPointer=values.querySelector('li:hover');
-  if(underPointer&&buttons.has(underPointer.dataset.measureKey))hover=underPointer.dataset.measureKey;
+  if(underPointer&&measurements.has(underPointer.dataset.measureKey))hover=underPointer.dataset.measureKey;
   pick();
  }
  window.addEventListener('atlas:sheet',e=>{

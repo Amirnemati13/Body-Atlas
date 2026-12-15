@@ -95,7 +95,6 @@ html[lang="en"] #orbit-intro{direction:ltr}
 <figcaption id="orbit-pose-alt" class="orbit-pose-sr"></figcaption>
  <svg class="orbit-pose-art" id="orbit-pose-art" viewBox="0 0 21 21" aria-hidden="true"></svg>
  <svg class="orbit-measure-lines" id="orbit-measure-lines" viewBox="0 0 21 21" aria-hidden="true"><g id="orbit-measure-ticks"></g><g id="orbit-measure-active"></g></svg>
- <div class="orbit-measure-stars" id="orbit-measure-stars" role="group" aria-label="ستاره‌های اندازه‌گیری روی خط‌کش‌ها" data-en-label="Measurement stars on the rulers"></div>
  <div class="orbit-pose-tools" id="orbit-pose-tools" role="group" aria-label="نماهای تکمیلی" data-en-label="Detail views" hidden></div>
 </figure>
 <svg class="idle-trace" viewBox="0 0 34 21" aria-hidden="true">
@@ -275,7 +274,7 @@ map.onload=()=>{const b=document.createElement('canvas');TW=b.width=map.naturalW
 map.onerror=()=>{const status=document.querySelector('#status');status.dataset.mapError='true';status.textContent=window.atlasLanguage?.current==='en'?'The Earth map could not load.':'نقشهٔ زمین بارگیری نشد.'};
 map.src='./land.png';
 </script>
-<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js?v=12"></script><script src="./orbit-idle.js?v=12"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=12"></script>
+<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js?v=12"></script><script src="./orbit-idle.js?v=12"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=13.1"></script>
 <script type="module" src="./orbit-3d.js?v=12"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
