@@ -33,7 +33,8 @@ body.solid-black{background:#000}body.solid-black .space{display:none}
 .fib-number{font-size:.60px;fill:#5b5f65}
 .fib-number.small{font-size:.46px}
 .fib-proportion{font-size:.33px;fill:#484c52}
-#orbit-intro{display:none;height:auto;overflow:visible;pointer-events:none;direction:revert}
+#orbit-intro{display:none;height:auto;overflow:visible;pointer-events:none;direction:rtl}
+html[lang="en"] #orbit-intro{direction:ltr}
 .orbit-idle #orbit-intro{display:block;animation:grid-scan .3s ease-out both}
 #orbit-intro p{margin:0;color:#ececed;font-size:clamp(11px,1.1vw,15px);font-weight:550;line-height:1.65;text-align:start}
 @media(prefers-reduced-motion:reduce){.orbit-idle #orbit-intro{animation:none}}
