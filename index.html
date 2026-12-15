@@ -33,6 +33,10 @@ body.solid-black{background:#000}body.solid-black .space{display:none}
 .fib-number{font-size:.60px;fill:#5b5f65}
 .fib-number.small{font-size:.46px}
 .fib-proportion{font-size:.33px;fill:#484c52}
+#orbit-intro{display:none;height:auto;overflow:visible;pointer-events:none;direction:revert}
+.orbit-idle #orbit-intro{display:block;animation:grid-scan .3s ease-out both}
+#orbit-intro p{margin:0;color:#ececed;font-size:clamp(11px,1.1vw,15px);font-weight:550;line-height:1.65;text-align:start}
+@media(prefers-reduced-motion:reduce){.orbit-idle #orbit-intro{animation:none}}
 </style><link rel="stylesheet" href="./orbit-interface.css"></head>
 <body class="solid-black orbit-idle"><header class="side-menu"><div class="orbit-units" id="orbit-unit-picker">
 <button class="orbit-unit-trigger" id="orbit-unit-trigger" type="button" aria-label="واحد اندازه‌گیری" data-en-label="Measurement unit" aria-expanded="false" aria-controls="orbit-unit-list"><span id="orbit-unit-current">mm</span></button>
@@ -94,6 +98,9 @@ body.solid-black{background:#000}body.solid-black .space{display:none}
 <div id="orbit-samples" class="orbit-samples" role="group" aria-label="جنسیت گروه داده" data-en-label="Data sample sex">
 <button type="button" class="orbit-sample" data-sample="female" aria-pressed="true" aria-controls="orbit-readout" aria-label="نمونهٔ زنان" data-label="زن"></button>
 <button type="button" class="orbit-sample" data-sample="male" aria-pressed="false" aria-controls="orbit-readout" aria-label="نمونهٔ مردان" data-label="مرد"></button>
+</div>
+<div class="orbit-readout" id="orbit-intro" dir="auto">
+<p data-en="We believe human body dimensions will change once humans set foot on Mars!">ما فکر می‌کنیم با قدم گذاشتن انسان روی مریخ، ابعاد فیزیکی تغییر خواهد کرد!</p>
 </div>
 <aside class="orbit-readout" id="orbit-readout" hidden dir="rtl" aria-label="اندازه‌های اطلس" data-en-label="Atlas measurements">
 <header><h2 id="orbit-title"></h2><span class="orbit-cursor" aria-hidden="true"></span></header>
