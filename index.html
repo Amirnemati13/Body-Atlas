@@ -41,6 +41,7 @@ html[lang="en"] #orbit-intro{direction:ltr}
 @media(prefers-reduced-motion:reduce){.orbit-idle #orbit-intro{animation:none}}
 </style><link rel="stylesheet" href="./orbit-interface.css?v=14"><link rel="stylesheet" href="./orbit-3d.css?v=12">
 <link rel="stylesheet" href="./orbit-social.css?v=13">
+<link rel="stylesheet" href="./orbit-mobile.css?v=20">
 </head>
 <body class="solid-black orbit-idle"><header class="side-menu"><div class="orbit-units" id="orbit-unit-picker">
 <button class="orbit-unit-trigger" id="orbit-unit-trigger" type="button" aria-label="واحد اندازه‌گیری" data-en-label="Measurement unit" aria-expanded="false" aria-controls="orbit-unit-list"><span id="orbit-unit-current">mm</span></button>
@@ -216,7 +217,9 @@ function updateCadCrosshair(x,y){
 window.addEventListener('pointermove',e=>{
  if(e.pointerType!=='mouse'&&e.pointerType!=='pen')return;
  const b=scene.getBoundingClientRect(), scale=b.width/34;
- const x=(e.clientX-b.left)/scale,y=(e.clientY-b.top)/scale;
+ const p=matchMedia('(max-width:720px)').matches&&curve.getScreenCTM()?.inverse();
+ const pt=p?new DOMPoint(e.clientX,e.clientY).matrixTransform(p):null;
+ const x=pt?.x??(e.clientX-b.left)/scale,y=pt?.y??(e.clientY-b.top)/scale;
  updateCadCrosshair(x,y);
  if(e.target.closest?.('.earth')){selectSquare(null);curve.classList.remove('selected');}
  else highlight(x,y,scale);
@@ -277,7 +280,7 @@ map.onload=()=>{const b=document.createElement('canvas');TW=b.width=map.naturalW
 map.onerror=()=>{const status=document.querySelector('#status');status.dataset.mapError='true';status.textContent=window.atlasLanguage?.current==='en'?'The Earth map could not load.':'نقشهٔ زمین بارگیری نشد.'};
 map.src='./land.png';
 </script>
-<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js?v=14"></script><script src="./orbit-idle.js?v=12"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=13.1"></script>
+<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js?v=14"></script><script src="./orbit-idle.js?v=20"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=13.1"></script>
 <script type="module" src="./orbit-3d.js?v=14"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {

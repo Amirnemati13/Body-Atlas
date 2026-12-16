@@ -21,8 +21,10 @@
   if(!bounds.width||!bounds.height)return;
   for(const p of pins){
    const b=p.button.getBoundingClientRect();
-   p.x=(b.x+b.width/2-bounds.x)*34/bounds.width;
-   p.y=(b.y+b.height/2-bounds.y)*21/bounds.height;
+   const ct=matchMedia('(max-width:720px)').matches&&curve.getScreenCTM()?.inverse();
+   const pt=ct?new DOMPoint(b.x+b.width/2,b.y+b.height/2).matrixTransform(ct):null;
+   p.x=pt?.x??(b.x+b.width/2-bounds.x)*34/bounds.width;
+   p.y=pt?.y??(b.y+b.height/2-bounds.y)*21/bounds.height;
    p.line.setAttribute('x2',p.x.toFixed(3));p.line.setAttribute('y2',p.y.toFixed(3));
   }
  }

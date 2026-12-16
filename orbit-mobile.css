@@ -1,0 +1,86 @@
+/* Portrait board: transpose the 34×21 mat.
+   Globe radius 2.8; tangent at the endpoint of the final R3 arc.
+   After transposition the endpoint is (5 + 3/sqrt(2), 10 + 3/sqrt(2)). */
+@media (max-width:720px){
+ :root{--m-rail:clamp(34px,10vw,44px);--m-gap:7px;--m-gutter:10px}
+ html,body{max-width:100%;overflow-x:clip;scrollbar-width:none}
+ body{
+  display:block;place-items:normal;min-height:100svh;
+  padding:max(var(--m-gutter),env(safe-area-inset-top)) 0 max(22px,env(safe-area-inset-bottom));
+ }
+ .scene{
+  --board-width:calc(100vw - var(--m-rail) - var(--m-gap) - 2 * var(--m-gutter) - env(safe-area-inset-left) - env(safe-area-inset-right));
+  --mat-h:calc(var(--board-width) * 34 / 21);
+  --mat-y:clamp(3px,calc((84svh - var(--mat-h))/3),38px);
+  --model-y:calc(var(--board-width) * 13 / 21);
+  --map-x:0.244829588392;
+  --map-center-y:0.482924826487;
+  --map-y:calc(var(--board-width) * var(--map-center-y));
+  --surface-end: max(calc(var(--mat-y) + var(--mat-h) + 22px),calc(92svh - 12px));
+  left:max(var(--m-gutter),env(safe-area-inset-left));width:var(--board-width);height:auto;aspect-ratio:auto;min-height:calc(100svh - 32px);
+  margin:0;
+  padding-top:var(--surface-end);padding-bottom:12px;
+ }
+ .side-menu{
+  position:fixed;inset:auto max(var(--m-gutter),env(safe-area-inset-right)) auto auto;
+  top:max(8px,env(safe-area-inset-top));bottom:auto;transform:none;
+  height:auto;max-height:calc(100svh - 16px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  padding-top:3px;padding-bottom:14px;gap:clamp(2px,.7svh,7px);justify-content:flex-start;
+ }
+ .menu-entry,.menu-slot,.menu-reveal{height:var(--m-rail)}
+ .menu-entry,.menu-slot,.orbit-languages,.orbit-units{width:var(--m-rail)}
+ .menu-slot{font-size:11px}
+ .menu-slots{gap:clamp(2px,.66svh,7px)}
+ .orbit-languages,.orbit-units,.orbit-refs-entry,.orbit-reset{position:relative;inset:auto;transform:none}
+ .orbit-languages{justify-content:space-evenly;gap:0}
+ .orbit-languages button{width:17px;height:17px;font-size:8px}
+ .orbit-reset{height:22px}
+ .orbit-social-entry{margin-top:0}
+ .orbit-refs-trigger{font-size:10px}
+ .orbit-unit-list button:nth-child(1){--shift-x:-39px;--rise:0px}
+ .orbit-unit-list button:nth-child(2){--shift-x:-39px;--rise:-19px}
+ .orbit-unit-list button:nth-child(3){--shift-x:-39px;--rise:-38px}
+ .side-menu .menu-reveal span{font-size:11px;padding-inline:7px}
+ .scene>.construction,.scene>.idle-trace{
+  inset:auto;left:0;top:var(--mat-y);width:var(--mat-h);height:var(--board-width);
+  transform-origin:0 0;transform:matrix(0,1,1,0,0,0);overflow:hidden;
+ }
+ .construction :is(#ruler-numbers,#proportions){display:none}
+ .scene>.space{inset:auto 0;top:var(--mat-y);height:var(--mat-h)}
+ .scene .earth,.scene .dial-ring{
+  left:calc(var(--map-x) * 100%);top:calc(var(--mat-y) + var(--map-y));width:26.6666666667%;
+ }
+ .scene .dial-ring{width:36.5%}
+ .scene .dial-pin-text{font-size:11px}
+ .scene .orbit-country-key{left:48%;top:calc(var(--mat-y) + var(--board-width)*.15);width:49%;font-size:9.5px}
+ .scene .orbit-country-legend{display:none}
+ #orbit-country-list{gap:3px}
+ .geo-key-btn{min-width:20px;height:20px;padding-inline:2px}
+ .scene .orbit-samples{inset:auto;left:0;top:var(--mat-y);width:100%;height:var(--mat-h)}
+ .scene .orbit-sample[data-sample=female]{left:16.667%;top:14.706%}
+ .scene .orbit-sample[data-sample=male]{left:30.952%;top:14.706%}
+ .scene :is(.orbit-poses,.orbit-idle-figure,.atlas-locked-cube){
+  left:0;top:calc(var(--mat-y) + var(--model-y));width:100%;height:var(--board-width);aspect-ratio:1;max-width:none;margin:0;
+ }
+ .scene :is(.atlas-3d-canvas,.atlas-vit-orbit){touch-action:pan-y!important}
+ .scene .atlas-3d-message,.scene .pilot-dim-text{font-size:10px}
+ #idle-telemetry:not([hidden]){left:49%;top:calc(var(--mat-y) + var(--board-width)*.13);width:49%;max-width:none;transform:none;gap:3px;flex-wrap:wrap}
+ .scene .orbit-readout,.scene .orbit-social-panel{
+  position:relative;inset:auto;margin:0;width:100%;height:auto;max-height:none;
+  overflow:visible;overscroll-behavior:auto;padding:9px 10px 17px;box-sizing:border-box;
+ }
+ .scene .orbit-readout{font-size:11.5px}
+ .scene .orbit-readout h2{font-size:13px}
+ .scene .orbit-readout small{font-size:10px}
+ .scene .orbit-readout button{min-height:32px}
+ .scene .orbit-measure-row{min-height:30px;padding-block:4px}
+ .scene #orbit-intro p{font-size:13px}
+ .orbit-social-mode .scene{--surface-end:calc(var(--mat-y) + var(--board-width) + 13px)}
+ .orbit-social-mode .scene .earth{left:48%;top:calc(var(--mat-y) + var(--board-width)*.54);width:82%}
+ .orbit-social-mode .scene .construction{clip-path:inset(0 38.235% 0 0)}
+}
+@media (max-width:720px) and (max-height:500px){
+ .side-menu{overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+ .side-menu>*{flex:none}
+ .side-menu .menu-entry,.side-menu .menu-slot,.side-menu .menu-reveal{height:31px}
+}
