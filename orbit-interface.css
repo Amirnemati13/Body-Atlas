@@ -256,3 +256,16 @@ html[lang=fa] .orbit-country-key{direction:rtl;text-align:right}
 #orbit-country-list{display:flex;flex-wrap:wrap;gap:4px;margin:.4em 0;direction:ltr}
 .geo-key-btn{position:relative;top:auto;left:auto;transform:none;min-width:22px;height:18px;font-size:9px}
 .orbit-country-legend{max-width:100%;color:#b8c1ca;font-size:.86em}
+
+/* Oven-style selector: notches, an inward-pointing handle and an upright readout. */
+.dial-ring .dial-edge{stroke-opacity:.22}
+.dial-ring .dial-quarter{stroke-opacity:.62;stroke-width:1}
+.dial-ring .dial-stop-notch{stroke:#b1bfc9;stroke-opacity:.82;stroke-width:1.65}
+.dial-ring .dial-pointer{stroke-width:2.2}
+#dial-grab{fill:transparent;pointer-events:all;touch-action:none;cursor:grab}
+#dial-drop{fill:color-mix(in srgb,var(--dial-accent) 18%,#0c151a);stroke:var(--dial-accent,#f04223);stroke-width:1.35;vector-effect:non-scaling-stroke;pointer-events:all;cursor:grab}
+#dial-grip-core{fill:#0b1015;stroke:#b9cbd884;stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}
+#dial-pin-value{fill:#f4fbff;font:700 10.75px/1 "Orbit Interface",monospace;font-variant-numeric:tabular-nums;direction:ltr;pointer-events:none}
+.dial-ring:is(.dragging,:focus-visible) #dial-drop{stroke:#ffd68e}
+.dial-ring.dragging :is(#dial-grab,#dial-drop){cursor:grabbing}
+.orbit-idle :is(#dial-grab,#dial-drop),.orbit-social-mode :is(#dial-grab,#dial-drop){pointer-events:none}

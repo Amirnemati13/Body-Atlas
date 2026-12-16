@@ -18,13 +18,21 @@ let idle=true,social=false,n=0, ab=0, src='ansur', idx=2, drag=null, displayedCo
 const leaf=()=>atlas.cards[n].leaves[ab];
 const data=()=>leaf().sources?.[src];
 const stops=()=>leaf().kind==='quant'?data().p:leaf().kind==='age'?leaf().ages:leaf().guides.map((_,i)=>i+1);
-const wrap=(i,len)=>((i%len)+len)%len;
+const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 function safeText(target,t){target.textContent=t}
 function xy(r,a){return [120+Math.sin(a)*r,120-Math.cos(a)*r]}
 function stroke(r1,r2,a){const p=xy(r1,a),q=xy(r2,a);return 'M'+p.map(x=>x.toFixed(3)).join(' ')+'L'+q.map(x=>x.toFixed(3)).join(' ')}
-const tau=Math.PI*2;
-get('dial-ticks').setAttribute('d',Array.from({length:365},(_,i)=>stroke(i%5===0?111.5:115,118.1,i*tau/365)).join(' '));
-get('dial-quarter').setAttribute('d',Array.from({length:4},(_,i)=>stroke(108,119.5,i*tau/4)).join(' '));
+const sweep=1.5*Math.PI, startAngle=-sweep/2, finishAngle=sweep/2;
+const stopAngle=(i,k)=>k<=1?0:startAngle+i*sweep/(k-1);
+const stepSize=k=>sweep/Math.max(1,k-1);
+function arc(r,a,b){
+ const point=t=>xy(r,t).map(x=>x.toFixed(3)).join(' ');
+ return 'M'+point(a)+' A'+r+' '+r+' 0 '+(b-a>Math.PI?1:0)+' 1 '+point(b);
+}
+const fullCircle=r=>arc(r,0,Math.PI)+arc(r,Math.PI,2*Math.PI);
+hit.setAttribute('d',fullCircle(116));
+get('dial-ticks').setAttribute('d',Array.from({length:180},(_,i)=>stroke(i%5===0?110.8:114.7,117.9,i*2*Math.PI/180)).join(' '));
+get('dial-quarter').setAttribute('d',fullCircle(120));
 function buttons(){
  atlas.cards.forEach((c,i)=>{
   const li=document.createElement('div'), b=document.createElement('button'), reveal=document.createElement('span'), name=document.createElement('span');
@@ -103,7 +111,7 @@ function configure(keep=false){
  const k=stops().length;
  if(!keep)idx=kind==='guide'?0:kind==='age'?Math.floor(k/2):Math.max(0,stops().indexOf(50));
  else idx=Math.min(idx,k-1);
- dialNotches.setAttribute('d',Array.from({length:k},(_,i)=>stroke(106.5,119.4,i*tau/k)).join(' '));
+ dialNotches.setAttribute('d',Array.from({length:k},(_,i)=>stroke(102.8,120,stopAngle(i,k))).join(' '));
  render(true);
 }
 function refreshSamples(){
@@ -125,7 +133,7 @@ window.addEventListener('atlas:unit',()=>render());
 function render(full=false){
  const l=leaf(), s=stops(), k=s.length; const label=l.kind==='quant'?tr('صدک P','Percentile P')+s[idx]:l.kind==='age'?tr('سن '+fa.format(s[idx])+' سال','Age '+s[idx]+' years'):translated(l.guides[idx][0]);
  ring.setAttribute('aria-valuemax',String(k));ring.setAttribute('aria-valuenow',String(idx+1));ring.setAttribute('aria-valuetext',label);
- paintPin(idx*tau/k,l.kind==='quant'?'P'+s[idx]:l.kind==='age'?s[idx]+'Y':String(idx+1).padStart(2,'0'));
+ paintPin(stopAngle(idx,k),l.kind==='quant'?'P'+s[idx]:l.kind==='age'?s[idx]+'Y':String(idx+1).padStart(2,'0'));
  stop.replaceChildren();const b=document.createElement('bdi');b.textContent=l.kind==='quant'?'P'+s[idx]:l.kind==='age'?en.format(s[idx])+' Y':String(idx+1).padStart(2,'0');stop.append(b,document.createTextNode(l.kind==='quant'?tr(' · صدک',' · Percentile'):l.kind==='age'?tr(' · سن',' · Age'):tr(' · راهنمای کیفی',' · Qualitative guide')));
  const measurements=[];
  vals.replaceChildren();guide.replaceChildren();guide.hidden=l.kind!=='guide';vals.hidden=l.kind==='guide';
@@ -169,29 +177,39 @@ function typeWords(elements){
  cursor.getAnimations().forEach(a=>a.cancel());
  cursor.animate([{opacity:1},{opacity:.15,offset:.65},{opacity:.85}],{duration:Math.min(625,step*count+105),easing:'steps(4,end)'});
 }
-function set(i){if(idle||social)return;const next=wrap(i,stops().length);if(idx!==next){idx=next;render()}}
-function angle(e){const b=ring.getBoundingClientRect();return Math.atan2(e.clientX-b.left-b.width/2,-(e.clientY-b.top-b.height/2))}
-function stopAt(e){set(Math.round(angle(e)/tau*stops().length))}
+function set(i){if(idle||social)return;const next=clamp(i,0,stops().length-1);if(idx!==next){idx=next;render()}}
+function angle(e){
+ const b=ring.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
+ if(Math.hypot(x,y)<b.width*.15)return null;
+ return Math.atan2(x,-y);
+}
+function snapToAngle(a){
+ const k=stops().length;
+ if(a!==null)set(k===1?0:Math.round((clamp(a,startAngle,finishAngle)-startAngle)/stepSize(k)));
+}
 function begin(e){
  if(idle||social||drag||e.button!==0||!e.isPrimary)return;
- e.preventDefault();e.stopPropagation();
  const a=angle(e);
- drag={id:e.pointerId,last:a,sum:0,startIndex:idx,fromRing:e.target===hit};
+ if(a===null)return;
+ e.preventDefault();e.stopPropagation();
+ const fromRing=e.target===hit;
+ drag={id:e.pointerId,last:a,knob:fromRing?clamp(a,startAngle,finishAngle):stopAngle(idx,stops().length)};
  ring.setPointerCapture(e.pointerId);ring.focus({preventScroll:true});ring.classList.add('dragging');
- if(drag.fromRing)stopAt(e);
+ if(fromRing)snapToAngle(drag.knob);
 }
 hit.addEventListener('pointerdown',begin);
 key.addEventListener('pointerdown',begin);
 ring.addEventListener('pointermove',e=>{
  if(drag?.id!==e.pointerId)return;
  const a=angle(e);
- drag.sum+=Math.atan2(Math.sin(a-drag.last),Math.cos(a-drag.last));drag.last=a;
- if(drag.fromRing)stopAt(e);
- else set(drag.startIndex+Math.round(drag.sum/tau*stops().length));
+ if(a===null){drag.last=null;return;}
+ if(drag.last===null){drag.last=a;return;}
+ const d=Math.atan2(Math.sin(a-drag.last),Math.cos(a-drag.last));
+ drag.knob=clamp(drag.knob+d,startAngle,finishAngle);
+ drag.last=a;snapToAngle(drag.knob);
 });
 function end(e){
  if(drag?.id!==e.pointerId)return;
- if(e.type==='pointerup'&&drag.fromRing)stopAt(e);
  drag=null;ring.classList.remove('dragging');
 }
 ['pointerup','pointercancel','lostpointercapture'].forEach(x=>ring.addEventListener(x,end));
@@ -204,18 +222,24 @@ ring.addEventListener('wheel',e=>{
 ring.addEventListener('keydown',e=>{
  const delta={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1};
  if(delta[e.key]){e.preventDefault();set(idx+delta[e.key]);}
- else if(['Home','End','Enter',' '].includes(e.key)){e.preventDefault();set(e.key==='Home'?0:e.key==='End'?stops().length-1:idx);}
+ else if(['Home','End'].includes(e.key)){e.preventDefault();set(e.key==='Home'?0:stops().length-1);}
 });
-
+const dialGrip=get('dial-grip'),dialValue=get('dial-pin-value');
+let paintedAngle=0,dialScale=1;
+function placePin(){
+ const a=paintedAngle, degrees=a*180/Math.PI, [x,y]=xy(120+16*dialScale,a);
+ key.setAttribute('transform',`translate(${x} ${y}) rotate(${degrees+180})`);
+ dialGrip.setAttribute('transform',`scale(${dialScale})`);
+ dialValue.setAttribute('transform',`rotate(${-degrees-180} 0 3)`);
+}
+new ResizeObserver(()=>{
+ const w=ring.getBoundingClientRect().width;
+ if(w>0){dialScale=240/w*(w<168?.91:1.0);placePin();}
+}).observe(ring);
 function paintPin(a,label){
- const p=xy(121,a), t=xy(134,a), right=Math.sin(a)>=0;
- mark.setAttribute('d',stroke(104,121,a));
- const line=get('dial-pin-line'), dot=get('dial-pin-dot'), box=get('dial-pin-box'), txt=get('dial-pin-value');
- const off=right?4:-4, ex=t[0]+off, ey=t[1];
- line.setAttribute('d','M'+p.map(x=>x.toFixed(2)).join(' ')+'L'+t.map(x=>x.toFixed(2)).join(' ')+'L'+ex.toFixed(2)+' '+ey.toFixed(2));
- dot.setAttribute('cx',p[0].toFixed(2));dot.setAttribute('cy',p[1].toFixed(2));
- box.setAttribute('x',(right?ex:ex-31).toFixed(2));box.setAttribute('y',(ey-7.5).toFixed(2));
- txt.setAttribute('x',(ex+(right?15.5:-15.5)).toFixed(2));txt.setAttribute('y',ey.toFixed(2));txt.textContent=label;
+ paintedAngle=a;
+ mark.setAttribute('d',stroke(102,118,a));
+ dialValue.textContent=label;placePin();
 }
 const countries=[
  {code:'US',data:'ansur',name:'آمریکا',en:'United States',lat:39,lon:-98},
@@ -265,7 +289,7 @@ function refreshCountries(){
  ring.style.setProperty('--dial-accent',color);
  countryKey.querySelector('[data-country-key-label]').textContent=tr('دادهٔ کشورها','Country data');
  countryKey.querySelector('[data-country-key-legend]').textContent=tr('فیروزه‌ای: موجود · طوسی: ناموجود · زرد: انتخاب','Teal: available · Gray: unavailable · Yellow: selected');
- ring.title=tr('برای تغییر مقدار، حلقه یا برچسب صدک را بکشید؛ کلیک و اسکرول هم کار می‌کنند.','Drag the ring or its label to change the value; click and scroll also work.');
+ ring.title=tr('نشانگر قطره‌ای را مانند ولوم بچرخانید یا یکی از خط‌های حلقه را لمس کنید.','Turn the teardrop handle or select a tick on the dial.');
  for(const c of countries){
   const can=canSelect(c), active=can&&(leaf().kind==='age'?c.data==='ansur':src===c.data);
   const state=active?'selected':can?'available':'missing';
