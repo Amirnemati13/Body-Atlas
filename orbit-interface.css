@@ -269,3 +269,8 @@ html[lang=fa] .orbit-country-key{direction:rtl;text-align:right}
 .dial-ring:is(.dragging,:focus-visible) #dial-drop{stroke:#ffd68e}
 .dial-ring.dragging :is(#dial-grab,#dial-drop){cursor:grabbing}
 .orbit-idle :is(#dial-grab,#dial-drop),.orbit-social-mode :is(#dial-grab,#dial-drop){pointer-events:none}
+
+.orbit-iran-picker{margin:6px 0;display:flex;align-items:center;flex-wrap:wrap;gap:5px;color:#c5dcdf;font-size:11px}
+.orbit-iran-picker[hidden]{display:none}
+.orbit-iran-picker select{max-width:100%;box-sizing:border-box;background:#101a24;color:#e4f3f5;border:1px solid #50808b;border-radius:3px;padding:3px 5px;font:inherit}
+.orbit-iran-picker select:focus-visible{outline:2px solid #adf4e5;outline-offset:2px}

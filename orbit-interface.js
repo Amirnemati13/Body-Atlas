@@ -17,6 +17,9 @@ const en=new Intl.NumberFormat('en',{maximumFractionDigits:1,useGrouping:false})
 let idle=true,social=false,n=0, ab=0, src='ansur', idx=2, drag=null, displayedCode=null;
 const leaf=()=>atlas.cards[n].leaves[ab];
 const data=()=>leaf().sources?.[src];
+const iranSource=get('orbit-iran-source'), iranPicker=get('orbit-iran-picker');
+const isIran=k=>k==='iran'||k==='iran2015';
+let iranPreference='iran';
 const stops=()=>leaf().kind==='quant'?data().p:leaf().kind==='age'?leaf().ages:leaf().guides.map((_,i)=>i+1);
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 function safeText(target,t){target.textContent=t}
@@ -94,7 +97,7 @@ function translateView(){
 }
 window.addEventListener('atlas:language',translateView);
 function configure(keep=false){
- if(leaf().kind==='quant'&&!leaf().sources[src])src='ansur';
+ if(leaf().kind==='quant'&&!leaf().sources[src])src=isIran(src)?(leaf().sources[iranPreference]?iranPreference:leaf().sources.iran?'iran':leaf().sources.iran2015?'iran2015':'ansur'):'ansur';
  if(displayedCode!==leaf().code){pane.scrollTop=0;displayedCode=leaf().code;}
  pane.style.setProperty('--reading-tone',atlas.cards[n].color);
  safeText(get('orbit-title'),translated(leaf().name));
@@ -107,6 +110,7 @@ function configure(keep=false){
  const kind=leaf().kind;
  get('orbit-controls').hidden=kind!=='quant'||src!=='dined';
  refreshSamples();
+ refreshIran();
  refreshCountries();
  const k=stops().length;
  if(!keep)idx=kind==='guide'?0:kind==='age'?Math.floor(k/2):Math.max(0,stops().indexOf(50));
@@ -114,6 +118,24 @@ function configure(keep=false){
  dialNotches.setAttribute('d',Array.from({length:k},(_,i)=>stroke(102.8,120,stopAngle(i,k))).join(' '));
  render(true);
 }
+function refreshIran(){
+ const d=leaf().sources;
+ iranPicker.hidden=leaf().kind!=='quant'||!isIran(src);
+ get('orbit-iran-label').textContent=tr('منبع دادهٔ ایران','Iran dataset');
+ for(const o of iranSource.options){
+  o.textContent=o.value==='iran'?tr('صارمی و کاظم‌حقیقی · ۲۰۱۹','Saremi & Kazemhaghighi · 2019'):tr('صادقی و همکاران · کارگران · ۲۰۱۵','Sadeghi et al. · Workers · 2015');
+  o.disabled=!d?.[o.value];
+ }
+ if(isIran(src))iranSource.value=src;
+}
+iranSource.addEventListener('change',()=>{
+ const next=iranSource.value;if(!isIran(next)||!leaf().sources?.[next])return;
+ const last=stops()[idx];src=next;iranPreference=next;
+ // Preserve an exact percentile when published; otherwise move to the higher tied endpoint.
+ idx=stops().reduce((best,p,i)=>Math.abs(p-last)<=Math.abs(stops()[best]-last)?i:best,0);
+ configure(true);
+ iranSource.focus({preventScroll:true});
+});
 function refreshSamples(){
  const kind=leaf().kind;
  for(const button of samples){
@@ -140,7 +162,7 @@ function render(full=false){
  if(l.kind==='quant'){
   const d=data(), rows=(src==='dined'?(d.ageValues?.[age.value]??d.values):d.values)[sample];
   d.metrics.forEach((m,i)=>measurements.push(addMetric(translated(m),rows[i][idx],window.ATLAS_EN[m]??m)));
-  safeText(caption,translated(l.note));
+  safeText(caption,src==='iran2015'?tr('صادقی و همکاران (۲۰۱۵)، جدول ۲. نمونهٔ کارگران: ۳٬۰۰۰ مرد و ۷۲۰ زن. فقط صدک‌های ۵ و ۹۵؛ میانگین، صدک ۵۰ نیست.','Sadeghi et al. (2015), Table 2. Worker sample: 3,000 men and 720 women. P5 and P95 only; the mean is not P50.'):translated(l.note));
  }else if(l.kind==='age'){
   l.percent.forEach((p,j)=>measurements.push(addMetric(tr('قد · P','Stature · P')+p,l.values[sample][idx][j],'Growth P'+p)));
   safeText(caption,translated(l.note));
@@ -251,19 +273,25 @@ const countries=[
 const geo=get('geo-layer'), wires=get('geo-wires'), xmlns='http://www.w3.org/2000/svg';
 const rad=Math.PI/180;
 let globeView=window.readAtlasGlobeView();
+function countryData(c){
+ if(c.data!=='iran')return c.data;
+ const d=leaf().sources;
+ return d?.[iranPreference]?iranPreference:d?.iran?'iran':d?.iran2015?'iran2015':'iran';
+}
 function canSelect(c){
  const l=leaf();if(l.kind==='age')return c.data==='ansur';
- const d=l.sources?.[c.data];
+ const d=l.sources?.[countryData(c)];
  return l.kind==='quant'&&!!d&&((d.ageValues?.[age.value]??d.values)?.[sample]?.some(row=>row.some(Number.isFinite))??false);
 }
 function nameCountry(c){
  if(leaf().kind==='age'&&c.data==='ansur')return tr('آمریکا · CDC','United States · CDC');
- return tr(c.name,c.en)+(canSelect(c)?' · '+(c.data==='iran'?tr('صارمی و کاظم‌حقیقی','Saremi and Kazemhaghighi'):atlas.sources[c.data][0].split(' · ')[0]):tr(' · برای این برگ داده ندارد',' · No data for this sheet'));
+ return tr(c.name,c.en)+(canSelect(c)?' · '+(c.data==='iran'?(countryData(c)==='iran2015'?tr('صادقی و همکاران ۲۰۱۵','Sadeghi et al. 2015'):tr('صارمی و کاظم‌حقیقی','Saremi and Kazemhaghighi')):atlas.sources[c.data][0].split(' · ')[0]):tr(' · برای این برگ داده ندارد',' · No data for this sheet'));
 }
 function chooseCountry(c,center=false){
  if(idle||social||!canSelect(c))return;
- if(leaf().kind==='quant'&&src!==c.data){
-  const last=stops()[idx];src=c.data;
+ const next=countryData(c);
+ if(leaf().kind==='quant'&&src!==next){
+  const last=stops()[idx];src=next;
   idx=stops().reduce((best,p,i)=>Math.abs(p-last)<Math.abs(stops()[best]-last)?i:best,0);
   configure(true);
  }
@@ -291,7 +319,7 @@ function refreshCountries(){
  countryKey.querySelector('[data-country-key-legend]').textContent=tr('فیروزه‌ای: موجود · طوسی: ناموجود · زرد: انتخاب','Teal: available · Gray: unavailable · Yellow: selected');
  ring.title=tr('نشانگر قطره‌ای را مانند ولوم بچرخانید یا یکی از خط‌های حلقه را لمس کنید.','Turn the teardrop handle or select a tick on the dial.');
  for(const c of countries){
-  const can=canSelect(c), active=can&&(leaf().kind==='age'?c.data==='ansur':src===c.data);
+  const can=canSelect(c), active=can&&(leaf().kind==='age'?c.data==='ansur':isIran(src)?c.data==='iran':src===c.data);
   const state=active?'selected':can?'available':'missing';
   const label=nameCountry(c)+(active?tr(' · انتخاب‌شده',' · Selected'):'');
   for(const button of [c.btn,c.key]){

@@ -39,7 +39,7 @@ html[lang="en"] #orbit-intro{direction:ltr}
 @keyframes orbit-intro-fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 #orbit-intro p{margin:0;color:#ececed;font-size:clamp(14px,1.5vw,22px);font-weight:550;line-height:1.65;text-align:start}
 @media(prefers-reduced-motion:reduce){.orbit-idle #orbit-intro{animation:none}}
-</style><link rel="stylesheet" href="./orbit-interface.css?v=23"><link rel="stylesheet" href="./orbit-3d.css?v=12">
+</style><link rel="stylesheet" href="./orbit-interface.css?v=24"><link rel="stylesheet" href="./orbit-3d.css?v=12">
 <link rel="stylesheet" href="./orbit-social.css?v=13">
 <link rel="stylesheet" href="./orbit-mobile.css?v=20">
 </head>
@@ -140,7 +140,7 @@ html[lang="en"] #orbit-intro{direction:ltr}
 </div>
 <div class="orbit-stop" id="orbit-stop" aria-live="polite"></div>
 <div id="orbit-measure-focus" class="orbit-measure-focus" hidden role="status"><span></span><strong dir="ltr"></strong></div>
-<ul class="orbit-values" id="orbit-values"></ul><div id="orbit-guide" hidden></div><small id="orbit-caption"></small>
+<div class="orbit-iran-picker" id="orbit-iran-picker" hidden><label id="orbit-iran-label" for="orbit-iran-source">منبع دادهٔ ایران</label><select id="orbit-iran-source"><option value="iran">۲۰۱۹</option><option value="iran2015">۲۰۱۵</option></select></div><ul class="orbit-values" id="orbit-values"></ul><div id="orbit-guide" hidden></div><small id="orbit-caption"></small>
 </aside>
 <section id="orbit-social" class="orbit-social-panel" hidden aria-labelledby="social-title">
  <p class="social-kicker" dir="ltr">10 / CONTEXT</p>
@@ -287,7 +287,7 @@ map.onload=()=>{const b=document.createElement('canvas');TW=b.width=map.naturalW
 map.onerror=()=>{const status=document.querySelector('#status');status.dataset.mapError='true';status.textContent=window.atlasLanguage?.current==='en'?'The Earth map could not load.':'نقشهٔ زمین بارگیری نشد.'};
 map.src='./land.png';
 </script>
-<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js"></script><script src="./orbit-interface.js?v=23"></script><script src="./orbit-idle.js?v=20"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=13.1"></script>
+<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js?v=24"></script><script src="./orbit-interface.js?v=24"></script><script src="./orbit-idle.js?v=20"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12"></script><script src="./orbit-measures.js?v=13.1"></script>
 <script type="module" src="./orbit-3d.js?v=14"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
