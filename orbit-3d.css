@@ -42,3 +42,8 @@
 
 /* Numbered sheets are driven by their measurement rows; the idle pose toggle remains visible. */
 #atlas-3d-toolbar,#atlas-3d-variants,.orbit-pose-tools:not([hidden]){display:none!important}
+
+.atlas-growth-line,.atlas-growth-extension{fill:none;stroke:#99e2db;vector-effect:non-scaling-stroke}
+.atlas-growth-line{stroke-width:1.4}.atlas-growth-extension{stroke-width:1;opacity:.52}
+.atlas-growth-label-bg{fill:#09151d;fill-opacity:.94;stroke:#579d9d;stroke-width:.8}
+.atlas-growth-label{font-size:11px;font-weight:650;fill:#e8fffc;unicode-bidi:plaintext}

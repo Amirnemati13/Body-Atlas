@@ -150,7 +150,7 @@
   for(const row of values.querySelectorAll('[data-measure-active]'))row.removeAttribute('data-measure-active');
  }
  function pick(){
-  const key=hover??pinned,chosen=measurements.get(key);
+  const key=hover??pinned??(sheet?.kind==='age'?'Growth P50':null),chosen=measurements.get(key);
   for(const row of values.querySelectorAll('li')){
    const active=!!chosen&&row.dataset.measureKey===key;
    row.toggleAttribute('data-measure-active',active);
@@ -169,9 +169,14 @@
    if(activeGraphic)overlay.replaceChildren();
    activeGraphic='';return;
   }
-  const graphic=JSON.stringify([key,g]);
+  const graphic=JSON.stringify([key,g,chosen.m.value]);
   if(graphic!==activeGraphic){
-   overlay.replaceChildren();drawGuide(g);activeGraphic=graphic;
+   overlay.replaceChildren();drawGuide(g);
+   if(sheet?.kind==='age'){
+    const tag=fragment('text',{x:Math.min(18.7,g.x1+.85),y:(g.y1+g.y2)/2,class:'atlas-growth-label-2d','text-anchor':'start',direction:'ltr'});
+    tag.textContent=chosen.m.value;
+   }
+   activeGraphic=graphic;
   }
  }
  function bindRows(){

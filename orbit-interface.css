@@ -274,3 +274,5 @@ html[lang=fa] .orbit-country-key{direction:rtl;text-align:right}
 .orbit-iran-picker[hidden]{display:none}
 .orbit-iran-picker select{max-width:100%;box-sizing:border-box;background:#101a24;color:#e4f3f5;border:1px solid #50808b;border-radius:3px;padding:3px 5px;font:inherit}
 .orbit-iran-picker select:focus-visible{outline:2px solid #adf4e5;outline-offset:2px}
+
+.atlas-growth-label-2d{fill:#e8fffc;stroke:#09151d;stroke-width:.05;paint-order:stroke;font-size:.35px;font-weight:650}

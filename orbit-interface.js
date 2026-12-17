@@ -172,7 +172,7 @@ function render(full=false){
   safeText(caption,tr('این برگ راهنمای کیفی است و صدک عددی ندارد.','This is a qualitative guide; no numeric percentiles apply.'));
  }
  typeWords(full?[get('orbit-title'),...leavesHost.children,stop,l.kind==='guide'?guide:vals,caption]:[stop,l.kind==='guide'?guide:vals]);
- if(!idle&&!social)window.dispatchEvent(new CustomEvent('atlas:sheet',{detail:{code:l.code,kind:l.kind,guide:l.kind==='guide'?idx:null, ageIndex:l.kind==='age'?idx:null,measurements,name:translated(l.name)}}));
+ if(!idle&&!social)window.dispatchEvent(new CustomEvent('atlas:sheet',{detail:{code:l.code,kind:l.kind,guide:l.kind==='guide'?idx:null, ageIndex:l.kind==='age'?idx:null,growth:l.kind==='age'?{ages:l.ages,percent:l.percent,stature:l.values[sample],sample}:null,measurements,name:translated(l.name)}}));
 }
 const typingMotion=matchMedia('(prefers-reduced-motion: reduce)');
 function typeWords(elements){
