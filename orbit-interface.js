@@ -17,9 +17,8 @@ const en=new Intl.NumberFormat('en',{maximumFractionDigits:1,useGrouping:false})
 let idle=true,social=false,n=0, ab=0, src='ansur', idx=2, drag=null, displayedCode=null;
 const leaf=()=>atlas.cards[n].leaves[ab];
 const data=()=>leaf().sources?.[src];
-const iranSource=get('orbit-iran-source'), iranPicker=get('orbit-iran-picker');
 const isIran=k=>k==='iran'||k==='iran2015';
-let iranPreference='iran';
+let iranPreference='iran', irAnchor=null, irLeave=0;
 const stops=()=>leaf().kind==='quant'?data().p:leaf().kind==='age'?leaf().ages:leaf().guides.map((_,i)=>i+1);
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 function safeText(target,t){target.textContent=t}
@@ -54,6 +53,7 @@ function setAtlasIdle(next){
  pane.hidden=next;countryKey.hidden=next||social;
  ring.setAttribute('aria-hidden',String(next));
  ring.tabIndex=next?-1:0;
+ if(next)closeIrSources();
  if(next)menu.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));
  window.dispatchEvent(new CustomEvent('atlas:idle',{detail:next}));
 }
@@ -61,7 +61,7 @@ const socialToggle=get('orbit-social-toggle'), socialPane=get('orbit-social'), s
 function setSocial(next){
  if(next===social)return;
  social=next;
- if(next)setAtlasIdle(false);
+ if(next){closeIrSources();setAtlasIdle(false);}
  document.body.classList.toggle('orbit-social-mode',next);
  socialPane.hidden=!next;socialPins.hidden=!next;
  pane.hidden=next||idle;pane.inert=next;countryKey.hidden=next||idle;
@@ -81,6 +81,7 @@ get('orbit-reset').addEventListener('click',()=>{
 });
 document.addEventListener('keydown',e=>{
  if(e.defaultPrevented||e.key!=='Escape'||idle)return;
+ if(irAnchor){e.preventDefault();closeIrSources(true);return;}
  const selected=social?socialToggle:menu.querySelector('[aria-pressed=true]');
  setSocial(false);setAtlasIdle(true);selected?.focus({preventScroll:true});
 });
@@ -110,32 +111,14 @@ function configure(keep=false){
  const kind=leaf().kind;
  get('orbit-controls').hidden=kind!=='quant'||src!=='dined';
  refreshSamples();
- refreshIran();
  refreshCountries();
+ closeIrSources();
  const k=stops().length;
  if(!keep)idx=kind==='guide'?0:kind==='age'?Math.floor(k/2):Math.max(0,stops().indexOf(50));
  else idx=Math.min(idx,k-1);
  dialNotches.setAttribute('d',Array.from({length:k},(_,i)=>stroke(102.8,120,stopAngle(i,k))).join(' '));
  render(true);
 }
-function refreshIran(){
- const d=leaf().sources;
- iranPicker.hidden=leaf().kind!=='quant'||!isIran(src);
- get('orbit-iran-label').textContent=tr('منبع دادهٔ ایران','Iran dataset');
- for(const o of iranSource.options){
-  o.textContent=o.value==='iran'?tr('صارمی و کاظم‌حقیقی · ۲۰۱۹','Saremi & Kazemhaghighi · 2019'):tr('صادقی و همکاران · کارگران · ۲۰۱۵','Sadeghi et al. · Workers · 2015');
-  o.disabled=!d?.[o.value];
- }
- if(isIran(src))iranSource.value=src;
-}
-iranSource.addEventListener('change',()=>{
- const next=iranSource.value;if(!isIran(next)||!leaf().sources?.[next])return;
- const last=stops()[idx];src=next;iranPreference=next;
- // Preserve an exact percentile when published; otherwise move to the higher tied endpoint.
- idx=stops().reduce((best,p,i)=>Math.abs(p-last)<=Math.abs(stops()[best]-last)?i:best,0);
- configure(true);
- iranSource.focus({preventScroll:true});
-});
 function refreshSamples(){
  const kind=leaf().kind;
  for(const button of samples){
@@ -285,7 +268,7 @@ function canSelect(c){
 }
 function nameCountry(c){
  if(leaf().kind==='age'&&c.data==='ansur')return tr('آمریکا · CDC','United States · CDC');
- return tr(c.name,c.en)+(canSelect(c)?' · '+(c.data==='iran'?(countryData(c)==='iran2015'?tr('صادقی و همکاران ۲۰۱۵','Sadeghi et al. 2015'):tr('صارمی و کاظم‌حقیقی','Saremi and Kazemhaghighi')):atlas.sources[c.data][0].split(' · ')[0]):tr(' · برای این برگ داده ندارد',' · No data for this sheet'));
+ return tr(c.name,c.en)+(canSelect(c)?' · '+(c.data==='iran'?(countryData(c)==='iran2015'?tr('۲۰۱۵','2015'):tr('۲۰۱۹','2019')):atlas.sources[c.data][0].split(' · ')[0]):tr(' · برای این برگ داده ندارد',' · No data for this sheet'));
 }
 function chooseCountry(c,center=false){
  if(idle||social||!canSelect(c))return;
@@ -297,6 +280,77 @@ function chooseCountry(c,center=false){
  }
  if(center)window.aimAtlasGlobe?.(c.lon*rad);
 }
+const irPopup=document.createElement('div');
+irPopup.id='orbit-ir-years';
+irPopup.className='orbit-ir-years';
+irPopup.hidden=true;
+irPopup.setAttribute('role','group');
+document.body.append(irPopup);
+function moveIrSources(){
+ if(!irAnchor||irPopup.hidden)return;
+ const b=irAnchor.getBoundingClientRect(),w=irPopup.offsetWidth,h=irPopup.offsetHeight;
+ if(irAnchor.hidden||b.width===0||b.bottom<=0||b.top>=innerHeight){closeIrSources();return}
+ irPopup.style.left=Math.max(5,Math.min(innerWidth-w-5,b.left+b.width*.5-w*.5))+'px';
+ irPopup.style.top=Math.max(5,b.top-h-5)+'px';
+}
+function closeIrSources(focusBack=false){
+ clearTimeout(irLeave);
+ if(!irAnchor)return;
+ const b=irAnchor;
+ irAnchor=null;
+ b.setAttribute('aria-expanded','false');
+ irPopup.hidden=true;
+ if(focusBack)b.focus({preventScroll:true});
+}
+function scheduleIrClose(){
+ clearTimeout(irLeave);
+ irLeave=setTimeout(()=>{
+  if(irAnchor&&!irAnchor.matches(':hover')&&!irPopup.matches(':hover')&&!irPopup.contains(document.activeElement))closeIrSources();
+ },200);
+}
+function openIrSources(anchor,keyboard=false){
+ if(idle||social||leaf().kind!=='quant'||!isIran(src))return;
+ if(irAnchor===anchor){clearTimeout(irLeave);return}
+ closeIrSources();
+ irAnchor=anchor;
+ irPopup.setAttribute('aria-label',tr('سال دادهٔ ایران','Iran dataset year'));
+ irPopup.replaceChildren();
+ const d=leaf().sources;
+ for(const [key,yr] of [['iran','2019'],['iran2015','2015']]){
+  const o=document.createElement('button');
+  o.type='button';o.dataset.iranYear=yr;o.textContent=tr(yr==='2015'?'۲۰۱۵':'۲۰۱۹',yr);
+  o.disabled=!d?.[key];
+  o.setAttribute('aria-pressed',String(src===key));
+  o.onclick=()=>{
+   const last=stops()[idx];
+   src=key;iranPreference=key;
+   idx=stops().reduce((best,v,i)=>Math.abs(v-last)<=Math.abs(stops()[best]-last)?i:best,0);
+   closeIrSources(true);configure(true);
+  };
+  irPopup.append(o);
+ }
+ irPopup.hidden=false;
+ anchor.setAttribute('aria-expanded','true');
+ moveIrSources();
+ if(keyboard)(irPopup.querySelector('[aria-pressed=true]:not(:disabled)')??irPopup.querySelector('button:not(:disabled)'))?.focus();
+}
+irPopup.addEventListener('pointerenter',()=>clearTimeout(irLeave));
+irPopup.addEventListener('pointerleave',scheduleIrClose);
+irPopup.addEventListener('focusout',e=>{if(!irPopup.contains(e.relatedTarget)&&e.relatedTarget!==irAnchor)scheduleIrClose()});
+document.addEventListener('pointerdown',e=>{if(irAnchor&&!irPopup.contains(e.target)&&!irAnchor.contains(e.target))closeIrSources()});
+window.addEventListener('resize',moveIrSources);
+window.addEventListener('scroll',moveIrSources,true);
+function bindIranButton(b,c,center){
+ b.setAttribute('aria-controls',irPopup.id);
+ b.setAttribute('aria-expanded','false');
+ b.addEventListener('click',e=>{
+  e.stopPropagation();
+  if(irAnchor===b){if(e.detail===0)irPopup.querySelector('button:not(:disabled)')?.focus();return;}
+  chooseCountry(c,center);openIrSources(b,e.detail===0);
+ });
+ b.addEventListener('pointerenter',e=>{if(e.pointerType!=='touch'&&b.dataset.state==='selected')openIrSources(b);});
+ b.addEventListener('pointerleave',scheduleIrClose);
+}
 function initCountries(){
  for(const c of countries){
   c.line=document.createElementNS(xmlns,'path');c.line.setAttribute('class','geo-line');
@@ -305,9 +359,11 @@ function initCountries(){
   c.btn=document.createElement('button');c.btn.type='button';c.btn.className='geo-btn';c.btn.dataset.country=c.code;
   c.btn.textContent=c.code;c.tip=document.createElement('span');c.tip.className='geo-caption';c.tip.setAttribute('aria-hidden','true');c.btn.append(c.tip);
   c.btn.addEventListener('pointerdown',e=>e.stopPropagation());
-  c.btn.addEventListener('click',e=>{e.stopPropagation();chooseCountry(c);});
+  if(c.code==='IR')bindIranButton(c.btn,c,false);
+  else c.btn.addEventListener('click',e=>{e.stopPropagation();chooseCountry(c);});
   c.key=document.createElement('button');c.key.type='button';c.key.className='geo-btn geo-key-btn';c.key.dataset.country=c.code;c.key.textContent=c.code;
-  c.key.addEventListener('click',()=>chooseCountry(c,true));
+  if(c.code==='IR')bindIranButton(c.key,c,true);
+  else c.key.addEventListener('click',()=>chooseCountry(c,true));
   countryList.append(c.key);
   geo.append(c.btn);
  }
@@ -352,6 +408,7 @@ function placeCountries(){
   c.dot.setAttribute('cx',c.x.toFixed(3));c.dot.setAttribute('cy',c.y.toFixed(3));
   c.line.setAttribute('d','M'+c.x.toFixed(3)+' '+c.y.toFixed(3)+'L'+c.bx.toFixed(3)+' '+c.by.toFixed(3));
  }
+ moveIrSources();
 }
 window.addEventListener('atlas:globe-view',e=>{globeView=e.detail;placeCountries()});
 new ResizeObserver(placeCountries).observe(geo);

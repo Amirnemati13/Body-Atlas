@@ -270,9 +270,15 @@ html[lang=fa] .orbit-country-key{direction:rtl;text-align:right}
 .dial-ring.dragging :is(#dial-grab,#dial-drop){cursor:grabbing}
 .orbit-idle :is(#dial-grab,#dial-drop),.orbit-social-mode :is(#dial-grab,#dial-drop){pointer-events:none}
 
-.orbit-iran-picker{margin:6px 0;display:flex;align-items:center;flex-wrap:wrap;gap:5px;color:#c5dcdf;font-size:11px}
-.orbit-iran-picker[hidden]{display:none}
-.orbit-iran-picker select{max-width:100%;box-sizing:border-box;background:#101a24;color:#e4f3f5;border:1px solid #50808b;border-radius:3px;padding:3px 5px;font:inherit}
-.orbit-iran-picker select:focus-visible{outline:2px solid #adf4e5;outline-offset:2px}
 
 .atlas-growth-label-2d{fill:#e8fffc;stroke:#09151d;stroke-width:.05;paint-order:stroke;font-size:.35px;font-weight:650}
+
+.orbit-ir-years{position:fixed;z-index:1300;width:72px;aspect-ratio:1.618;display:grid;grid-template-rows:1fr 1fr;gap:1px;padding:2px;box-sizing:border-box;direction:ltr;isolation:isolate;border-radius:4px;border:1px solid #99b9bc66;background:radial-gradient(ellipse at 50% 0%,#bddee23d 0%,#18303bd9 68%);backdrop-filter:blur(8px);box-shadow:0 3px 13px #02080a8c,0 0 12px #8fd8d52c;pointer-events:auto;animation:orbit-ir-fog .17s ease-out}
+.orbit-ir-years[hidden]{display:none}
+.orbit-ir-years::after{content:'';position:absolute;top:100%;left:0;right:0;height:6px}
+.orbit-ir-years button{color:#eefafe;background:transparent;border:0;border-radius:2px;min-width:0;font:650 10px/1 "Orbit Interface","Atlas Interface",Tahoma,sans-serif;cursor:pointer;padding:0}
+.orbit-ir-years button[aria-pressed=true]{background:#eacc6240;color:#fff1b0}
+.orbit-ir-years button:not(:disabled):hover,.orbit-ir-years button:focus-visible{background:#bfe4e746;outline:1px solid #d4f4f298}
+.orbit-ir-years button:disabled{opacity:.4;cursor:not-allowed}
+@keyframes orbit-ir-fog{from{opacity:0;transform:translateY(3px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+@media(prefers-reduced-motion:reduce){.orbit-ir-years{animation:none}}
