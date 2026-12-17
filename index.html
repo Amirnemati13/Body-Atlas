@@ -39,8 +39,8 @@ html[lang="en"] #orbit-intro{direction:ltr}
 @keyframes orbit-intro-fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 #orbit-intro p{margin:0;color:#ececed;font-size:clamp(14px,1.5vw,22px);font-weight:550;line-height:1.65;text-align:start}
 @media(prefers-reduced-motion:reduce){.orbit-idle #orbit-intro{animation:none}}
-</style><link rel="stylesheet" href="./orbit-interface.css?v=26"><link rel="stylesheet" href="./orbit-3d.css?v=26">
-<link rel="stylesheet" href="./orbit-social.css?v=13">
+</style><link rel="stylesheet" href="./orbit-interface.css?v=26"><link rel="stylesheet" href="./orbit-3d.css?v=atlas-interactions-1">
+<link rel="stylesheet" href="./orbit-social.css?v=atlas-interactions-1">
 <link rel="stylesheet" href="./orbit-mobile.css?v=20">
 </head>
 <body class="solid-black orbit-idle"><header class="side-menu"><div class="orbit-units" id="orbit-unit-picker">
@@ -287,10 +287,18 @@ map.onload=()=>{const b=document.createElement('canvas');TW=b.width=map.naturalW
 map.onerror=()=>{const status=document.querySelector('#status');status.dataset.mapError='true';status.textContent=window.atlasLanguage?.current==='en'?'The Earth map could not load.':'نقشهٔ زمین بارگیری نشد.'};
 map.src='./land.png';
 </script>
-<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js?v=24"></script><script src="./orbit-interface.js?v=26-lab"></script><script src="./orbit-idle.js?v=20"></script><script src="./orbit-social.js?v=13"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12-lab"></script><script src="./orbit-measures.js?v=25"></script>
-<link rel="stylesheet" href="./orbit-lightlab.css?v=1"><script src="./orbit-lightlab.js?v=1"></script><script type="module" src="./orbit-3d.js?v=26"></script>
+<script src="./atlas-language.js"></script><script src="./atlas-en.js"></script><script src="./orbit-units.js"></script><script src="./atlas-data.js?v=24"></script><script src="./orbit-interface.js?v=atlas-interactions-1"></script><script src="./orbit-idle.js?v=20"></script><script src="./orbit-social.js?v=atlas-interactions-1"></script><script src="./orbit-pose-assets.js"></script><script src="./orbit-poses.js?v=12-lab"></script><script src="./orbit-measures.js?v=atlas-interactions-1"></script>
+<link rel="stylesheet" href="./orbit-lightlab.css?v=1"><script src="./orbit-lightlab.js?v=atlas-interactions-1"></script><script type="module" src="./orbit-3d.js?v=atlas-interactions-1"></script>
 <script>
 document.addEventListener('DOMContentLoaded', () => {
+  const atlasDirectView = new URL(location.href).searchParams.get('view');
+  if (atlasDirectView === '10') {document.getElementById('orbit-social-toggle')?.click();return;}
+  if (atlasDirectView === '01B' || atlasDirectView === '09A') {
+    const section=document.querySelectorAll('#atlas-menu button')[atlasDirectView==='01B'?0:8];
+    if (section && section.getAttribute('aria-pressed') !== 'true') section.click();
+    document.querySelectorAll('#orbit-leaves button')[atlasDirectView==='01B'?1:0]?.click();
+    return;
+  }
   if(new URL(location.href).searchParams.get('view')==='09B'){document.querySelectorAll('#atlas-menu button')[8]?.click();document.querySelectorAll('#orbit-leaves button')[1]?.click();return;}
   if ((location.pathname.endsWith('/sheet-02.html') || new URL(location.href).searchParams.get('view')==='02') &&
       !document.querySelector('#atlas-menu button[aria-pressed="true"]')) {

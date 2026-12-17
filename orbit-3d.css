@@ -47,3 +47,9 @@
 .atlas-growth-line{stroke-width:1.4}.atlas-growth-extension{stroke-width:1;opacity:.52}
 .atlas-growth-label-bg{fill:#09151d;fill-opacity:.94;stroke:#579d9d;stroke-width:.8}
 .atlas-growth-label{font-size:9.5px;font-weight:650;fill:#e8fffc;unicode-bidi:plaintext}
+
+/* Match 09A drafting style across 2D fallbacks and growth. */
+.atlas-growth-line{stroke:#8cf5e8;stroke-width:1.35;filter:drop-shadow(0 0 3px #4bcec1)}
+.atlas-growth-extension{stroke:#8cf5e8;opacity:.52}
+.measure-ring-end{fill:#78e8db32;stroke:#78e8db86;stroke-width:1;vector-effect:non-scaling-stroke}
+.measure-cross-end{fill:none;stroke:#8cf5e8;stroke-width:1.35;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #4bcec1)}

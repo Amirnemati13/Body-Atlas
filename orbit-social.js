@@ -4,8 +4,12 @@ const $=s=>document.querySelector(s), S='http://www.w3.org/2000/svg';
 const field=$('#social-metric'), panel=$('#orbit-social'), map=$('#social-map-pins');
 const plot=$('#social-plot'), chart=$('#social-chart'), tip=$('#social-tip'), date=$('#social-date');
 const status=$('#social-status'), result=$('#social-result'), modes=[...panel.querySelectorAll('[data-social-chart]')];
+const lockBadge=document.createElement('button');lockBadge.type='button';lockBadge.className='social-country-lock';lockBadge.hidden=true;
+$('#social-place').insertAdjacentElement('afterend',lockBadge);
+lockBadge.addEventListener('click',()=>{lockedCountry=null;if(active&&data)showCountry();});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&active&&lockedCountry){lockedCountry=null;if(data)showCountry();}});
 let data=null,loading=null,active=false,country='IRN',metricId='inflation',chartType='line',previous=null;
-let pins=new Map(),epoch=null,geography=null,hover=null,focusIndex=-1;
+let pins=new Map(),epoch=null,geography=null,hover=null,focusIndex=-1,lockedCountry=null;
 const lang=()=>window.atlasLanguage.current;
 const tr=(fa,en)=>lang()==='fa'?fa:en;
 const valueFmt=n=>new Intl.NumberFormat(tr('fa-IR','en'),{maximumFractionDigits:2}).format(n);
@@ -110,7 +114,12 @@ plot.addEventListener('keydown',e=>{
 function buttonFor(code){
  const b=document.createElement('button');b.type='button';b.className='social-pin';b.dataset.iso3=code;
  const t=document.createElement('span');t.setAttribute('aria-hidden','true');b.append(t);b.hidden=true;
- for(const event of ['pointerenter','focus'])b.addEventListener(event,()=>{if(active&&country!==code){country=code;showCountry()}});
+ b.setAttribute('aria-pressed','false');
+ for(const event of ['pointerenter','focus'])b.addEventListener(event,()=>{if(active&&lockedCountry===null&&country!==code){country=code;showCountry()}});
+ b.addEventListener('click',e=>{if(!active)return;e.stopPropagation();
+  if(lockedCountry===code){lockedCountry=null;}else{lockedCountry=code;country=code;}
+  showCountry();
+ });
  map.append(b);pins.set(code,{b,t,p:data.countries[code]});
 }
 function position(){
@@ -129,7 +138,15 @@ function position(){
 }
 function showCountry(){
  const m=metric();
- for(const [code,{b}] of pins)b.classList.toggle('is-previewed',code===country);
+ for(const [code,{b}] of pins){
+  const pinned=code===lockedCountry;
+  b.classList.toggle('is-previewed',code===country);
+  b.classList.toggle('is-locked',pinned);
+  b.setAttribute('aria-pressed',String(pinned));
+ }
+ lockBadge.hidden=lockedCountry===null;
+ lockBadge.textContent=tr('سنجاق شد ×','Pinned ×');
+ lockBadge.setAttribute('aria-label',tr('برداشتن سنجاق کشور','Unpin country'));
  result.hidden=false;
  $('#social-place').textContent=name(country);
  read(last(m,country),m);

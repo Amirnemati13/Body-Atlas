@@ -48,3 +48,5 @@
 .social-legend{display:flex;justify-content:space-between;align-items:center;gap:8px;font:500 .82em "Orbit Interface","Atlas Interface",monospace;direction:ltr;margin:.4rem 0}
 .social-legend i{height:4px;flex:1;background:linear-gradient(90deg,#4d8793,#70efd0);border-radius:5px}
 @media(prefers-reduced-motion:reduce){.earth{transition:none}}
+
+.social-pin.is-locked{z-index:3;color:#ffe190}.social-pin.is-locked::before{outline:1px solid #ffe190;outline-offset:3px;width:9px;height:9px;opacity:1}.social-country-lock{border:1px solid #a68c55;background:#221d15;color:#ffdf94;border-radius:5px;padding:2px 6px;font:inherit;font-size:11px;cursor:pointer;white-space:nowrap}.social-country-lock[hidden]{display:none!important}.social-country-lock:focus-visible{outline:2px solid #ffe190;outline-offset:2px}

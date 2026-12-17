@@ -91,7 +91,7 @@ for(const b of all('[data-ol-ink]'))b.onclick=()=>{ink=b.dataset.olInk;render()}
 for(const b of all('[data-ol-mode]'))b.onclick=()=>{mode=b.dataset.olMode;render()};
 wave.oninput=readWave;
 function inspect(e){const b=plot.getBoundingClientRect(),lx=(e.clientX-b.left)*540/b.width;wave.value=380+Math.max(0,Math.min(80,Math.round((lx-30)*80/481)))*5;readWave()}
-plot.addEventListener('pointermove',e=>{if(e.pointerType==='mouse')inspect(e)});plot.addEventListener('pointerdown',inspect);
+plot.addEventListener('click',e=>{if(e.button===0)inspect(e)});
 function visible(on){shown=on;stage.hidden=!on;control.hidden=!on;document.body.classList.toggle('orbit-lightlab-mode',on)}
 window.addEventListener('atlas:sheet',e=>{visible(e.detail.code==='09B');if(shown){lamp=lightNames[e.detail.guide]??'day';render()}});
 window.addEventListener('atlas:idle',e=>{if(e.detail)visible(false)});

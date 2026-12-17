@@ -124,6 +124,10 @@
   for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);
   parent.append(e);return e;
  }
+ function dimensionEnd(x,y){
+  fragment('circle',{class:'measure-ring-end',cx:x,cy:y,r:.18});
+  fragment('path',{class:'measure-cross-end',d:`M ${x-.15} ${y} h .30 M ${x} ${y-.15} v .30`});
+ }
  function drawGuide(g){
   const {x1,y1,x2,y2,axis,loop}=g;
   const mx=(x1+x2)/2,my=(y1+y2)/2,vert=axis==='v';
@@ -137,11 +141,11 @@
   }else if(vert){
    line(overlay,'measure-extension',x1,y1,x,y1);line(overlay,'measure-extension',x2,y2,x,y2);
    line(overlay,'measure-dim',x,y1,x,y2);
-   for(const end of [y1,y2])line(overlay,'measure-dim',x-.13,end,x+.13,end);
+   for(const end of [y1,y2])dimensionEnd(x,end);
   }else{
    line(overlay,'measure-extension',x1,y1,x1,y);line(overlay,'measure-extension',x2,y2,x2,y);
    line(overlay,'measure-dim',x1,y,x2,y);
-   for(const end of [x1,x2])line(overlay,'measure-dim',end,y-.13,end,y+.13);
+   for(const end of [x1,x2])dimensionEnd(end,y);
   }
  }
  function tidy(){

@@ -194,7 +194,7 @@ function snapToAngle(a){
  if(a!==null)set(k===1?0:Math.round((clamp(a,startAngle,finishAngle)-startAngle)/stepSize(k)));
 }
 function begin(e){
- if(idle||social||drag||e.button!==0||!e.isPrimary)return;
+ if(idle||social||drag||e.button!==0||!e.isPrimary||leaf().code==='09B')return;
  const a=angle(e);
  if(a===null)return;
  e.preventDefault();e.stopPropagation();
@@ -203,6 +203,12 @@ function begin(e){
  ring.setPointerCapture(e.pointerId);ring.focus({preventScroll:true});ring.classList.add('dragging');
  if(fromRing)snapToAngle(drag.knob);
 }
+ring.addEventListener('click',e=>{
+ if(idle||social||leaf().code!=='09B'||e.button!==0)return;
+ if(!(hit===e.target||hit.contains(e.target)||key===e.target||key.contains(e.target)))return;
+ const a=angle(e);if(a===null)return;
+ e.preventDefault();e.stopPropagation();ring.focus({preventScroll:true});snapToAngle(a);
+});
 hit.addEventListener('pointerdown',begin);
 key.addEventListener('pointerdown',begin);
 ring.addEventListener('pointermove',e=>{
@@ -220,7 +226,7 @@ function end(e){
 }
 ['pointerup','pointercancel','lostpointercapture'].forEach(x=>ring.addEventListener(x,end));
 ring.addEventListener('wheel',e=>{
- if(idle||social||!e.deltaY)return;
+ if(idle||social||!e.deltaY||leaf().code==='09B')return;
  e.preventDefault();
  const now=performance.now();if(now-(ring.lastStep??-Infinity)<120)return;
  ring.lastStep=now;set(idx+(e.deltaY>0?1:-1));
