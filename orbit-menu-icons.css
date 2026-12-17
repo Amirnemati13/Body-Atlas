@@ -1,0 +1,6 @@
+.menu-slot[data-atlas-icon]{font-size:0;letter-spacing:0}
+.menu-slot[data-atlas-icon]>.atlas-v2-symbol{width:82%;height:82%;max-width:36px;max-height:36px;display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.atlas-orbit-grid,.atlas-measure-mark{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.atlas-orbit-grid{stroke-width:.28;opacity:.22}
+.atlas-measure-mark{stroke-width:.95;opacity:.95}
+.menu-slot[data-atlas-icon][aria-pressed="true"] .atlas-measure-mark{filter:drop-shadow(0 0 1px currentColor)}
