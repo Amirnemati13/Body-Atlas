@@ -19,7 +19,7 @@ const leaf=()=>atlas.cards[n].leaves[ab];
 const data=()=>leaf().sources?.[src];
 const isIran=k=>k==='iran'||k==='iran2015';
 let iranPreference='iran', irAnchor=null, irLeave=0;
-const stops=()=>leaf().kind==='quant'?data().p:leaf().kind==='age'?leaf().ages:leaf().guides.map((_,i)=>i+1);
+const stops=()=>leaf().kind==='quant'?data().p:leaf().kind==='age'?leaf().ages:(leaf().code==='09B'?[1,2,3]:leaf().guides.map((_,i)=>i+1));
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 function safeText(target,t){target.textContent=t}
 function xy(r,a){return [120+Math.sin(a)*r,120-Math.cos(a)*r]}
@@ -136,7 +136,7 @@ function addMetric(name,v,metricKey){
 }
 window.addEventListener('atlas:unit',()=>render());
 function render(full=false){
- const l=leaf(), s=stops(), k=s.length; const label=l.kind==='quant'?tr('صدک P','Percentile P')+s[idx]:l.kind==='age'?tr('سن '+fa.format(s[idx])+' سال','Age '+s[idx]+' years'):translated(l.guides[idx][0]);
+ const l=leaf(), s=stops(), k=s.length; const label=l.code==='09B'?[tr('نور روز','Daylight'),tr('LED گرم','Warm LED'),tr('LED خنثی','Neutral LED')][idx]:l.kind==='quant'?tr('صدک P','Percentile P')+s[idx]:l.kind==='age'?tr('سن '+fa.format(s[idx])+' سال','Age '+s[idx]+' years'):translated(l.guides[idx][0]);
  ring.setAttribute('aria-valuemax',String(k));ring.setAttribute('aria-valuenow',String(idx+1));ring.setAttribute('aria-valuetext',label);
  paintPin(stopAngle(idx,k),l.kind==='quant'?'P'+s[idx]:l.kind==='age'?s[idx]+'Y':String(idx+1).padStart(2,'0'));
  stop.replaceChildren();const b=document.createElement('bdi');b.textContent=l.kind==='quant'?'P'+s[idx]:l.kind==='age'?en.format(s[idx])+' Y':String(idx+1).padStart(2,'0');stop.append(b,document.createTextNode(l.kind==='quant'?tr(' · صدک',' · Percentile'):l.kind==='age'?tr(' · سن',' · Age'):tr(' · راهنمای کیفی',' · Qualitative guide')));
@@ -183,6 +183,7 @@ function typeWords(elements){
  cursor.animate([{opacity:1},{opacity:.15,offset:.65},{opacity:.85}],{duration:Math.min(625,step*count+105),easing:'steps(4,end)'});
 }
 function set(i){if(idle||social)return;const next=clamp(i,0,stops().length-1);if(idx!==next){idx=next;render()}}
+window.addEventListener('atlas:light-select',e=>{if(leaf().code==='09B'&&Number.isInteger(e.detail))set(e.detail)});
 function angle(e){
  const b=ring.getBoundingClientRect(),x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2;
  if(Math.hypot(x,y)<b.width*.15)return null;

@@ -111,6 +111,7 @@
   for(const b of tools.children)b.setAttribute('aria-pressed',String(Number(b.dataset.poseOption)===detail));
  }
  window.addEventListener('atlas:sheet',e=>{
+  if(e.detail.code==='09B'){++stamp;displayKey='';sheet=null;detail=0;preview=0;tools.hidden=true;art.replaceChildren();frame.hidden=false;window.dispatchEvent(new CustomEvent('atlas:pose-placement',{detail:null}));return;}
   if(sheet?.code!==e.detail.code){detail=0;preview=0;}
   sheet=e.detail;toolbar();activeDraw();
  });

@@ -1,0 +1,26 @@
+
+#orbit-light-stage[hidden],#orbit-light-controls[hidden],.orbit-light-stage [hidden]{display:none!important}
+.orbit-lightlab-mode #orbit-poses :is(#atlas-3d,#orbit-pose-art,#orbit-measure-lines,#orbit-pose-tools),.orbit-lightlab-mode :is(#orbit-stop,#orbit-guide,#orbit-caption,#orbit-samples,#orbit-measure-focus){display:none!important}
+.orbit-light-stage{--light-fg:#e7f4f3;--light-muted:#adbec3;--light-teal:#9ce3da;--light-gold:#efcf86;position:absolute;inset:10% 10%;pointer-events:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(5px,1.1vw,13px);min-height:0;color:var(--light-fg);direction:rtl;font-size:clamp(10px,1vw,13px)}
+html[lang=en] .orbit-light-stage{direction:ltr}
+.ol-stage-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 8px}
+.ol-stage-header span,.ol-swatches code,.ol-plot text,.ol-gamut text,#ol-wave-read{font-family:"Orbit Interface",monospace;letter-spacing:.04em}
+.ol-stage-header span{color:var(--light-teal);font-size:.84em;white-space:nowrap}.ol-stage-header h2{font-size:clamp(16px,2vw,27px);font-weight:630;margin:0;line-height:1.32}
+.ol-swatches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.ol-swatches figure{min-width:0;margin:0;border:1px solid #a5d3d83f;background:#071015da;border-radius:3px;overflow:hidden}
+.ol-swatch{aspect-ratio:1.618;display:grid;place-items:center;position:relative;font-weight:650;font-size:clamp(12px,1.6vw,22px);transition:background-color .15s ease}
+.ol-paper::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(127deg,#0002 0 .6px,transparent .7px 3px);opacity:.17}
+.ol-screen{box-shadow:inset 0 0 0 3px #0614195c}
+.ol-swatches figcaption{font-size:.83em;padding:4px 6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 5px}.ol-swatches code{color:var(--light-muted);font-size:.91em}
+.ol-chart{min-height:0;padding:5px 8px;border:1px solid #79a9a950;background:#061219a8;border-radius:3px}
+.ol-chart-top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px 6px;color:var(--light-muted);font-size:.83em}
+.ol-chart-tabs,.ol-options{display:flex;flex-wrap:wrap;gap:4px}
+.ol-chart-tabs button,.ol-options button{cursor:pointer;background:#10232d75;color:#dce8e9;border:1px solid #5c7a806f;border-radius:3px;padding:2px 6px;min-height:22px;line-height:1.4;font:inherit}
+.ol-chart-tabs button[aria-pressed=true],.ol-options button[aria-pressed=true]{border-color:#e9ba6466;color:#ffe0a3;background:#73582842}
+.ol-chart-tabs button:focus-visible,.ol-options button:focus-visible,.ol-inspect input:focus-visible{outline:1px solid #ffdc92;outline-offset:2px}
+.ol-plot,.ol-gamut svg{display:block;width:100%;height:auto;max-height:165px}.ol-plot{touch-action:pan-y}.ol-plot text,.ol-gamut text{fill:#b9ccce;font-size:10px}
+.ol-plot path,.ol-gamut path{fill:none;vector-effect:non-scaling-stroke}.ol-grid{stroke:#64828a44;stroke-width:1}.ol-incident,.ol-srgb{stroke:#9ce3da;stroke-width:1.65}.ol-reflected{stroke:#d8e7de;stroke-width:1.25;stroke-dasharray:3 3}.ol-wave-mark,.ol-p3{stroke:#efcf86;stroke-width:.85}.ol-mark-light{fill:#9ce3da}.ol-mark-reflect{fill:#e1ecde}.ol-white{fill:#f4f6f1}
+.ol-inspect{display:flex;flex-wrap:wrap;align-items:center;gap:2px 7px;color:#ebd49b;font-size:.84em}.ol-inspect input{min-width:54px;flex:1;max-width:67%;width:auto;accent-color:#ebcf8c;margin:0}.ol-inspect output{white-space:nowrap}
+.orbit-light-controls{color:#dce9e9;margin-top:5px;font-size:11px}.orbit-light-controls fieldset{border:0;margin:0 0 5px;padding:0;min-width:0}.orbit-light-controls legend{margin:0 0 2px;padding:0;color:#afc6c5;font-size:10px}.orbit-light-controls p{font-size:10px;margin:5px 0 0;line-height:1.55}.orbit-light-controls p#ol-disclaimer{color:#afc2c4}.orbit-light-controls details{border-top:1px solid #a3c7cb2e;margin-top:6px;padding-top:3px;font-size:10px}.orbit-light-controls summary{color:#9ce3da;cursor:pointer}.orbit-light-controls a{color:#9ce3da}
+#ol-contrast{color:#a2dfd7;font-size:10px;margin-top:3px}
+@media(max-width:700px){.orbit-light-stage{inset:5% 7%;gap:5px}.ol-swatches{gap:7px}.ol-chart{padding:3px 5px}.ol-chart-tabs button{min-height:28px}.ol-inspect input{max-width:55%}.ol-stage-header h2{font-size:17px}.ol-stage-header span{font-size:9px}.ol-stage-header{flex-wrap:nowrap}.orbit-light-controls fieldset{margin-bottom:3px}.ol-options button{padding:1px 5px!important;min-height:24px!important}}
+@media(prefers-reduced-motion:reduce){.ol-swatch{transition:none}}
