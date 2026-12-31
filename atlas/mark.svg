@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+ <title>اطلس بدن</title>
+ <defs>
+   <path id="half" d="M48 25 C45 25 43 25 40 24 L30.5 19 L23 15.3 L18 12 Q15 11 16 14 L20.7 17.7 L28.8 23 L35 27.6 L32 28.1 L23 28.6 L16 29.8 L10 29.4 Q6 29.6 8 32 L16 33.3 L24 34 L32 34 L38.8 33.4 L41.4 42 Q42 45 40.5 49 L39 54 Q37.5 57 35.6 63 L30.5 72.8 L28.2 77.1 L24 78.4 Q22 80.1 26.3 80.7 L30.2 81 L36.8 72 L41 64.6 L42 70.3 Q41.6 73.8 43 78 L44.2 86.7 L40.7 88.6 Q39.8 90.7 43.8 90.7 H47.3 L47.1 79.6 L47.5 69 L48 55Z"/>
+   <g id="figure">
+     <path d="M43.25 19Q43.25 14.2 48 14.2Q52.75 14.2 52.75 19C52.75 22.7 50 24.4 51.2 26.6H44.8C46 24.4 43.25 22.7 43.25 19Z"/>
+     <use href="#half"/>
+     <use href="#half" transform="translate(96 0) scale(-1 1)"/>
+   </g>
+   <mask id="frame">
+     <rect width="96" height="96" fill="white"/>
+     <use href="#figure" fill="black" stroke="black" stroke-linejoin="round" stroke-width="3.2"/>
+   </mask>
+ </defs>
+ <g fill="none" stroke="#ff702e" mask="url(#frame)">
+    <circle cx="48" cy="43.5" r="41" stroke-width="3.4"/>
+    <path d="M8.5 12.5H87.5V91.5H8.5Z" stroke-width="2.6"/>
+ </g>
+ <use href="#figure" fill="#ff702e"/>
+</svg>

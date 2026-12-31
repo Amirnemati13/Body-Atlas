@@ -1,0 +1,720 @@
+/* Social indicators and the light laboratory share the atlas palette. */
+:is(#orbit-social, #orbit-light-stage, #orbit-light-controls) {
+  min-width: 0;
+  color: var(--ink);
+}
+:is(#orbit-social, #orbit-light-stage, #orbit-light-controls, #social-map-pins)[hidden],
+:is(#orbit-social, #orbit-light-stage, #orbit-light-controls, #social-map-pins) [hidden] {
+  display: none !important;
+}
+:is(#orbit-social, #orbit-light-stage, #orbit-light-controls) :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.social-chart-tabs,
+.ol-options,
+.ol-chart-tabs {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+:is(.social-chart-tabs, .ol-options, .ol-chart-tabs) button,
+#social-status button,
+.social-country-lock {
+  cursor: pointer;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 12px;
+  min-height: 38px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: center;
+}
+:is(.social-chart-tabs, .ol-options, .ol-chart-tabs) button:hover,
+#social-status button:hover,
+.social-country-lock:hover {
+  border-color: var(--accent);
+}
+:is(.social-chart-tabs, .ol-options, .ol-chart-tabs) button[aria-pressed='true'] {
+  color: var(--accent);
+  border-color: currentColor;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface));
+}
+
+/* Survey switches use the same native source and age controls as the atlas. */
+#source-locator,
+.source-fields {
+  display: contents;
+}
+#source-dial,
+.source-keys,
+.source-years,
+.orbit-source-map #social-map-pins {
+  display: none;
+}
+.orbit-source-map #source-locator {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: clamp(124px, 36%, 186px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 20px);
+  margin-block: 16px;
+}
+.orbit-source-map #source-dial {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  direction: ltr;
+}
+.orbit-source-map #source-dial #earth {
+  display: block;
+  position: absolute;
+  inset: 12%;
+  width: 76%;
+  height: 76%;
+  margin: 0;
+}
+#source-map-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.orbit-source-map .source-fields {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.source-fields .selects {
+  margin-block: 0;
+  min-width: 0;
+}
+.orbit-source-map .source-fields .selects {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.source-fields .selects label {
+  min-width: 0;
+  gap: 3px;
+}
+.source-fields :is(#population, #orbit-age-wrap) {
+  grid-column: 1/-1;
+}
+.source-fields select {
+  width: 100%;
+  text-overflow: ellipsis;
+}
+.orbit-source-map .source-keys,
+.orbit-source-map .source-years {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  min-width: 0;
+}
+.source-keys button,
+.source-years button,
+#source-map-pins button {
+  flex: 1 1 0;
+  text-align: center;
+  color: var(--teal);
+  font:
+    600 13px var(--latin),
+    var(--display);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  min-height: 32px;
+}
+html[lang='fa'] .source-keys button {
+  font-family: var(--display);
+  font-weight: 500;
+}
+@container (max-width: 330px) {
+  html[lang='fa'] .orbit-source-map .source-keys {
+    flex-wrap: wrap;
+  }
+  html[lang='fa'] .source-keys button {
+    flex-basis: 29%;
+    font-size: 12px;
+  }
+}
+.source-keys button:disabled {
+  color: var(--muted);
+}
+.source-keys button:not(:disabled):hover,
+.source-years button:hover {
+  border-color: currentColor;
+}
+.source-fields button[aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--accent-bg);
+  border-color: currentColor;
+}
+#source-map-pins button {
+  position: absolute;
+  z-index: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%);
+  width: 21px;
+  min-height: 20px;
+  line-height: 1;
+  font-size: 11px;
+  color: #072124;
+  background: #74d8cd;
+  border: 1px solid #142628;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #fff9;
+}
+#source-map-pins button:is([aria-pressed='true'], :hover) {
+  background: #ff873e;
+  z-index: 2;
+}
+#source-map-pins i {
+  position: absolute;
+  height: 1px;
+  transform-origin: left;
+  background: #117a71;
+  box-shadow: 0 0 1px white;
+}
+#source-map-pins i::before {
+  position: absolute;
+  content: '';
+  left: -2px;
+  top: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #117a71;
+  outline: 1px solid white;
+}
+@container (max-width:350px) {
+  .source-fields .selects select {
+    padding-inline: 4px;
+    font-size: 13px;
+  }
+  .source-fields .selects label > span {
+    font-size: 12px;
+  }
+  .orbit-source-map .source-keys {
+    gap: 2px;
+  }
+  .source-keys button {
+    font-size: 11px;
+  }
+}
+/* Globe markers. Keep a dark rim on both ocean and land. */
+#social-map-pins {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+#social-map-pins .social-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 17px;
+  height: 17px;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  place-items: center;
+  background: none;
+  color: var(--pin);
+  pointer-events: auto;
+  cursor: pointer;
+}
+.social-pin::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border: 1px solid #142628;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 3px #0005;
+}
+.social-pin.is-missing::before {
+  width: 5px;
+  height: 5px;
+  opacity: 0.75;
+}
+#social-map-pins .social-pin:is(.is-previewed, :hover) {
+  color: #ff792d;
+  z-index: 2;
+}
+.social-pin:is(.is-previewed, :hover)::before {
+  width: 11px;
+  height: 11px;
+  outline: 2px solid white;
+  opacity: 1;
+}
+.social-pin.is-locked::before {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.orbit-idle #social-map-pins .social-pin::before {
+  width: 6px;
+  height: 6px;
+  background: #ff8b4c;
+  box-shadow: 0 0 0 1px #fff9;
+}
+.orbit-idle #social-map-pins .social-pin:hover::before {
+  width: 8px;
+  height: 8px;
+}
+#earth[data-dragging] {
+  cursor: grabbing;
+}
+#earth[data-dragging] button {
+  pointer-events: none;
+}
+.globe-label {
+  position: absolute;
+  bottom: 100%;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  z-index: 4;
+  background: var(--surface);
+  color: var(--ink);
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: max-content;
+  max-width: 90%;
+  height: max-content;
+  line-height: 1.6;
+  font-size: 14px;
+  text-align: center;
+  box-shadow: 0 4px 18px #0002;
+}
+
+/* Country and year selectors. */
+.social-kicker {
+  margin: 0 0 7px;
+  text-align: left;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+}
+html[lang='fa'] .social-kicker {
+  text-align: right;
+}
+#social-title {
+  margin: 0 0 18px;
+  line-height: 1.35;
+  font-size: clamp(23px, 2.1vw, 32px);
+}
+.social-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 12px;
+}
+.social-filters label {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.social-filters select {
+  cursor: pointer;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background-color: var(--surface);
+  font: inherit;
+  text-overflow: ellipsis;
+}
+.social-filters select option {
+  color: var(--ink);
+  background-color: var(--surface);
+}
+.social-reading,
+.social-chart-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+}
+.social-reading {
+  margin-block: 20px 12px;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 16px;
+}
+.social-reading h3 {
+  font-size: 19px;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.social-reading strong {
+  margin-inline-start: auto;
+  color: var(--teal);
+  font-size: 18px;
+  text-align: end;
+}
+.social-country-lock {
+  color: var(--accent);
+  min-height: 34px;
+  font-size: 13px;
+  padding-inline: 8px;
+}
+.social-chart-head {
+  justify-content: space-between;
+}
+#social-date,
+#social-note,
+#social-status,
+#social-no-data,
+#orbit-light-controls p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 8px 0;
+}
+#social-status:empty,
+#social-date:empty {
+  display: none;
+}
+.social-plot {
+  position: relative;
+  cursor: crosshair;
+  margin-block: 4px;
+  touch-action: pan-y;
+}
+#social-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  direction: ltr;
+}
+#social-chart text,
+#orbit-light-stage svg text {
+  fill: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.social-gridline {
+  stroke: var(--line);
+}
+.social-zero {
+  stroke: var(--muted);
+}
+.social-trace {
+  stroke: var(--teal);
+  stroke-width: 1.8;
+}
+.social-gap {
+  stroke-dasharray: 3 3;
+  stroke-opacity: 0.65;
+}
+.social-dot {
+  fill: var(--teal);
+}
+.social-column {
+  fill: var(--teal);
+  fill-opacity: 0.8;
+}
+.social-latest {
+  fill: var(--accent);
+  fill-opacity: 1;
+}
+.social-guide {
+  stroke: var(--accent);
+  stroke-dasharray: 3 3;
+}
+.social-hover-dot {
+  fill: var(--accent);
+  stroke: var(--surface);
+}
+#social-tip {
+  position: absolute;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  color: var(--ink);
+  max-width: 100%;
+  padding: 4px 8px;
+  font-size: 14px;
+}
+.social-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  direction: ltr;
+  margin: 6px 0;
+}
+.social-legend i {
+  height: 5px;
+  flex: 1;
+  border-radius: 4px;
+  background: linear-gradient(90deg, hsl(193 32% 45%), hsl(163 70% 70%));
+}
+
+/* 09B occupies the model area and has no pickable mannequin. */
+.orbit-lightlab-mode
+  #orbit-poses
+  :is(#atlas-3d, #orbit-pose-art, #orbit-measure-lines, #orbit-pose-tools) {
+  display: none !important;
+}
+.orbit-lightlab-mode .figure-tools {
+  display: none;
+}
+#orbit-light-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: safe center;
+  gap: clamp(8px, 1.2vw, 16px);
+  padding: 4% 6%;
+  overflow: auto;
+  pointer-events: auto;
+  container-type: inline-size;
+  background: var(--bg);
+  text-align: start;
+  line-height: 1.45;
+}
+#orbit-light-heading {
+  margin: 0;
+  font-size: clamp(17px, 4.3cqi, 24px);
+  font-weight: 600;
+}
+.ol-swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.ol-swatches figure {
+  margin: 0;
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.ol-swatch {
+  display: grid;
+  place-items: center;
+  height: clamp(56px, 22cqi, 140px);
+  font-size: clamp(20px, 5cqi, 34px);
+  font-weight: 600;
+}
+#ol-paper {
+  background-image: repeating-linear-gradient(127deg, #0001 0 0.6px, transparent 0.7px 3px);
+}
+#ol-screen {
+  box-shadow: inset 0 0 0 3px #07121d4a;
+}
+.ol-swatches figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  padding: 6px 9px;
+  font-size: 14px;
+}
+.ol-swatches code {
+  color: var(--muted);
+  font-size: 13px;
+}
+.ol-chart-tabs button {
+  flex: 1;
+}
+#ol-chart-label {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 10px 0 4px;
+}
+.ol-plot,
+.ol-gamut svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ol-plot {
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.ol-plot path,
+.ol-gamut path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.ol-grid {
+  stroke: var(--line);
+}
+.ol-incident,
+.ol-srgb {
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+.ol-reflected {
+  stroke: var(--accent);
+  stroke-width: 1.7;
+  stroke-dasharray: 4 3;
+}
+.ol-wave-mark {
+  stroke: var(--muted);
+  stroke-dasharray: 3 3;
+}
+.ol-p3 {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.ol-mark-light {
+  fill: var(--teal);
+}
+.ol-mark-reflect {
+  fill: var(--accent);
+}
+.ol-white {
+  fill: var(--ink);
+}
+.ol-inspect {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  color: var(--ink);
+  font-size: 14px;
+}
+#ol-wave {
+  flex: 1;
+  min-width: 80px;
+  margin: 0;
+  min-height: 34px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#orbit-light-controls fieldset {
+  border: 0;
+  margin: 16px 0;
+  padding: 0;
+  min-width: 0;
+}
+#orbit-light-controls legend {
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ol-options button {
+  flex: 1;
+  min-height: 42px;
+}
+#ol-contrast {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  border-block-start: 1px solid var(--line);
+  padding-block-start: 13px;
+  font-size: 15px;
+}
+#ol-contrast bdi {
+  margin-inline-start: auto;
+  font-size: 18px;
+  font-weight: 600;
+}
+#ol-contrast strong {
+  color: var(--teal);
+}
+#ol-contrast[data-passes='false'] strong {
+  color: var(--accent);
+}
+#orbit-light-controls details {
+  margin-block: 8px 16px;
+}
+#orbit-light-controls summary,
+#orbit-light-controls a {
+  color: var(--teal);
+  cursor: pointer;
+}
+#orbit-light-controls a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@container (max-width: 400px) {
+  .ol-chart-tabs button {
+    padding-inline: 5px;
+    min-height: 34px;
+  }
+  .ol-swatches figcaption {
+    padding: 4px 5px;
+    font-size: 12px;
+  }
+  .ol-swatches code {
+    font-size: 11px;
+  }
+  .ol-swatch {
+    height: 16cqi;
+  }
+  .ol-inspect {
+    font-size: 12px;
+  }
+  #ol-chart-label {
+    font-size: 13px;
+    margin-block: 6px 0;
+  }
+  #orbit-light-heading {
+    font-size: 16px;
+  }
+}
+@container (max-width: 320px) {
+  #orbit-light-heading,
+  #ol-chart-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .ol-chart-tabs {
+    margin-bottom: 6px;
+  }
+  .ol-inspect {
+    font-size: 11px;
+  }
+  #ol-wave {
+    min-width: 60px;
+  }
+}
+@media (max-width: 540px) {
+  .social-filters {
+    gap: 8px;
+  }
+  .social-filters select {
+    font-size: 16px;
+    padding-inline: 5px;
+  }
+  #orbit-light-stage {
+    padding: 3% 4%;
+  }
+  .ol-options button {
+    padding-inline: 6px;
+  }
+}
+@media (max-width: 370px) {
+  .social-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

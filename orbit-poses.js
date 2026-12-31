@@ -32,7 +32,7 @@
   '04A':[8],'04B':[9],'05A':[10],'05B':[11],'06A':[12],'06B':[13],
   '07A':[14],'07B':[15],'08A':[16],'08B':[17],'09A':[18],'09B':[19]
  };
- const extras={'01A':[2,20,27],'07B':[21,22,23,24,25,26]};
+ for(const [code,p] of Object.entries(window.PANERO_SHEETS||{}))base[code]=[p.poses[0]]; const extras={'01A':[2,20,27],'07B':[21,22,23,24,25,26]};
  const descriptions={
   2:['ایستاده، نمای پهلو','Standing side view'],
   20:['گسترهٔ دو دست','Arm span'],21:['دسترسی بالای سر','Overhead reach'],22:['دسترسی نوک شست','Thumb-tip reach'],
@@ -45,7 +45,7 @@
  const isEn=()=>window.atlasLanguage.current==='en';
  const label=id=>descriptions[id]?.[isEn()?1:0]??(isEn()?'Main view':'نمای اصلی');
  const srcs=()=>{
-  if(preview)return [preview];
+  if(window.PANERO_SHEETS?.[sheet.code]){const p=window.PANERO_SHEETS[sheet.code].poses;return [p[Math.min(sheet.guide??0,p.length-1)]]}; if(preview)return [preview];
   if(detail)return [detail];
   if(sheet.code==='04B'&&sheet.guide===1)return [28];
   if(sheet.code==='04B'&&sheet.guide===2)return [29];
@@ -80,7 +80,7 @@
  }
  function activeDraw(){
   if(!sheet||!base[sheet.code])return;
-  const ids=srcs(),key=sheet.code+':'+ids.join(',')+':'+!!preview;
+  const ids=srcs(),key=sheet.code+':'+ids.join(',')+':'+!!preview+':'+(window.PANERO_SHEETS?.[sheet.code]?.mode==='layout'?sheet.guide:'');
   const name=descriptions[ids[0]]?label(ids[0]):sheet.name;
   alt.textContent=(isEn()?'Illustration: ':'تصویر: ')+name+(ids.length===2?(isEn()?' (front and side)':' (روبه‌رو و نیم‌رخ)'):'');
   if(key===displayKey)return;

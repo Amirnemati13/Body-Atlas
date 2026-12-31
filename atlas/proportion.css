@@ -1,0 +1,810 @@
+/* The cover uses the original 34 by 21 grid. The figure occupies the lower
+   13-square. Positions inside .field are therefore expressed in thirteenths. */
+:root {
+  --cover-line: color-mix(in srgb, var(--muted) 40%, transparent);
+}
+#atlas-vit-orbit {
+  touch-action: pan-y !important;
+}
+.orbit-idle {
+  --header: 74px;
+}
+.brand img {
+  width: 52px;
+  height: 52px;
+}
+[data-theme='light'] .brand img {
+  filter: brightness(0.84) saturate(1.15);
+}
+.orbit-idle .scene {
+  position: relative;
+  display: grid;
+  direction: ltr;
+  isolation: isolate;
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 13fr) minmax(0, 21fr);
+  grid-template-rows: minmax(0, 8fr) minmax(0, 13fr);
+  width: min(88%, max(940px, calc(161.905svh - 289px)), 1430px);
+  aspect-ratio: 34/21;
+  margin-block: 35px 76px;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+}
+html[lang='fa'] .orbit-idle :is(#home, .figure-tools, .home-world, #ratio-toggle) {
+  direction: rtl;
+}
+html[lang='en'] .orbit-idle :is(#home, .figure-tools, .home-world, #ratio-toggle) {
+  direction: ltr;
+}
+.orbit-idle .scene > .elevation {
+  grid-area: 2/1;
+  place-self: stretch;
+  max-width: none;
+  position: relative;
+}
+.orbit-idle .scene .field {
+  aspect-ratio: 1;
+  width: 100%;
+  isolation: auto;
+}
+.orbit-idle .scene .field :is(.axes, .fig),
+body:not(.orbit-idle) :is(.cover-geometry, .home-world, #ratio-toggle, #focus-body),
+#body-view :is(.cover-geometry, .home-world, #earth, .fig) {
+  display: none;
+}
+.cover-geometry {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: calc(100% * 34 / 13);
+  height: calc(100% * 21 / 13);
+  pointer-events: none;
+  z-index: -1;
+}
+.fibonacci {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+.fibonacci :is(path, .mat, .division rect),
+.ratio-plate path {
+  vector-effect: non-scaling-stroke;
+  fill: none;
+}
+#graph path {
+  stroke: var(--grid);
+  stroke-width: 1;
+}
+#graph-major path {
+  stroke: var(--grid);
+  stroke-width: 1.6;
+}
+.fibonacci .mat,
+.rulers path {
+  stroke: var(--cover-line);
+  stroke-width: 1;
+}
+.rulers text {
+  font: 500 3.4px var(--latin);
+  fill: var(--muted);
+  letter-spacing: 0.08px;
+}
+.fibonacci .division rect {
+  stroke: var(--cover-line);
+  stroke-width: 0.8;
+  opacity: 0.33;
+  transition: opacity 0.3s;
+}
+.ruler-cursor {
+  stroke: var(--accent);
+  opacity: 0.48;
+  stroke-width: 1;
+  stroke-dasharray: 3 5;
+}
+.fibonacci .spiral {
+  stroke: url(#fibonacci-ink);
+  stroke-width: 1.45;
+}
+.fibonacci .tracer {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.055 0.945;
+  stroke-dashoffset: -0.7;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-idle .tracer {
+    animation: trace 2.9s cubic-bezier(0.32, 0, 0.32, 1) both;
+  }
+  .orbit-idle #home > * {
+    animation: reveal 0.54s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+  }
+  .orbit-idle #home .search {
+    animation-delay: 50ms;
+  }
+  .orbit-idle #home .quick {
+    animation-delay: 90ms;
+  }
+  .orbit-idle #home :is(#paths, .explore) {
+    animation-delay: 130ms;
+  }
+}
+@keyframes trace {
+  0% {
+    stroke-dashoffset: 0.055;
+    opacity: 0;
+  }
+  8%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -0.94;
+    opacity: 0;
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.orbit-idle .scene:has(#ratio-toggle:is(:hover, :focus-visible)) .division rect {
+  opacity: 1;
+}
+.orbit-idle .scene:has(#ratio-toggle:is(:hover, :focus-visible)) .spiral {
+  stroke: var(--accent);
+}
+/* Small globe and the two original shortcuts to adult samples. */
+.orbit-idle .scene #earth {
+  position: absolute;
+  display: block;
+  width: calc(100% * 5.1 / 13);
+  height: auto;
+  aspect-ratio: 1;
+  left: calc(100% * 7.768 / 13);
+  top: calc(-100% * 5.232 / 13);
+  z-index: 2;
+  margin: 0;
+  touch-action: pan-y;
+  outline-offset: 5px;
+}
+.orbit-idle .scene #earth::before,
+.orbit-idle .scene #earth::after {
+  position: absolute;
+  content: '';
+  border-radius: 50%;
+  pointer-events: none;
+}
+.orbit-idle .scene #earth::before {
+  inset: -20%;
+  border: 1px solid var(--cover-line);
+  background: repeating-conic-gradient(from 0deg, var(--muted) 0 0.3deg, transparent 0.3deg 3deg);
+  mask-image: radial-gradient(closest-side, transparent 94%, black 95%);
+}
+.orbit-idle .scene #earth::after {
+  inset: -10%;
+  border: 1px solid var(--cover-line);
+  transition: border-color 0.18s;
+}
+.orbit-idle .scene #earth:is(:hover, :focus-visible)::after,
+.scene:has(#open-map:hover) #earth::after {
+  border-color: var(--accent);
+}
+.orbit-idle .scene #planet {
+  box-shadow: 0 4px 28px #0002;
+}
+.home-world {
+  position: absolute;
+  left: 8%;
+  bottom: 103%;
+  width: 46%;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+}
+#open-map,
+.cohorts,
+.cohorts button {
+  display: flex;
+  align-items: center;
+}
+#open-map {
+  gap: 8px;
+  min-height: 40px;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.3cqw, 20px);
+  font-weight: 550;
+  color: var(--ink);
+  border-bottom: 1px solid var(--accent);
+}
+#open-map i {
+  color: var(--accent);
+}
+.cohort-label {
+  font-size: clamp(12px, 1.02cqw, 15px);
+  margin-top: 13px;
+  color: var(--muted);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.cohorts {
+  gap: clamp(10px, 1.25cqw, 23px);
+}
+.cohorts button {
+  gap: 7px;
+  min-height: 40px;
+  white-space: nowrap;
+  font-size: clamp(14px, 1.25cqw, 18px);
+}
+.cohorts button::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--teal) 17%, transparent);
+}
+.cohorts button:last-child::before {
+  background: var(--ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--ink) 12%, transparent);
+}
+#open-map:hover,
+.cohorts button:hover {
+  color: var(--accent);
+}
+.orbit-idle .scene .construction {
+  inset: -4.1%;
+  width: 108.2%;
+  height: 108.2%;
+  pointer-events: none;
+}
+.orbit-idle .scene .construction path:not(.arc) {
+  stroke-opacity: 0.17;
+}
+.orbit-idle .scene .construction .arc {
+  stroke-width: 1.15;
+}
+.orbit-idle .scene .atlas-vit-orbit {
+  inset: 1%;
+}
+.orbit-idle .scene .atlas-vit-orbit:empty {
+  filter: brightness(1.9);
+}
+.orbit-idle .scene #landmarks button {
+  --stem: clamp(30px, 4.3cqw, 69px);
+}
+.orbit-idle .scene #landmarks .head {
+  top: 9%;
+  --stem: clamp(17px, 2.8cqw, 42px);
+}
+.orbit-idle .scene #landmarks .head::after {
+  left: auto;
+  right: calc(50% + 9px);
+  transform-origin: right;
+  transform: rotate(23deg);
+}
+.orbit-idle .scene #landmarks .head span {
+  left: auto;
+  right: calc(50% + 8px + var(--stem) * 0.92);
+  bottom: calc(50% + var(--stem) * 0.39);
+}
+.orbit-idle .scene #landmarks .shoulder {
+  top: 21.8%;
+  left: 39%;
+}
+.orbit-idle .scene #landmarks .hand {
+  top: 22.8%;
+  left: 92.5%;
+  --stem: 33px;
+}
+.orbit-idle .scene #landmarks .knee {
+  top: 72%;
+  left: 45.5%;
+}
+.orbit-idle .scene #landmarks span {
+  font-size: clamp(13px, 1.07cqw, 16px);
+  padding-inline: 5px;
+  background: color-mix(in srgb, var(--bg) 93%, transparent);
+}
+.orbit-idle .scene #landmarks button::before {
+  width: 7px;
+  height: 7px;
+  box-shadow:
+    0 0 0 4px #ff713b42,
+    0 0 0 5px #ff743a99;
+}
+.orbit-idle .scene .figure-tools {
+  margin-top: 19px;
+  gap: 9px;
+  flex-wrap: nowrap;
+}
+.orbit-idle .scene .figure-tools .icon {
+  padding: 0;
+}
+.orbit-idle .scene .figure-tools button {
+  background: var(--bg);
+  white-space: nowrap;
+}
+.orbit-idle .scene .figure-tools .hint {
+  white-space: nowrap;
+  font-size: 13px;
+}
+.orbit-idle #ratio-toggle {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 18px);
+  display: flex;
+  align-items: center;
+  gap: 1.28cqw;
+  font-size: 15px;
+  height: 40px;
+  color: var(--muted);
+}
+#ratio-toggle :is(bdi, strong) {
+  font: 500 clamp(12px, 1.05cqw, 15px) var(--latin);
+  white-space: nowrap;
+}
+#ratio-toggle strong {
+  font-weight: 650;
+  color: var(--accent);
+}
+#ratio-toggle span {
+  color: var(--ink);
+  border-bottom: 1px solid var(--accent);
+}
+#ratio-toggle:hover span {
+  color: var(--accent);
+}
+/* Product and space form the main 21-unit square. */
+.orbit-idle #home {
+  position: relative;
+  grid-area: 1/2/3/3;
+  justify-self: center;
+  width: 74%;
+  max-width: 640px;
+  isolation: isolate;
+}
+.orbit-idle #home::before {
+  content: '';
+  position: absolute;
+  inset: -5% -7%;
+  pointer-events: none;
+  background: var(--bg);
+  mask-image: radial-gradient(ellipse, black 10%, #000d 56%, transparent 76%);
+  z-index: -1;
+}
+.orbit-idle #home h1 {
+  font-size: clamp(56px, 6.6cqw, 99px);
+  line-height: 1.28;
+  letter-spacing: -0.018em;
+  margin-block: 5px 6px;
+}
+html[lang='en'] .orbit-idle #home h1 {
+  font-size: clamp(49px, 6.1cqw, 85px);
+  line-height: 1.15;
+  letter-spacing: -0.06em;
+  margin-block: 12px;
+}
+.orbit-idle .lead {
+  font-size: clamp(16px, 1.48cqw, 22px);
+  color: var(--ink);
+  opacity: 0.83;
+}
+.orbit-idle .kicker {
+  font-size: clamp(14px, 1.34cqw, 18px);
+}
+.orbit-idle #home .search {
+  margin-top: 2cqw;
+  min-height: clamp(50px, 5cqw, 66px);
+}
+.orbit-idle #home .quick {
+  gap: clamp(5px, 0.65cqw, 11px);
+  margin-top: 1.1cqw;
+}
+.orbit-idle #home .quick button {
+  padding-inline: clamp(8px, 0.85cqw, 13px);
+  background: var(--bg);
+}
+#home-book {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--teal);
+  padding: 5px;
+}
+#home-book span {
+  color: inherit;
+  margin: 0;
+}
+#home-book:hover {
+  color: var(--accent);
+}
+.orbit-idle .explore {
+  margin-block: 2.6cqw 1cqw;
+}
+.orbit-idle #paths button {
+  min-height: clamp(90px, 9.1cqw, 125px);
+  padding: 1cqw 5%;
+  gap: 1.1cqw;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+}
+.orbit-idle #paths b {
+  font-size: clamp(17px, 1.6cqw, 24px);
+}
+.orbit-idle #paths img {
+  width: 39%;
+  transition: transform 0.35s;
+}
+.orbit-idle #paths button:hover img {
+  transform: scale(1.08);
+}
+.orbit-idle #paths small {
+  font-size: clamp(9px, 0.85cqw, 12px);
+}
+@media (max-width: 1150px) {
+  .orbit-idle #home {
+    width: 80%;
+  }
+  .orbit-idle .quick > span {
+    display: none;
+  }
+  .orbit-idle .scene .hint {
+    margin-inline-end: 0;
+  }
+  .orbit-idle #paths small {
+    letter-spacing: 0.8px;
+  }
+}
+@media (max-width: 1120px) {
+  html[lang='en'] #paths b {
+    font-size: 15px;
+  }
+  html[lang='en'] #paths button {
+    gap: 7px;
+  }
+  html[lang='en'] .orbit-idle #home .search {
+    font-size: 15px;
+  }
+  html[lang='en'] .cohort-label {
+    font-size: 11px;
+  }
+}
+@media (max-width: 1000px) {
+  .orbit-idle .scene .figure-tools .hint {
+    display: none !important;
+  }
+  .orbit-idle .scene #landmarks .shoulder {
+    --stem: 25px;
+  }
+  .orbit-idle #paths button {
+    min-height: 84px;
+    padding: 10px 4%;
+  }
+  .orbit-idle #paths i {
+    width: 15px;
+    height: 15px;
+    top: 8px;
+    inset-inline-end: 8px;
+  }
+  .orbit-idle .quick button {
+    font-size: 13px;
+  }
+  .orbit-idle #home {
+    width: 84%;
+  }
+  .orbit-idle #home .search {
+    font-size: 15px;
+  }
+}
+
+/* Portrait shows the same construction cropped to its 13 by 21 left column. */
+@media (max-width: 800px) {
+  .brand img {
+    width: 44px;
+    height: 44px;
+  }
+  .orbit-idle .scene {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    aspect-ratio: auto;
+    margin: 22px auto;
+    gap: 11px;
+    width: min(89%, 550px);
+  }
+  .orbit-idle .scene > * {
+    direction: ltr;
+  }
+  html[lang='fa'] .orbit-idle .scene > #home {
+    direction: rtl;
+  }
+  .orbit-idle #home {
+    display: contents;
+  }
+  .orbit-idle #home::before {
+    display: none;
+  }
+  .orbit-idle #home h1,
+  html[lang='en'] .orbit-idle #home h1 {
+    font-size: clamp(44px, 12vw, 62px);
+    line-height: 1.25;
+    margin: 0;
+  }
+  .orbit-idle #home .search {
+    min-height: 52px;
+    margin: 3px 0 0;
+    font-size: 15px;
+  }
+  .orbit-idle #home .quick {
+    margin: 0;
+    gap: 6px;
+  }
+  .orbit-idle .lead {
+    font-size: 15px;
+  }
+  .orbit-idle .scene > .elevation {
+    margin: 29px auto 0;
+    width: min(95%, 420px);
+    align-self: center;
+    container-type: inline-size;
+  }
+  .orbit-idle .scene .field {
+    margin-top: calc(100% * 8 / 13);
+  }
+  .cover-geometry {
+    overflow: visible;
+    clip-path: inset(-22px calc(100% * 21 / 34 - 1px) -3px -23px);
+  }
+  .fibonacci .rulers text {
+    font-size: 4.4px;
+  }
+  .orbit-idle .scene .cover-geometry::before {
+    position: absolute;
+    content: '';
+    top: 0;
+    bottom: 0;
+    left: calc(100% * 13 / 34);
+    width: 1px;
+    background: var(--cover-line);
+  }
+  .home-world {
+    width: 52%;
+    left: 4%;
+    gap: 2px;
+    bottom: 103%;
+  }
+  .home-world #open-map {
+    font-size: 14px;
+  }
+  .cohort-label {
+    margin-top: 7px;
+  }
+  .home-world .cohorts button {
+    min-height: 33px;
+  }
+  html[lang='en'] #open-map i {
+    display: none;
+  }
+  .home-world .cohorts {
+    gap: 18px;
+  }
+  .orbit-idle .scene #landmarks span {
+    font-size: 12px;
+  }
+  .orbit-idle .scene #landmarks .shoulder {
+    --stem: 25px;
+  }
+  .orbit-idle .scene #landmarks .head {
+    --stem: 19px;
+  }
+  .orbit-idle .scene .figure-tools {
+    margin-top: 16px;
+  }
+  .orbit-idle .scene .figure-tools .hint {
+    display: none !important;
+  }
+  .orbit-idle .scene #ratio-toggle {
+    position: static;
+    gap: 13px;
+    justify-content: center;
+    margin: 0 auto;
+    font-size: 14px;
+  }
+  #ratio-toggle bdi:nth-of-type(2) {
+    display: none;
+  }
+  .orbit-idle #paths b {
+    font-size: clamp(15px, 4cqw, 19px);
+  }
+  .orbit-idle #paths small {
+    font-size: 9px;
+  }
+  .orbit-idle #paths {
+    gap: 10px;
+  }
+  .orbit-idle #paths button {
+    gap: 9px;
+  }
+  .orbit-idle #paths img {
+    width: 36%;
+  }
+  .orbit-idle .explore {
+    margin: 12px 0 0;
+  }
+}
+@media (max-width: 440px) {
+  .orbit-idle .quick #home-book span {
+    display: none;
+  }
+  #home-book {
+    padding-inline: 4px;
+  }
+  .orbit-idle #paths small {
+    font-size: 8px;
+  }
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+}
+@media (max-width: 360px) {
+  .orbit-idle #home .quick button {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .orbit-idle .scene #ratio-toggle {
+    gap: 8px;
+  }
+  .home-world #open-map {
+    font-size: 13px;
+    min-height: 28px;
+  }
+  .home-world .cohort-label {
+    font-size: 11px;
+    margin-top: 4px;
+  }
+  .home-world .cohorts button {
+    font-size: 12px;
+    min-height: 31px;
+  }
+  .orbit-idle .scene #landmarks .shoulder {
+    --stem: 17px;
+  }
+  .orbit-idle #paths button {
+    gap: 4px;
+  }
+  .orbit-idle #paths small {
+    display: none;
+  }
+}
+#body-view {
+  width: min(96vw, calc(94svh - 72px));
+  max-height: 96dvh;
+  padding: 15px;
+  overflow: auto;
+}
+#body-view .elevation {
+  width: 100%;
+  max-width: none;
+  margin: auto;
+}
+#body-view .field {
+  width: 100%;
+}
+#body-view #focus-body {
+  color: var(--accent);
+  border-color: currentColor;
+}
+#body-view .figure-tools {
+  gap: 8px;
+}
+#geometry {
+  gap: 14px;
+  width: min(92%, 680px);
+}
+#geometry .dialog-head {
+  margin: 0;
+}
+#geometry h2 {
+  font-size: clamp(18px, 2.2vw, 26px);
+}
+#geometry p {
+  font-size: 15px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.ratio-plate {
+  align-self: center;
+  width: 100%;
+  flex-shrink: 0;
+  max-height: 44vh;
+  direction: ltr;
+}
+.ratio-plate rect {
+  stroke: var(--line);
+  fill: var(--surface);
+  vector-effect: non-scaling-stroke;
+  stroke-width: 1;
+}
+.ratio-plate .included rect {
+  stroke: var(--teal);
+  stroke-opacity: 0.5;
+}
+.ratio-plate .newest rect {
+  fill: var(--accent-bg);
+  stroke: var(--accent);
+}
+.ratio-plate text {
+  fill: var(--muted);
+  font-family: var(--latin);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.ratio-plate .included text {
+  fill: var(--teal);
+}
+.ratio-plate .newest text {
+  fill: var(--accent);
+  font-weight: 650;
+}
+.ratio-plate path {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+#series {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 5px;
+}
+#series button {
+  text-align: center;
+  padding: 8px 0;
+  font: 550 16px/1.4 var(--latin);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+#series button:hover,
+#series [aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+.ratio-reading {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font: 550 clamp(13px, 2.2vw, 18px) var(--latin);
+  color: var(--teal);
+}
+.ratio-reading bdi {
+  color: var(--muted);
+}
+@media (max-width: 450px) {
+  #geometry {
+    padding: 16px;
+    gap: 10px;
+  }
+  #geometry p {
+    font-size: 14px;
+  }
+  #series button {
+    font-size: 14px;
+  }
+  #body-view {
+    padding: 10px;
+  }
+  #body-view .hint {
+    display: none !important;
+  }
+}

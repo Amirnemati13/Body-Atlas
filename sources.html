@@ -1,29 +1,597 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#000000"><title data-en="Body Atlas Sources">منابع اطلس بدن</title><link rel="stylesheet" href="./orbit-interface.css"><style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000;color:#dedfe0}body{min-height:100svh;background-image:linear-gradient(#a0a8b018 1px,transparent 1px),linear-gradient(90deg,#a0a8b018 1px,transparent 1px),linear-gradient(#a0a8b00d 1px,transparent 1px),linear-gradient(90deg,#a0a8b00d 1px,transparent 1px);background-size:110px 110px,110px 110px,22px 22px,22px 22px;font:400 16px/1.85 "Atlas Interface",Tahoma,sans-serif}
-main{width:min(840px,calc(100% - 44px));margin:auto;padding:8svh 0 40px}.return{display:inline-flex;align-items:center;border:1px solid #52545a;padding:3px 13px;color:#dadce0;text-decoration:none;font-size:14px}h1{font-size:clamp(28px,4vw,50px);font-weight:500;margin:28px 0 6px;color:#f1f1f1}.copy{color:#b2b5ba;margin:0 0 22px;font-size:14px}.references{border-block-start:1px solid #656975;background:#07090bed;padding:10px 20px 13px}.references ul{list-style:none;padding:0;margin:0}.references li{border-bottom:1px solid #272c33;padding:10px 0}.references a{color:#67cbc1;text-underline-offset:4px}.references a:hover,.return:hover{color:#ff7157}.references p{font-size:13px;color:#b2b4b9;margin:12px 0 0}a:focus-visible{outline:2px solid #67cbc1;outline-offset:4px}
-</style></head><body><main><a class="return" href="./" data-language-link data-en="Back to Atlas">بازگشت به اطلس</a><h1 data-en="Sources &amp; Licenses">منابع و مجوزها</h1><p class="copy" data-en="Data, map and font credits for Body Atlas">منابع داده، نقشه و قلمِ اطلس بدن</p><section class="references" aria-label="منابع داده و مجوزها" data-en-label="Data sources and licenses">
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101214" />
+    <title data-en="Sources and licenses | Body Atlas">منابع و مجوزها | اطلس بدن</title>
+    <link rel="icon" href="./atlas/mark.svg" type="image/svg+xml" />
+    <script src="./atlas/theme.js"></script>
+    <link rel="stylesheet" href="./atlas/sources.css" />
+  </head>
+  <body id="top">
+    <header class="toolbar">
+      <a class="return" href="./" data-language-link>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg>
+        <span data-en="Back to Body Atlas">بازگشت به اطلس بدن</span>
+      </a>
+      <div class="languages" role="group" aria-label="زبان" data-en-label="Language">
+        <button type="button" lang="fa" data-atlas-lang="fa" aria-pressed="true" aria-label="فارسی">
+          فا
+        </button>
+        <button type="button" lang="en" data-atlas-lang="en" aria-pressed="false" aria-label="English">
+          EN
+        </button>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        aria-label="تغییر حالت روشن و تیره"
+        data-en-label="Toggle light and dark mode"
+      >
+        <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="4" />
+          <path
+            d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"
+          />
+        </svg>
+        <svg class="moon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+        </svg>
+      </button>
+    </header>
 
-<ul>
-<li><span data-en="United States:">آمریکا:</span> <a href="https://ph.health.mil/topics/workplacehealth/ergo/Pages/Anthropometric-Database.aspx">ANSUR II</a> · <a href="https://www.cdc.gov/growthcharts/cdc-data-files.htm" data-en="CDC (Growth)">CDC (رشد)</a></li>
-<li><span data-en="Netherlands:">هلند:</span> <a href="https://dined.io.tudelft.nl/en/database/introduction">DINED 2004</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a></li>
-<li><span data-en="Japan:">ژاپن:</span> <a href="https://www.airc.aist.go.jp/dhrt/97-98/index.html">AIST 1997–98</a></li>
-<li><span data-en="Germany:">آلمان:</span> <a href="https://doi.org/10.1080/00140139.2022.2130440">BAuA</a> · <a href="https://zenodo.org/records/8042777" data-en="Reference dataset">دادهٔ مرجع</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
-<li><span data-en="Iran · 1 · 2019:">ایران · ۱ · ۲۰۱۹:</span> <a href="https://doi.org/10.18502/ijph.v48i8.2991" data-en="Article">مقاله</a></li>
-<li><span data-en="Iran · 2 · 2015 (worker sample):">ایران · ۲ · ۲۰۱۵ (نمونهٔ کارگران):</span> <a href="https://doi.org/10.1016/j.apergo.2014.10.009" data-en="Article, Table 2">مقاله، جدول ۲</a><br><span data-en="Selected published P5 and P95 values in millimetres. 3,720 workers (3,000 men, 720 women); not a representative sample of all Iranian adults. The abstract and Table 2 report different age ranges (20–60 and 20–65, respectively). Mean is not substituted for P50.">چند مقدار منتخب از صدک‌های ۵ و ۹۵، بر حسب میلی‌متر. نمونهٔ ۳٬۷۲۰ کارگر (۳٬۰۰۰ مرد و ۷۲۰ زن) نمایندهٔ همهٔ بزرگسالان ایران نیست. چکیده و عنوان جدول ۲ بازه‌های سنی متفاوتی دارند: به‌ترتیب ۲۰ تا ۶۰ و ۲۰ تا ۶۵ سال. میانگین جایگزین صدک ۵۰ نشده است.</span></li>
-</ul>
-<p class="orbit-license"><span data-en="Map:">نقشه:</span> <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a><span data-en=", public domain. Fonts: Oxanium and Changa, licensed under">، مالکیت عمومی. فونت‌ها: Oxanium و Changa، مجوز</span> <a href="./oxanium-OFL.txt" data-en="Oxanium OFL">OFL اکسانیوم</a> <span data-en="and">و</span> <a href="./changa-OFL.txt" data-en="Changa OFL">OFL چانگا</a>.</p>
-<p data-en="An independent educational atlas. These data alone do not prescribe product dimensions or meet safety requirements. Sample populations differ.">اطلس مستقل آموزشی؛ داده‌ها برای تجویز ابعاد محصول یا الزامات ایمنی کافی نیستند. دامنهٔ نمونه‌ها متفاوت است.</p>
-</section><section class="references" aria-labelledby="social-credits"><h2 id="social-credits" data-en="Sheet 10: Social data">شیت ۱۰: داده‌های اجتماعی</h2>
-<ul>
-<li><a href="https://data.worldbank.org/indicator/SI.POV.DDAY" data-en="Extreme poverty">فقر شدید</a><br><small>World Bank WDI · Poverty and Inequality Platform · CC BY 4.0</small></li>
-<li><a href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG" data-en="Consumer price inflation">تورم مصرف‌کننده</a><br><small>World Bank WDI · IMF International Financial Statistics · CC BY 4.0</small></li>
-<li><a href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5" data-en="Intentional homicides">قتل عمد</a><br><small>World Bank WDI · UN Office on Drugs and Crime · CC BY 4.0</small></li>
-<li><a href="https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS" data-en="Population ages 65 and above">جمعیت ۶۵ سال و بیشتر</a><br><small>World Bank WDI · UN Population Division · CC BY 4.0</small></li>
-<li><a href="https://data.worldbank.org/indicator/IT.NET.USER.ZS" data-en="Individuals using the Internet">استفاده از اینترنت</a><br><small>World Bank WDI · International Telecommunication Union · CC BY 4.0</small></li>
-<li><a href="https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS" data-en="Urban population">جمعیت شهری</a><br><small>World Bank WDI · UN Population Division · CC BY 4.0</small></li>
-<li><a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en" data-en="Housing overcrowding">ازدحام مسکن</a><br><small>Eurostat · EU Statistics on Income and Living Conditions (EU-SILC) · Eurostat free re-use with attribution</small></li>
-<li><a href="https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators">World Development Indicators</a> · <a href="https://pip.worldbank.org/">Poverty and Inequality Platform</a> · <a href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets" data-en="Data terms">شرایط استفاده از دادهٔ بانک جهانی</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en">Eurostat: ilc_lvho05a</a>.</li>
-</ul>
-<p data-en="Map colors use the latest available observation for each country. Move across the chart to see the year and value. These statistics do not change anthropometric measurements.">رنگ نقشه بر پایهٔ آخرین دادهٔ موجود هر کشور است. برای دیدن سال و مقدار، روی نمودار حرکت کن. این آمار اندازه‌های بدن را تغییر نمی‌دهد.</p></section>
-<section class="references"><h2 data-en="Posture references">منابع وضعیت بدن</h2><ul><li><a href="https://lni.wa.gov/safety-health/_docs/UsingCartsInHealthcare.pdf#page=16" data-en="Pushing posture reference">مرجع پوز هل‌دادن</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/3583160/" data-en="Plantar pressure reference">مرجع توزیع فشار کف‌پا</a>.</li></ul></section>
-</main><script src="./atlas-language.js"></script></body></html>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="kicker" dir="ltr" lang="en">BODY ATLAS / REFERENCES</p>
+          <h1 data-en="Sources and licenses">منابع و مجوزها</h1>
+          <p
+            data-en="The atlas brings together measurements from different populations. Check the sample and year before comparing two values."
+          >
+            اطلس اندازه‌های بدن را از پژوهش‌های مختلف گرد آورده است. پیش از مقایسهٔ دو عدد، گروه نمونه و
+            سال پژوهش را بررسی کنید.
+          </p>
+        </div>
+        <svg class="diagram" viewBox="0 0 190 124" aria-hidden="true">
+          <path
+            class="wire"
+            d="M8 6v112M182 6v112M1 12h188M1 112h188M8 12h174v100H8ZM73 12v100M73 49H8M48 12v37M48 35h25M58 35v14"
+          />
+          <path
+            class="arc"
+            d="M182 12a104 100 0 0 1-109 100A65 63 0 0 1 8 49 40 37 0 0 1 48 12a25 23 0 0 1 25 23 15 14 0 0 1-15 14"
+          />
+          <circle cx="58" cy="49" r="3" />
+          <path d="M8 8v8m-4-4h8m166 100h8m-4-4v8" />
+        </svg>
+      </div>
+
+      <div class="layout">
+        <nav aria-label="فهرست منابع" data-en-label="Contents">
+          <a href="./sources.html#population" data-language-link
+            ><b>01</b><span data-en="Body measurements">اندازه‌های بدن</span></a
+          >
+          <a href="./sources.html#design" data-language-link
+            ><b>02</b><span data-en="Design references">منابع طراحی</span></a
+          >
+          <a href="./sources.html#models" data-language-link
+            ><b>03</b><span data-en="Models and equipment">مدل‌ها و تجهیزات</span></a
+          >
+          <a href="./sources.html#social" data-language-link
+            ><b>04</b><span data-en="Social data">داده‌های اجتماعی</span></a
+          >
+          <a href="./sources.html#licenses" data-language-link
+            ><b>05</b><span data-en="Credits and licenses">پدیدآورندگان و مجوزها</span></a
+          >
+        </nav>
+
+        <div class="catalog">
+          <section id="population" aria-labelledby="population-title">
+            <h2 id="population-title">
+              <b>01</b><span data-en="Body measurements and growth">اندازه‌های بدن و رشد</span>
+            </h2>
+            <p
+              data-en="A percentile describes one measurement in a specific sample. The median for one dimension does not predict a person’s other dimensions."
+            >
+              هر صدک جایگاه یک اندازه را در گروه نمونه نشان می‌دهد. از روی میانهٔ یک اندازه نمی‌توان
+              بقیهٔ ابعاد بدن فرد را پیش‌بینی کرد.
+            </p>
+            <dl class="datasets">
+              <div>
+                <dt data-en="Iran · 2019">ایران · ۲۰۱۹</dt>
+                <dd>
+                  <a
+                    href="https://doi.org/10.18502/ijph.v48i8.2991"
+                    data-en="Saremi &amp; Kazemhaghighi, Tables 3 and 4"
+                    >صارمی و کاظم‌حقیقی، جدول‌های ۳ و ۴</a
+                  >
+                  <p
+                    data-en="Adults aged 20 to 64. Stature comes from a national survey. Other dimensions are estimates based on the RASH method and a review of 24 sources."
+                  >
+                    بزرگسالان ۲۰ تا ۶۴ ساله. پژوهشگران قد را از پایش کشوری گرفته‌اند و ابعاد دیگر را به
+                    روش RASH و با مرور ۲۴ منبع برآورد کرده‌اند.
+                  </p>
+                </dd>
+              </div>
+              <div>
+                <dt data-en="Iran · 2015">ایران · ۲۰۱۵</dt>
+                <dd>
+                  <a
+                    href="https://doi.org/10.1016/j.apergo.2014.10.009"
+                    data-en="Sadeghi et al., Table 2"
+                    >صادقی و همکاران، جدول ۲</a
+                  >
+                  <p
+                    data-en="The sample of 3,720 workers (3,000 men and 720 women) does not represent all Iranian adults. The abstract lists ages 20 to 60 and Table 2 lists ages 20 to 65. The atlas uses only the published P5 and P95 values in millimeters. The mean was excluded because it cannot substitute for P50."
+                  >
+                    نمونهٔ ۳٬۷۲۰ کارگر (۳٬۰۰۰ مرد و ۷۲۰ زن) نمایندهٔ همهٔ بزرگسالان ایران نیست. بازهٔ سنی
+                    در چکیده ۲۰ تا ۶۰ سال و در جدول ۲، ۲۰ تا ۶۵ سال است. اطلس فقط صدک‌های ۵ و ۹۵ را به
+                    میلی‌متر از جدول نقل می‌کند. میانگین را نمی‌توان جایگزین صدک ۵۰ کرد.
+                  </p>
+                </dd>
+              </div>
+              <div>
+                <dt data-en="United States">آمریکا</dt>
+                <dd>
+                  <a
+                    href="https://ph.health.mil/topics/workplacehealth/ergo/Pages/Anthropometric-Database.aspx"
+                    dir="ltr"
+                    >ANSUR II</a
+                  >
+                  <p
+                    data-en="Percentiles derived from the U.S. Army sample. No individual records are included."
+                  >
+                    صدک‌ها از داده‌های نمونهٔ ارتش آمریکا به دست آمده‌اند. اطلس اطلاعات فردی را نمایش
+                    نمی‌دهد.
+                  </p>
+                  <small dir="ltr">Gordon et al. (2015) · NATICK/TR-15/007</small>
+                  <a
+                    href="https://www.cdc.gov/growthcharts/cdc-data-files.htm"
+                    data-en="CDC 2000 growth charts"
+                    >نمودارهای رشد CDC، سال ۲۰۰۰</a
+                  >
+                  <p
+                    data-en="Selected stature percentiles by age. A child's stature alone cannot determine seat height or depth."
+                  >
+                    صدک‌های منتخب قد به تفکیک سن. قد کودک به‌تنهایی برای تعیین ارتفاع یا عمق نشیمن کافی
+                    نیست.
+                  </p>
+                </dd>
+              </div>
+              <div>
+                <dt data-en="Netherlands">هلند</dt>
+                <dd>
+                  <a href="https://dined.io.tudelft.nl/en/database/introduction" dir="ltr">DINED 2004</a>
+                  <p
+                    data-en="Selected percentiles estimated from published means and standard deviations for Dutch adults. Noncommercial use only."
+                  >
+                    اطلس صدک‌های منتخب بزرگسالان هلندی را از میانگین و انحراف معیار منتشرشده برآورد کرده
+                    است. استفاده از این داده‌ها فقط برای مقاصد غیرتجاری مجاز است.
+                  </p>
+                  <div class="links">
+                    <a
+                      href="https://research.tudelft.nl/en/datasets/dutch-adults-dined-anthropometric-database/"
+                      data-en="TU Delft citation"
+                      >شیوهٔ ارجاع دانشگاه دلفت</a
+                    >
+                    <a href="https://creativecommons.org/licenses/by-nc/4.0/" dir="ltr">CC BY-NC 4.0</a>
+                  </div>
+                </dd>
+              </div>
+              <div>
+                <dt data-en="Japan">ژاپن</dt>
+                <dd>
+                  <a href="https://www.airc.aist.go.jp/dhrt/97-98/index.html" dir="ltr">AIST 1997–98</a>
+                  <p
+                    data-en="The Tokyo sample comprises 107 women and 110 men aged 19 to 29, all students. It does not represent Japan's entire population."
+                  >
+                    نمونهٔ دانشجویان توکیو شامل ۱۰۷ زن و ۱۱۰ مرد ۱۹ تا ۲۹ ساله است. این نمونه نمایندهٔ کل
+                    جمعیت ژاپن نیست.
+                  </p>
+                  <small dir="ltr">Kouchi, Mochimaru, Iwasawa &amp; Mitani (2000)</small>
+                </dd>
+              </div>
+              <div>
+                <dt data-en="Germany">آلمان</dt>
+                <dd>
+                  <a
+                    href="https://doi.org/10.1080/00140139.2022.2130440"
+                    data-en="BAuA · Bonin et al., Table 8"
+                    >پژوهش BAuA، بونین و همکاران، جدول ۸</a
+                  >
+                  <p
+                    data-en="Body scans of 1,152 women and 1,161 men aged 28 to 67 from 2014 to 2019. The selected values are weighted against German survey data and rounded to 10 mm."
+                  >
+                    اسکن بدن ۱٬۱۵۲ زن و ۱٬۱۶۱ مرد ۲۸ تا ۶۷ ساله در سال‌های ۲۰۱۴ تا ۲۰۱۹. پژوهشگران
+                    داده‌ها را بر اساس پیمایش آلمان وزن داده‌اند و اعداد جدول را تا نزدیک‌ترین مضرب ۱۰
+                    میلی‌متر گرد کرده‌اند.
+                  </p>
+                  <div class="links">
+                    <a href="https://zenodo.org/records/8042777" data-en="Reference dataset"
+                      >مجموعه‌دادهٔ مرجع</a
+                    >
+                    <a href="https://creativecommons.org/licenses/by/4.0/" dir="ltr">CC BY 4.0</a>
+                  </div>
+                </dd>
+              </div>
+            </dl>
+          </section>
+
+          <section id="design" aria-labelledby="design-title">
+            <h2 id="design-title"><b>02</b><span data-en="Design references">منابع طراحی</span></h2>
+            <h3 data-en="Panero and Zelnik">پانرو و زلنیک</h3>
+            <p class="citation" lang="en" dir="ltr">
+              Julius Panero &amp; Martin Zelnik. <cite>Human Dimension and Interior Space</cite> (1979).
+            </p>
+            <p
+              data-en="The 12 additional sheets draw on historical examples in this book. The audit maps topics to pages in the 688-page digital edition and traces 63 new statistical rows to their separate population studies. Check current regulations for your project."
+            >
+              ۱۲ برگ تکمیلی از نمونه‌های تاریخی این کتاب استفاده می‌کنند. در گزارش بازبینی می‌توانید
+              شمارهٔ صفحهٔ هر موضوع را در نسخهٔ دیجیتال ۶۸۸ صفحه‌ای و منبع پژوهشی هر یک از ۶۳ ردیف آماری
+              تازه را پیدا کنید. ضوابط جاری پروژه را جداگانه بررسی کنید.
+            </p>
+            <a
+              class="audit"
+              href="./Panero%20-%20Sheet%20Audit.html"
+              data-en="View the sheet-by-sheet audit in Persian"
+              >مشاهدهٔ گزارش بازبینی هر برگ</a
+            >
+            <p>
+              <a class="audit" href="./panero/index.html" data-language-link
+                data-en="Search the measurements and design examples">جست‌وجوی اندازه‌های بدن و نمونه‌های طراحی کتاب</a>
+            </p>
+            <h3 data-en="Products and spaces">محصول و فضا</h3>
+            <p
+              data-en="The atlas groups topics into four levels with 2, 4, 7 and 10 categories. This navigation reflects the way products and their environments relate to one another. The following references informed that design."
+            >
+              برای مرور اطلس، موضوع‌ها در چهار سطح با ۲، ۴، ۷ و ۱۰ دسته مرتب شده‌اند. این دسته‌بندی
+              پیشنهاد طراحان اطلس است. تفکیک محصول و محیط استفاده از آن بر منابع زیر تکیه دارد.
+            </p>
+            <ul>
+              <li>
+                <a href="https://www.iso.org/standard/42885.html" dir="ltr">ISO 26800</a> ·
+                <span data-en="General ergonomics principles">اصول عمومی ارگونومی</span>
+              </li>
+              <li>
+                <a href="https://iea.cc/about/what-is-ergonomics/" dir="ltr">IEA</a> ·
+                <span data-en="Human factors and ergonomics">عوامل انسانی و ارگونومی</span>
+              </li>
+              <li>
+                <a
+                  href="https://www.who.int/docs/default-source/classification/icf/icfchecklist.pdf"
+                  dir="ltr"
+                  >WHO ICF</a
+                >
+                · <span data-en="Environmental factors">عوامل محیطی</span>
+              </li>
+              <li>
+                <a href="https://www.access-board.gov/ada/guides/chapter-4-accessible-routes/" dir="ltr"
+                  >U.S. Access Board</a
+                >
+                · <span data-en="Accessible routes">مسیرهای دسترس‌پذیر</span>
+              </li>
+              <li>
+                <a href="https://www.osha.gov/etools/computer-workstations/components" dir="ltr">OSHA</a>
+                · <span data-en="Workstation components">اجزای ایستگاه کار</span>
+              </li>
+            </ul>
+            <h3 data-en="Light and color">نور و رنگ</h3>
+            <p
+              data-en="The light lab uses CIE data and illustrative paper reflectance spectra. The contrast calculation applies to the display."
+            >
+              آزمایشگاه نور از داده‌های CIE و طیف فرضی بازتاب کاغذ استفاده می‌کند. کنتراست محاسبه‌شده
+              مربوط به نمایشگر است.
+            </p>
+            <div class="links">
+              <a href="https://doi.org/10.25039/CIE.DS.xvudnb9b" dir="ltr">CIE 1931</a>
+              <a href="https://doi.org/10.25039/CIE.DS.hjfjmt59" dir="ltr">D65</a>
+              <a href="https://doi.org/10.25039/CIE.DS.vgssnyfg" dir="ltr">LED-B1/B3</a>
+              <a href="https://creativecommons.org/licenses/by-sa/4.0/" dir="ltr">CC BY-SA 4.0</a>
+              <a href="https://fogra.org/en/information/work-tools/characterisation-data" dir="ltr"
+                >FOGRA 51/52</a
+              >
+              <a href="https://www.w3.org/TR/css-color-4/" dir="ltr">W3C Color</a>
+              <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html" dir="ltr"
+                >WCAG</a
+              >
+            </div>
+          </section>
+
+          <section id="models" aria-labelledby="models-title">
+            <h2 id="models-title">
+              <b>03</b><span data-en="Models and equipment">مدل‌ها و تجهیزات</span>
+            </h2>
+            <p
+              data-en="Manual measurements give the straight-line distance between two points on the model. Where data are available, the atlas adjusts the model's scale to the selected sample and percentile. Other dimensions follow the model's proportions."
+            >
+              اندازه‌گیری دستی فاصلهٔ مستقیم دو نقطه روی مدل را نشان می‌دهد. هر جا داده موجود باشد، اطلس
+              مقیاس مدل را با نمونه و صدک انتخابی تنظیم می‌کند. اندازه‌های دیگر تابع تناسبات مدل‌اند.
+            </p>
+            <p
+              data-en="The equipment models illustrate posture and movement. They cannot serve as manufacturing drawings, clinical advice or evidence of accessibility compliance."
+            >
+              مدل تجهیزات برای نمایش وضعیت بدن و حرکت است. از این مدل‌ها نمی‌توان به‌عنوان نقشهٔ ساخت،
+              تجویز بالینی یا مدرک رعایت ضوابط دسترس‌پذیری استفاده کرد.
+            </p>
+            <h3 data-en="Posture and movement">وضعیت بدن و حرکت</h3>
+            <div class="links">
+              <a
+                href="https://lni.wa.gov/safety-health/_docs/UsingCartsInHealthcare.pdf#page=16"
+                data-en="Pushing a cart"
+                >هل دادن چرخ‌دستی</a
+              >
+              <a href="https://pubmed.ncbi.nlm.nih.gov/3583160/" data-en="Plantar pressure distribution"
+                >توزیع فشار کف پا</a
+              >
+            </div>
+            <h3 data-en="Equipment proportions">تناسبات تجهیزات</h3>
+            <ul>
+              <li>
+                <a
+                  href="https://www.sunrisemedical.com/manual-wheelchairs/quickie/folding-wheelchairs/qxi-qx"
+                  dir="ltr"
+                  >Sunrise Medical QUICKIE QXi/QX</a
+                >
+                <p
+                  data-en="Seat width and depth of 14 to 20 inches and rear wheels of 22 to 24 inches. The example model uses a 460 × 420 mm seat and 610 mm wheels."
+                >
+                  عرض و عمق نشیمن ۱۴ تا ۲۰ اینچ و قطر چرخ عقب ۲۲ تا ۲۴ اینچ است. نشیمن مدل نمونه ۴۶۰ ×
+                  ۴۲۰ میلی‌متر و قطر چرخ آن ۶۱۰ میلی‌متر است.
+                </p>
+              </li>
+              <li>
+                <a
+                  href="https://www.sunrisemedical.com/manual-wheelchairs/quickie/folding-wheelchairs/quickie-2"
+                  dir="ltr"
+                  >QUICKIE 2</a
+                >
+                <p data-en="Front seat height adjusts from 13.5 to 22 inches.">
+                  ارتفاع لبهٔ جلوی نشیمن از ۱۳٫۵ تا ۲۲ اینچ قابل تنظیم است.
+                </p>
+              </li>
+              <li>
+                <a href="https://www.ikea.com/gb/en/p/roenninge-chair-birch-10422504/" dir="ltr"
+                  >IKEA RÖNNINGE</a
+                >
+                <p data-en="Seat height 450 mm, seat depth 410 mm and overall chair width 460 mm.">
+                  ارتفاع نشیمن ۴۵۰، عمق آن ۴۱۰ و عرض کل صندلی ۴۶۰ میلی‌متر است.
+                </p>
+              </li>
+              <li>
+                <div class="links">
+                  <a
+                    href="https://www.osha.gov/etools/computer-workstations/components/chairs"
+                    data-en="OSHA chairs"
+                    >راهنمای صندلی OSHA</a
+                  >
+                  <a
+                    href="https://www.osha.gov/etools/computer-workstations/components/desks"
+                    data-en="Desks"
+                    >میز</a
+                  >
+                  <a
+                    href="https://www.osha.gov/etools/computer-workstations/components/monitors"
+                    data-en="Monitors"
+                    >نمایشگر</a
+                  >
+                </div>
+                <p data-en="Foot support, clearance and screen position.">
+                  تکیه‌گاه پا، فضای آزاد و محل قرارگیری نمایشگر.
+                </p>
+              </li>
+              <li>
+                <a
+                  href="https://www.ccohs.ca/oshanswers/ergonomics/handtools/tooldesign.html"
+                  data-en="CCOHS hand tools"
+                  >راهنمای ابزار دستی CCOHS</a
+                >
+                <p
+                  data-en="The power-grip diameter ranges from 30 to 50 mm. The example handle is 40 mm in diameter."
+                >
+                  قطر دسته برای گرفتن با تمام دست ۳۰ تا ۵۰ میلی‌متر است. قطر دسته در مدل نمونه ۴۰
+                  میلی‌متر است.
+                </p>
+              </li>
+              <li>
+                <a
+                  href="https://www.rubbermaidcommercial.com/material-handling/utility-service-carts/brute-heavy-duty-ergo-handle-utility-carts-flat-shelf/?sku=FG454500BLA"
+                  data-en="Rubbermaid utility cart"
+                  >چرخ‌دستی رابرمید</a
+                >
+                <p data-en="Reference for the two shelves, wheels and handle.">
+                  مرجع شکل دو طبقه، چرخ‌ها و دسته.
+                </p>
+              </li>
+              <li>
+                <a
+                  href="https://www.dell.com/en-us/shop/monitors/apd/dell-24-monitor-se2426h/se2426h/-"
+                  data-en="Dell 24-inch display"
+                  >نمایشگر ۲۴ اینچی دل</a
+                >
+                <p data-en="Overall width of 539 mm.">عرض کل ۵۳۹ میلی‌متر است.</p>
+              </li>
+              <li>
+                <div class="links">
+                  <a
+                    href="https://www.access-board.gov/ada/guides/chapter-4-entrances-doors-and-gates/"
+                    data-en="U.S. Access Board doors"
+                    >راهنمای درها و ورودی‌ها</a
+                  >
+                  <a href="https://www.access-board.gov/ada/chapter/ch09/" data-en="Built-in elements"
+                    >اجزای ثابت ساختمان</a
+                  >
+                </div>
+                <p data-en="Examples of clear openings and work surface heights.">
+                  نمونه‌هایی از عرض مفید بازشو و ارتفاع سطح کار.
+                </p>
+              </li>
+              <li>
+                <a
+                  href="https://pim.bernstein.eu/Kataloge/DETECT/Complete%20Range%20Foot%20Switches_EN.pdf#page=6"
+                  dir="ltr"
+                  >BERNSTEIN</a
+                >
+                · <span data-en="Foot switch and pedal layout">شکل کلید پایی و چیدمان پدال</span>
+              </li>
+              <li>
+                <a
+                  href="https://www.rittal.com/com-en/products/PG20231215SCH101/PG20231512SCH301/PRO70743"
+                  dir="ltr"
+                  >Rittal AX</a
+                >
+                ·
+                <span data-en="Enclosure shape. The hazard illustration is schematic."
+                  >شکل محفظه در تصویر شماتیک مخاطرات</span
+                >
+              </li>
+            </ul>
+          </section>
+
+          <section id="social" aria-labelledby="social-title">
+            <h2 id="social-title"><b>04</b><span data-en="Social data">داده‌های اجتماعی</span></h2>
+            <p
+              data-en="Map colors reflect the most recent observation available in the atlas for each country. Years may differ. These indicators do not affect body measurements."
+            >
+              رنگ نقشه آخرین مقدار ثبت‌شده در اطلس را برای هر کشور نشان می‌دهد. سال داده‌ها ممکن است از
+              کشوری به کشور دیگر فرق کند. این شاخص‌ها بر اندازه‌های بدن اثری ندارند.
+            </p>
+            <h3 data-en="World Bank">بانک جهانی</h3>
+            <ul class="indicators">
+              <li>
+                <a href="https://data.worldbank.org/indicator/SI.POV.DDAY" data-en="Extreme poverty"
+                  >فقر شدید</a
+                ><small dir="ltr">Poverty and Inequality Platform</small>
+              </li>
+              <li>
+                <a
+                  href="https://data.worldbank.org/indicator/FP.CPI.TOTL.ZG"
+                  data-en="Consumer price inflation"
+                  >تورم مصرف‌کننده</a
+                ><small dir="ltr">IMF International Financial Statistics</small>
+              </li>
+              <li>
+                <a
+                  href="https://data.worldbank.org/indicator/VC.IHR.PSRC.P5"
+                  data-en="Intentional homicides"
+                  >قتل عمد</a
+                ><small dir="ltr">UN Office on Drugs and Crime</small>
+              </li>
+              <li>
+                <a
+                  href="https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS"
+                  data-en="Population ages 65 and over"
+                  >جمعیت ۶۵ ساله و بیشتر</a
+                ><small dir="ltr">UN Population Division</small>
+              </li>
+              <li>
+                <a
+                  href="https://data.worldbank.org/indicator/IT.NET.USER.ZS"
+                  data-en="Individuals using the Internet"
+                  >استفاده از اینترنت</a
+                ><small dir="ltr">International Telecommunication Union</small>
+              </li>
+              <li>
+                <a
+                  href="https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS"
+                  data-en="Urban population"
+                  >جمعیت شهری</a
+                ><small dir="ltr">UN Population Division</small>
+              </li>
+            </ul>
+            <div class="links">
+              <a
+                href="https://datacatalog.worldbank.org/search/dataset/0037712/world-development-indicators"
+                dir="ltr"
+                >World Development Indicators</a
+              >
+              <a href="https://pip.worldbank.org/" dir="ltr">Poverty and Inequality Platform</a>
+              <a
+                href="https://www.worldbank.org/ext/en/legal/terms-conditions/datasets"
+                data-en="World Bank data terms"
+                >شرایط استفاده از داده‌های بانک جهانی</a
+              >
+              <a href="https://datacatalog.worldbank.org/public-licenses#cc-by" dir="ltr">CC BY 4.0</a>
+            </div>
+            <h3 data-en="Eurostat">یورواستات</h3>
+            <a
+              href="https://ec.europa.eu/eurostat/databrowser/view/ilc_lvho05a/default/table?lang=en"
+              data-en="Housing overcrowding"
+              >ازدحام مسکن</a
+            >
+            <small dir="ltr"
+              >EU Statistics on Income and Living Conditions (EU-SILC) · ilc_lvho05a</small
+            >
+            <a
+              href="https://ec.europa.eu/eurostat/help/copyright-notice"
+              data-en="Eurostat allows reuse with attribution"
+              >استفادهٔ دوباره با ذکر منبع یورواستات</a
+            >
+          </section>
+
+          <section id="licenses" aria-labelledby="licenses-title">
+            <h2 id="licenses-title">
+              <b>05</b><span data-en="Credits and licenses">پدیدآورندگان و مجوزها</span>
+            </h2>
+            <p
+              data-en="Body Atlas is an independent, noncommercial educational project. Source providers have not endorsed this atlas. Use each dataset according to its own terms."
+            >
+              اطلس بدن پروژه‌ای آموزشی، مستقل و غیرتجاری است. تأمین‌کنندگان داده این اطلس را تأیید
+              نکرده‌اند. برای استفاده از هر مجموعه‌داده، شرایط همان منبع را بخوانید.
+            </p>
+            <ul>
+              <li>
+                <a href="https://www.naturalearthdata.com/about/terms-of-use/" dir="ltr"
+                  >Natural Earth</a
+                >
+                · <span data-en="Public domain coastline data">خطوط ساحلی در مالکیت عمومی</span>
+              </li>
+              <li>
+                <a
+                  href="https://datahelpdesk.worldbank.org/knowledgebase/articles/898590-country-api-queries"
+                  data-en="World Bank country metadata"
+                  >اطلاعات جغرافیایی بانک جهانی</a
+                >
+                ·
+                <span data-en="Map pins usually mark capital cities."
+                  >نشانگرهای نقشه معمولاً پایتخت کشورها را نشان می‌دهند.</span
+                >
+              </li>
+              <li>
+                <div class="links">
+                  <a href="./changa-OFL.txt" dir="ltr">Changa</a>
+                  <a href="./oxanium-OFL.txt" dir="ltr">Oxanium</a>
+                  <span dir="ltr">SIL Open Font License</span>
+                </div>
+              </li>
+              <li>
+                <a href="./THREE-LICENSE.txt" dir="ltr">Three.js</a> · <span dir="ltr">MIT License</span>
+              </li>
+              <li>
+                <a href="https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md" dir="ltr"
+                  >MakeHuman Community / MPFB2</a
+                >
+                · <span dir="ltr">CC0</span>
+                <p
+                  data-en="The mannequin uses a simplified version of the base mesh and rig. The AI-generated illustrations show posture and are not drawn to scale."
+                >
+                  مدل آدمک از نسخهٔ ساده‌شدهٔ شبکه و اسکلت پایه استفاده می‌کند. تصویرهای ساخته‌شده با هوش
+                  مصنوعی وضعیت بدن را نشان می‌دهند و مقیاس دقیق ندارند.
+                </p>
+              </li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <a href="./" data-language-link data-en="Back to Body Atlas">بازگشت به اطلس بدن</a>
+      <a href="./sources.html#top" data-language-link data-en="Back to top">ابتدای صفحه</a>
+    </footer>
+    <script>
+      // Resolve against the document base before the shared language script adds its query.
+      for (const link of document.querySelectorAll('[data-language-link]')) link.href = link.href;
+    </script>
+    <script src="./atlas-language.js"></script>
+  </body>
+</html>

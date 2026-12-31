@@ -1,0 +1,103 @@
+/* The hit area is an annulus so globe interactions pass through the centre. */
+.sheet-dial {
+  display: block;
+  pointer-events: none;
+  fill: none;
+  flex: none;
+  color: var(--accent);
+  border-radius: 50%;
+  user-select: none;
+  touch-action: none;
+}
+#source-dial > .sheet-dial {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+}
+.sheet-dial:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.sheet-dial .dial-track {
+  stroke: var(--line);
+  stroke-width: 3;
+}
+.sheet-dial .dial-progress {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.sheet-dial .dial-ticks {
+  stroke-width: 1.7;
+  stroke: var(--muted);
+}
+.sheet-dial .dial-marker {
+  fill: currentColor;
+}
+.sheet-dial .dial-marker circle + circle {
+  fill: var(--surface);
+}
+.sheet-dial text {
+  fill: currentColor;
+  font:
+    650 17px/1 var(--latin),
+    var(--display);
+  font-variant-numeric: tabular-nums;
+}
+@container (max-width: 400px) {
+  #source-dial .sheet-dial text {
+    font-size: 20px;
+  }
+}
+.sheet-dial .dial-touch {
+  stroke: transparent;
+  stroke-width: 24;
+  stroke-linecap: round;
+  pointer-events: stroke;
+  touch-action: none;
+  cursor: grab;
+}
+.sheet-dial:active .dial-touch {
+  cursor: grabbing;
+}
+.sheet-dial:is(:hover, :focus-visible) .dial-track {
+  stroke: var(--teal);
+}
+
+/* For guides, leave the topic buttons intact alongside a small rotary index. */
+.topic-dial-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-block: 18px 14px;
+}
+.topic-dial-group #topics {
+  min-width: 0;
+  margin-block: 0;
+}
+.topic-dial-group .sheet-dial {
+  width: clamp(62px, 6vw, 82px);
+  pointer-events: auto;
+  cursor: grab;
+}
+.topic-dial-group .sheet-dial text {
+  font-size: 40px;
+}
+.topic-dial-group .dial-ticks {
+  stroke-width: 3;
+}
+.topic-dial-group .dial-track,
+.topic-dial-group .dial-progress {
+  stroke-width: 5;
+}
+@media (max-width: 480px) {
+  .topic-dial-group {
+    gap: 9px;
+    margin-block: 12px;
+  }
+  .topic-dial-group #topics button {
+    font-size: 14px;
+    padding-inline: 8px;
+  }
+}
