@@ -6,6 +6,87 @@ const { chromium } = require('playwright');
 const base = 'http://localhost/Body-Atlas/';
 const root = path.resolve(__dirname, '..');
 
+// Verify both the mesh and the framing, including changes too small to see
+// in the default view. The browser test supplies readMotionFrame only in its
+// locally served copy of the renderer.
+async function verifyNeck(page, go) {
+  const topics = [
+    ['10A', 1, 'neckYaw'],
+    ['10A', 2, 'neckPitch'],
+    ['10A', 3, 'neckRoll'],
+    ['10B', 1, 'neckYaw'],
+    ['10B', 2, 'neckPitch'],
+    ['10B', 3, 'neckPitch'],
+    ['10B', 4, 'neckYaw'],
+  ];
+  for (const [view, topic, kind] of topics) {
+    await go('?view=' + view + '&topic=' + topic);
+    await page.waitForFunction((k) => window.paneroMotionAPI?.debug().kind === k, kind);
+    const result = await page.evaluate(async () => {
+      const slider = document.querySelector('#panero-motion-controls input');
+      const play = document.querySelector('#panero-motion-controls button');
+      const api = window.paneroMotionAPI;
+      const change = (angle) => {
+        slider.value = String(angle);
+        slider.dispatchEvent(new Event('input', { bubbles: true }));
+      };
+      const nextFrame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+      change(0);
+      const start = window.readMotionFrame();
+      const top = api.read().raw.headTop[1];
+      let bodyShift = 0,
+        headShift = 0,
+        cameraShift = 0,
+        zeroShift = 0;
+      function compare(neutral = false) {
+        const { points, camera } = window.readMotionFrame();
+        for (let i = 0; i < points.length; i += 3) {
+          const x = start.points[i],
+            y = start.points[i + 1];
+          const delta = Math.hypot(
+            points[i] - x,
+            points[i + 1] - y,
+            points[i + 2] - start.points[i + 2],
+          );
+          if (neutral) zeroShift = Math.max(zeroShift, delta);
+          if (Math.abs(x) >= 0.105 || y < top - 0.31) bodyShift = Math.max(bodyShift, delta);
+          if (y > top - 0.15) headShift = Math.max(headShift, delta);
+        }
+        camera.forEach((n, i) => {
+          cameraShift = Math.max(cameraShift, Math.abs(n - start.camera[i]));
+        });
+      }
+      for (const a of [+slider.min, +slider.min / 2, +slider.max, +slider.max / 2]) {
+        change(a);
+        compare();
+      }
+      change(0);
+      compare(true);
+      play.click();
+      await nextFrame();
+      const first = api.debug().angle;
+      for (let step = 0; step < 4; step++) {
+        await nextFrame();
+        compare();
+      }
+      play.click();
+      const paused = api.debug().angle;
+      play.click();
+      await nextFrame();
+      const resumed = api.debug().angle;
+      play.click();
+      change(0);
+      compare(true);
+      return { bodyShift, headShift, cameraShift, zeroShift, first, paused, resumed };
+    });
+    const name = view + '/' + topic + ' ' + JSON.stringify(result);
+    assert(result.bodyShift < 1e-6 && result.zeroShift < 1e-6, name);
+    assert(result.cameraShift < 1e-6 && result.headShift > 0.025, name);
+    assert(Math.abs(result.first) < 1e-6 && Math.abs(result.paused - result.resumed) < 1e-6, name);
+  }
+  console.log('Head movement isolated in all 7 neck and vision exercises, including playback');
+}
+
 async function run(fallback = false) {
   const browser = await chromium.launch({
     channel: process.env.ATLAS_BROWSER || 'chrome',
@@ -26,9 +107,35 @@ async function run(fallback = false) {
       const url = route.request().url();
       if (!url.startsWith(base)) return route.abort();
       const pathname = decodeURIComponent(new URL(url).pathname.slice(new URL(base).pathname.length));
-      const file = path.resolve(root, !pathname || pathname.endsWith('/') ? pathname + 'index.html' : pathname);
+      const file = path.resolve(
+        root,
+        !pathname || pathname.endsWith('/') ? pathname + 'index.html' : pathname,
+      );
       if (!file.startsWith(root + path.sep)) return route.abort();
       try {
+        if (pathname === 'orbit-3d.js') {
+          const source = require('node:fs').readFileSync(file, 'utf8');
+          await route.fulfill({
+            contentType: 'text/javascript',
+            body:
+              source +
+              `
+              window.readMotionFrame = () => {
+                const points = [], v = le(0,0,0);
+                Ue.model.traverse(mesh => {
+                  if (!mesh.isMesh) return;
+                  const p = mesh.geometry.attributes.position;
+                  for (let i=0; i<p.count; i++) {
+                    v.fromBufferAttribute(p,i).applyMatrix4(mesh.matrixWorld);
+                    points.push(v.x, v.y, v.z);
+                  }
+                });
+                return { points, camera: [...Ue.camera.matrixWorld.elements, ...Ue.camera.projectionMatrix.elements] };
+              };
+            `,
+          });
+          return;
+        }
         await route.fulfill({ path: file });
       } catch {
         errors.push('Missing file ' + pathname);
@@ -81,6 +188,7 @@ async function run(fallback = false) {
       console.log('Illustrations and guides work without WebGL');
       return;
     }
+    await verifyNeck(page, go);
     // The tallest reference used to crop the crown and scale the depth separately.
     await go('?view=01A&source=iran2015&p=95&sample=male&unit=mm');
     await page.waitForSelector('.atlas-3d-ready');

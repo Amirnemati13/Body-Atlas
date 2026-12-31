@@ -326,6 +326,17 @@ export function flexWeight(i, kind) {
   if (kind === 'wrist') return ease(0.653, 0.72, -x);
   if (kind === 'ankle') return x > 0 ? 1 - ease(0.035, 0.124, y) : 0;
   if (kind === 'kneeSeat' || kind === 'kneeStanding') return 1 - ease(0.436, 0.568, y);
-  if (kind.startsWith('neck')) return ease(1.4, 1.515, y);
+  if (kind.startsWith('neck')) {
+    // The bind pose has outstretched arms. Wrists and fingers share the
+    // height of the neck, so only the central column can follow the head.
+    const lateral = Math.abs(x);
+    if (lateral >= 0.1 || y <= 1.42) return 0;
+    if (y >= 1.51) return 1;
+    const shoulder = ease(0.043, 0.093, lateral) * (1 - ease(1.458, 1.505, y));
+    const neck = ease(1.42, 1.51, y) * (1 - shoulder);
+    // Blend at the nape, while keeping the chin rigid with the rest of the face.
+    const chin = ease(0.078, 0.105, rest[4 * i + 2]) * ease(1.466, 1.485, y);
+    return Math.max(neck, chin);
+  }
   return 0;
 }

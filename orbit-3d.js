@@ -1,5 +1,5 @@
 import {buildAtlasEquipment} from './atlas-equipment.js?v=contact-2';
-import {abductShoulder, bindAtlasSkin, flexWeight, jointTurn, poseAtlasModel, smoothSurface} from './atlas-anatomy.js?v=1';
+import {abductShoulder, bindAtlasSkin, flexWeight, jointTurn, poseAtlasModel, smoothSurface} from './atlas-anatomy.js?v=neck-2';
 
 function loadAtlasPose(id) {
   const original = key => V0.loadAsync(Sd + key + '.glb?v=12');

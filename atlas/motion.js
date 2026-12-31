@@ -8,7 +8,8 @@
     meta = null,
     raf = 0,
     playing = false,
-    started = 0,
+    lastFrame = null,
+    phase = null,
     mode = null,
     slider = null,
     uid = 0;
@@ -316,20 +317,27 @@
       raf = 0;
       return;
     }
-    if (!started) started = t;
-    const f = (t - started) / 5000;
-    const v = mode.min + (mode.max - mode.min) * (0.5 - 0.5 * Math.cos(2 * Math.PI * f));
+    const period = 5000;
+    if (phase === null) {
+      // Begin on the displayed angle, including after dragging or pausing.
+      const progress = (Number(slider.value) - mode.min) / (mode.max - mode.min);
+      phase = Math.acos(1 - 2 * progress) / (2 * Math.PI);
+    }
+    if (lastFrame !== null) phase = (phase + (t - lastFrame) / period) % 1;
+    lastFrame = t;
+    const v = mode.min + (mode.max - mode.min) * (0.5 - 0.5 * Math.cos(2 * Math.PI * phase));
     update(v);
     raf = requestAnimationFrame(loop);
   }
   function pause() {
     playing = false;
-    started = 0;
+    lastFrame = null;
     if (raf) cancelAnimationFrame(raf);
     raf = 0;
   }
   function clear() {
     pause();
+    phase = null;
     mode = null;
     controls.hidden = true;
     overlay.replaceChildren();
@@ -379,13 +387,13 @@
         play.textContent = tr('پخش حرکت', 'Play motion');
       } else {
         playing = true;
-        started = 0;
         raf = requestAnimationFrame(loop);
         play.textContent = tr('توقف', 'Pause');
       }
     };
     range.oninput = () => {
       pause();
+      phase = null;
       play.textContent = tr('پخش حرکت', 'Play motion');
       update(Number(range.value));
     };
