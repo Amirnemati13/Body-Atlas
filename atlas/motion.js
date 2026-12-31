@@ -11,8 +11,7 @@
     lastFrame = null,
     phase = null,
     mode = null,
-    slider = null,
-    uid = 0;
+    slider = null;
   const supplemental = document.createElement('details');
   supplemental.id = 'panero-context-detail';
   supplemental.hidden = true;
@@ -343,6 +342,17 @@
     overlay.replaceChildren();
     window.paneroMotionAPI?.reset();
   }
+  function activatePose() {
+    if (!mode || mode.ready) return;
+    const api = window.paneroMotionAPI;
+    const pose = api?.read();
+    if (pose?.id !== mode.pose || pose.code !== last?.code) return;
+    mode.ready = true;
+    api.camera(mode.view);
+    slider.disabled = false;
+    controls.querySelector('button').disabled = false;
+    update(Number(slider.value));
+  }
   function render() {
     if (!last) return;
     const c = last.code;
@@ -368,6 +378,7 @@
     title.textContent = tr(...mode.title);
     const range = document.createElement('input');
     range.type = 'range';
+    range.disabled = true;
     range.min = m.min;
     range.max = m.max;
     range.step = 1;
@@ -380,6 +391,7 @@
     output.dir = 'ltr';
     const play = document.createElement('button');
     play.type = 'button';
+    play.disabled = true;
     play.textContent = tr('پخش حرکت', 'Play motion');
     play.onclick = () => {
       if (playing) {
@@ -400,17 +412,8 @@
     const foot = document.createElement('small');
     foot.textContent = motionNote();
     controls.append(title, range, output, play, foot);
-    const request = ++uid;
-    let count = 0;
-    const ready = () => {
-      if (request !== uid || !mode) return;
-      const d = window.paneroMotionAPI?.read();
-      if (d?.id === m.pose && d.code === c) {
-        window.paneroMotionAPI.camera(m.view);
-        update(Number(slider?.value ?? m.init));
-      } else if (count++ < 30) setTimeout(ready, 160);
-    };
-    setTimeout(ready, 220);
+    // A switch between two exercises can reuse the already-loaded pose.
+    requestAnimationFrame(activatePose);
   }
   window.addEventListener('atlas:sheet', (e) => {
     last = e.detail;
@@ -455,6 +458,11 @@
     if (mode && slider && !playing) redraw(Number(slider.value));
   }
   const canvas = document.getElementById('atlas-3d-canvas');
+  // An uncached model can arrive long after the controls have been built.
+  new MutationObserver(activatePose).observe(canvas, {
+    attributes: true,
+    attributeFilter: ['data-atlas-pose-id'],
+  });
   new MutationObserver(reproject).observe(canvas, {
     attributes: true,
     attributeFilter: ['data-orbit-yaw', 'data-orbit-tilt', 'data-orbit-zoom'],
