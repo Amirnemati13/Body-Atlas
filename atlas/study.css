@@ -367,10 +367,10 @@ body:not(.orbit-idle) .fig {
   width: 100%;
   height: 100%;
   display: block;
-  filter: brightness(1.75);
+  filter: brightness(1.33);
 }
 [data-theme='light'] .atlas-3d-canvas canvas {
-  filter: brightness(1.35);
+  filter: brightness(1.04);
 }
 #atlas-3d-toolbar {
   justify-content: center;

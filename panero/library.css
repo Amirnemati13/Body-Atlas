@@ -46,9 +46,13 @@ h1 {
   letter-spacing: -0.02em;
 }
 .draft {
-  width: 280px;
+  width: clamp(295px, 29vw, 380px);
+  overflow: hidden;
   margin-inline-end: 2%;
   flex: none;
+}
+[data-theme='light'] .draft image {
+  filter: brightness(0.78) contrast(1.12);
 }
 #overview,
 #condition,
@@ -379,8 +383,13 @@ footer p {
   }
   .intro {
     padding-block: 20px;
+    gap: 12px;
+    flex-wrap: wrap;
   }
-  .draft,
+  .draft {
+    width: min(225px, 72vw);
+    margin-inline: auto;
+  }
   #results {
     display: none;
   }

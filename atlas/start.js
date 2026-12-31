@@ -13,7 +13,7 @@ function supports3D() {
 
 if (supports3D()) {
   try {
-    await import('../orbit-3d.js?v=dimension-5');
+    await import('../orbit-3d.js?v=anatomy-1');
   } catch (error) {
     console.warn('Using illustrations because the model viewer was unavailable.', error);
   }

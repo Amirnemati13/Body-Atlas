@@ -475,10 +475,10 @@ kbd {
   touch-action: none;
 }
 .atlas-vit-orbit canvas {
-  filter: brightness(1.85) contrast(1.08);
+  filter: brightness(1.43) contrast(1.05);
 }
 [data-theme='light'] .atlas-vit-orbit canvas {
-  filter: brightness(1.48);
+  filter: brightness(1.08);
 }
 .atlas-vit-orbit:active {
   cursor: grabbing;

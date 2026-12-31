@@ -81,6 +81,39 @@ async function run(fallback = false) {
       console.log('Illustrations and guides work without WebGL');
       return;
     }
+    // The tallest reference used to crop the crown and scale the depth separately.
+    await go('?view=01A&source=iran2015&p=95&sample=male&unit=mm');
+    await page.waitForSelector('.atlas-3d-ready');
+    const fitted = await page.evaluate(() => window.atlasManualDimension.debug());
+    assert.equal(new Set(fitted.calibration.factors).size, 1);
+    assert.equal(Math.round(1000 * (fitted.box[1][1] - fitted.box[0][1])), 1843);
+    const poseCheck = await page.evaluate(async () => {
+      const api = window.paneroMotionAPI;
+      const manifest = await (await fetch('atlas-poses-3d/manifest.json')).json();
+      const poses = Object.keys(manifest.entries).sort();
+      const seen = [];
+      for (const id of [...poses, '22', '01']) {
+        await api.pose(id);
+        const frame = api.debug().box;
+        if (!frame?.flat().every(Number.isFinite) || api.read()?.id !== id) continue;
+        if (['21', '22', '23'].includes(id)) {
+          const p = api.read().raw;
+          if (Math.abs(p['hip.L'][1] - p['knee.L'][1]) > 0.035) continue;
+        }
+        seen.push(id);
+      }
+      const widths = [0, 40, 90].map((angle) => {
+        api.apply('shoulder', angle);
+        const [min, max] = api.debug().box;
+        return max[0] - min[0];
+      });
+      api.reset();
+      return { seen, expected: [...poses, '22', '01'], widths };
+    });
+    assert.deepEqual(poseCheck.seen, poseCheck.expected);
+    const [down, halfway, raised] = poseCheck.widths;
+    assert(down < halfway && halfway < raised && raised > 1.7);
+    await go();
     await page.waitForSelector('#landmarks .head');
     await click('#focus-body');
     await page.waitForSelector('#body-view[open] canvas');
