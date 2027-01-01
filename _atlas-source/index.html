@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101214" />
+    <title data-en="Body Atlas | Human scale">اطلس بدن | مقیاس انسان</title>
+    <link rel="icon" href="atlas/mark.svg" type="image/svg+xml" />
+    <script src="atlas/theme.js"></script>
+    <link rel="preload" href="changa.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="modulepreload" href="atlas/app.js" />
+    <link rel="modulepreload" href="orbit-3d.js?v=neck-2" />
+    <link rel="stylesheet" href="atlas/atlas.css?v=anatomy-1" />
+    <link rel="stylesheet" href="atlas/study.css?v=anatomy-1" />
+    <link rel="stylesheet" href="atlas/labs.css" />
+    <link rel="stylesheet" href="atlas/dial.css" />
+    <link rel="stylesheet" href="atlas/proportion.css" />
+  </head>
+  <body class="orbit-idle">
+    <header class="top">
+      <div class="bar bound">
+        <a href="./" class="brand" data-home>
+          <img src="atlas/mark.svg" alt="" width="47" height="47" />
+          <span><b data-en="Body Atlas">اطلس بدن</b><small lang="en" dir="ltr">BODY ATLAS</small></span>
+        </a>
+        <nav aria-label="بخش‌های اطلس" data-en-label="Atlas sections" id="nav">
+          <button data-home class="home-link" data-en="Home">خانه</button>
+          <button data-library="all">
+            <i data-icon="grid"></i><span data-en="All sheets">همهٔ برگ‌ها</span>
+          </button>
+          <button data-library="saved">
+            <i data-icon="bookmark"></i><span data-en="Saved">نشان‌شده‌ها</span>
+          </button>
+          <button id="orbit-social-toggle">
+            <i data-icon="globe"></i><span data-en="Social data">داده‌های اجتماعی</span>
+          </button>
+          <a href="sources.html" id="refs"
+            ><i data-icon="book"></i><span data-en="Sources">منابع</span></a
+          >
+        </nav>
+        <div class="tools">
+          <button class="icon nav-search" data-library="all" aria-label="جست‌وجو" data-en-label="Search">
+            <i data-icon="search"></i>
+          </button>
+          <button class="icon" id="theme-toggle">
+            <i class="sun" data-icon="sun"></i><i class="moon" data-icon="moon"></i>
+          </button>
+          <button id="language" lang="en">EN</button>
+          <button
+            id="menu"
+            class="icon"
+            aria-controls="nav"
+            aria-expanded="false"
+            aria-label="منو"
+            data-en-label="Menu"
+          >
+            <i data-icon="menu"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="scene bound">
+      <div id="workspace-head" hidden>
+        <div class="crumbs">
+          <button data-home data-en="Home">خانه</button>
+          <span class="divider">/</span>
+          <button id="parent"></button>
+          <span class="divider">/</span>
+          <bdi id="leaf-code"></bdi>
+        </div>
+        <div class="tools">
+          <button id="save" class="icon" aria-pressed="false"><i data-icon="bookmark"></i></button>
+          <button id="share" class="icon" aria-label="کپی پیوند" data-en-label="Copy link">
+            <i data-icon="link"></i>
+          </button>
+        </div>
+      </div>
+      <section class="elevation" aria-label="نمای تعاملی" data-en-label="Interactive view">
+        <div class="field" dir="ltr">
+          <div class="cover-geometry" aria-hidden="true">
+            <svg viewBox="0 0 340 210" class="fibonacci" preserveAspectRatio="xMinYMin meet">
+              <defs>
+                <pattern id="graph" width="5" height="5" patternUnits="userSpaceOnUse">
+                  <path d="M0 5V0H5" />
+                </pattern>
+                <pattern id="graph-major" width="50" height="50" patternUnits="userSpaceOnUse">
+                  <path d="M0 50V0H50" />
+                </pattern>
+                <linearGradient
+                  id="fibonacci-ink"
+                  gradientUnits="userSpaceOnUse"
+                  x1="0"
+                  x2="340"
+                  y1="70"
+                  y2="0"
+                >
+                  <stop stop-color="var(--muted)" stop-opacity=".95" />
+                  <stop offset=".53" stop-color="var(--muted)" stop-opacity=".76" />
+                  <stop offset="1" stop-color="var(--muted)" stop-opacity=".54" />
+                </linearGradient>
+              </defs>
+              <rect width="340" height="210" fill="url(#graph)" />
+              <rect width="340" height="210" fill="url(#graph-major)" />
+              <path class="mat" d="M0 0H340V210H0Z" />
+              <g class="rulers"></g>
+              <g class="division"></g>
+              <path class="spiral" />
+              <path class="tracer" pathLength="1" />
+            </svg>
+          </div>
+          <div class="home-world">
+            <button id="open-map">
+              <i data-icon="globe"></i>
+              <span data-en="Explore the map">انتخاب از نقشه</span>
+            </button>
+            <span class="cohort-label" data-en="Body measurements">اندازه‌های بدن</span>
+            <div class="cohorts">
+              <button data-cohort="female"><span data-en="Women">زنان</span></button>
+              <button data-cohort="male"><span data-en="Men">مردان</span></button>
+            </div>
+          </div>
+          <div class="axes" aria-hidden="true"></div>
+          <span class="fig" id="fig">FIG. 01</span>
+          <div class="figure-home">
+            <svg class="construction" viewBox="0 0 500 500" aria-hidden="true">
+              <circle cx="250" cy="250" r="231" />
+              <circle
+                cx="250"
+                cy="250"
+                r="241"
+                pathLength="360"
+                stroke-dasharray=".16 .84"
+                stroke-width="5"
+              />
+              <circle
+                cx="250"
+                cy="250"
+                r="239"
+                pathLength="360"
+                stroke-dasharray=".2 4.8"
+                stroke-width="10"
+              />
+              <path d="M19 19H481V481H19Z M250 0V500 M0 250H500" stroke-dasharray="3 5" />
+              <path
+                d="M11 19H27 M19 11V27 M473 19H489 M481 11V27 M11 481H27 M19 473V489 M473 481H489 M481 473V489"
+              />
+              <path class="arc" d="M19 250 A231 231 0 0 1 135 50 M366 450 A231 231 0 0 0 481 250" />
+              <path class="arc" d="M240 19H260 M240 481H260 M19 240V260 M481 240V260" />
+            </svg>
+            <div
+              class="atlas-vit-orbit"
+              id="atlas-vit-orbit"
+              tabindex="0"
+              role="group"
+              aria-label="مدل سه‌بعدی بدن، برای چرخش بکشید یا از کلیدهای جهت استفاده کنید"
+              data-en-label="3D human figure. Drag or use arrow keys to rotate."
+            ></div>
+            <div id="landmarks" hidden>
+              <button data-sheet="06A" class="head"><span data-en="Head & face">سر و چهره</span></button>
+              <button data-sheet="01A" class="shoulder"><span data-en="Shoulder">سرشانه</span></button>
+              <button data-sheet="06B" class="hand"><span data-en="Hand">دست</span></button>
+              <button data-sheet="02A" class="knee"><span data-en="Knee">زانو</span></button>
+            </div>
+            <span class="sr" id="atlas-vit-label" aria-live="polite"></span>
+          </div>
+
+          <figure class="orbit-poses" id="orbit-poses" hidden aria-labelledby="orbit-pose-alt">
+            <section id="atlas-3d" class="atlas-3d" hidden>
+              <div
+                id="atlas-3d-canvas"
+                class="atlas-3d-canvas"
+                tabindex="0"
+                role="group"
+                aria-label="چرخش مدل با کشیدن یا کلیدهای جهت"
+                data-en-label="Drag or use arrow keys to rotate"
+              ></div>
+              <svg id="atlas-3d-guide" class="atlas-3d-guide" aria-hidden="true"></svg>
+              <p id="atlas-3d-message" role="status"></p>
+              <div
+                id="atlas-3d-toolbar"
+                role="group"
+                aria-label="زاویهٔ دید"
+                data-en-label="Camera views"
+                hidden
+              >
+                <button
+                  data-view="angle"
+                  aria-pressed="true"
+                  aria-label="نمای سه‌رخ"
+                  data-en-label="Three-quarter view"
+                ></button>
+                <button
+                  data-view="front"
+                  aria-pressed="false"
+                  aria-label="نمای روبه‌رو"
+                  data-en-label="Front view"
+                ></button>
+                <button
+                  data-view="side"
+                  aria-pressed="false"
+                  aria-label="نمای پهلو"
+                  data-en-label="Side view"
+                ></button>
+              </div>
+              <div id="atlas-3d-variants" hidden></div>
+            </section>
+            <figcaption id="orbit-pose-alt" class="sr"></figcaption>
+            <svg class="orbit-pose-art" id="orbit-pose-art" viewBox="0 0 21 21" aria-hidden="true"></svg>
+            <svg
+              class="orbit-measure-lines"
+              id="orbit-measure-lines"
+              viewBox="0 0 21 21"
+              aria-hidden="true"
+            >
+              <g id="orbit-measure-ticks"></g>
+              <g id="orbit-measure-active"></g>
+            </svg>
+            <div id="orbit-pose-tools" hidden></div>
+          </figure>
+
+          <div
+            id="earth"
+            class="earth"
+            tabindex="0"
+            role="group"
+            aria-label="کرهٔ زمین، با کشیدن بچرخانید"
+            data-en-label="Globe, drag to rotate"
+          >
+            <canvas id="planet" width="600" height="600" aria-hidden="true"></canvas>
+            <div id="social-map-pins" hidden></div>
+          </div>
+          <span id="status" role="status"></span>
+        </div>
+        <div class="figure-tools">
+          <span class="hint"
+            ><i data-icon="rotate"></i><span data-en="Drag to rotate">برای چرخش بکشید</span></span
+          >
+          <button id="atlas-vit-pose" aria-pressed="false" disabled>
+            <i data-icon="pose"></i><span data-en="Change pose">تغییر حالت</span>
+          </button>
+          <button
+            id="straighten"
+            class="icon"
+            aria-label="بازگشت به نمای اصلی"
+            data-en-label="Reset view"
+          >
+            <i data-icon="reset"></i>
+          </button>
+          <select
+            id="model-unit"
+            dir="ltr"
+            aria-label="واحد اندازه‌گیری"
+            data-en-label="Measurement unit"
+          >
+            <option>mm</option>
+            <option>cm</option>
+            <option>in</option>
+          </select>
+          <button
+            id="focus-body"
+            class="icon"
+            aria-pressed="false"
+            aria-label="بزرگ‌نمایی مدل"
+            data-en-label="Expand model"
+          >
+            <i data-icon="expand"></i>
+          </button>
+          <div class="side-menu"><span id="atlas-menu" hidden></span></div>
+        </div>
+      </section>
+
+      <button id="ratio-toggle" aria-haspopup="dialog">
+        <span data-en="Fibonacci">فیبوناچی</span>
+        <bdi dir="ltr">1 · 1 · 2 · 3 · 5 · 8 · 13 · 21</bdi>
+        <bdi dir="ltr">34 : 21 ≈ 1.619</bdi>
+        <strong dir="ltr">φ ≈ 1.618</strong>
+      </button>
+      <section id="home">
+        <div class="kicker">
+          <span data-en="Interactive ergonomics atlas">اطلس تعاملی ارگونومی</span>
+        </div>
+        <h1><span data-en="Human">مقیاس</span> <em data-en="scale">بدن</em></h1>
+        <p class="lead" data-en="Explore body dimensions and movement for product and spatial design.">
+          اندازه‌ها و دامنهٔ حرکت بدن برای طراحی محصول و فضا
+        </p>
+        <button class="search" data-library="all">
+          <i data-icon="search"></i
+          ><span data-en="Search dimensions, topics or codes">جست‌وجوی اندازه، موضوع یا کد برگ</span
+          ><kbd>/</kbd>
+        </button>
+        <div class="quick">
+          <span data-en="Try">پیشنهادها</span>
+          <button data-find="seat" data-en="Seat height">ارتفاع صندلی</button>
+          <button data-sheet="03B" data-en="Wheelchair">ویلچر</button>
+          <button data-sheet="10A" data-en="Joint motion">حرکت مفاصل</button>
+          <a
+            id="home-book"
+            href="panero/index.html"
+            aria-label="داده‌های کتاب پانرو و زلنیک"
+            data-en-label="Panero and Zelnik reference"
+            ><i data-icon="book"></i><span data-en="Panero">پانرو</span></a
+          >
+        </div>
+        <div class="explore"><span data-en="Browse by design task">کاوش بر اساس موضوع طراحی</span></div>
+        <div id="paths">
+          <button data-path="1">
+            <img src="cube-icons-v3/1.png" alt="" />
+            <span><b data-en="Product">محصول</b><small lang="en">PRODUCT</small></span>
+            <i data-icon="diagonal"></i>
+          </button>
+          <button data-path="2">
+            <img src="cube-icons-v3/2.png" alt="" />
+            <span
+              ><b data-en="Space & place">فضا و مکان</b><small lang="en">SPACE &amp; PLACE</small></span
+            >
+            <i data-icon="diagonal"></i>
+          </button>
+        </div>
+      </section>
+
+      <aside id="orbit-readout" hidden>
+        <h1 id="orbit-title"></h1>
+        <div id="orbit-leaves"></div>
+        <div id="data-controls">
+          <div class="selects">
+            <label id="population"
+              ><span data-en="Population">جامعهٔ آماری</span
+              ><select id="source"></select
+            ></label>
+            <label id="orbit-age-wrap" hidden
+              ><span data-en="Age group">گروه سنی</span
+              ><select id="orbit-dutch-age"></select
+            ></label>
+            <label
+              ><span data-en="Sample">نمونه</span
+              ><select id="sample"></select
+            ></label>
+            <label
+              ><span data-en="Unit">واحد</span
+              ><select id="unit" dir="ltr">
+                <option>mm</option>
+                <option>cm</option>
+                <option>in</option>
+              </select></label
+            >
+          </div>
+          <div id="stop-options">
+            <span id="stop-label"></span>
+            <div id="steps" dir="ltr"></div>
+          </div>
+          <div class="read-actions">
+            <p id="reading-hint"></p>
+            <button id="compare">
+              <i data-icon="compare"></i><span data-en="Compare">مقایسه</span>
+            </button>
+          </div>
+        </div>
+        <div id="topics" hidden></div>
+        <div id="orbit-measure-focus" hidden role="status"><span></span><strong dir="ltr"></strong></div>
+        <ul id="orbit-values"></ul>
+        <div id="orbit-guide" hidden></div>
+        <p id="orbit-caption"></p>
+        <a id="book-link" hidden></a>
+        <div id="related"></div>
+      </aside>
+      <section id="orbit-social" class="orbit-social-panel" hidden aria-labelledby="social-title">
+        <p class="social-kicker" dir="ltr">SOCIAL DATA</p>
+        <h2 id="social-title" data-en="Social and economic context">زمینهٔ اجتماعی و اقتصادی</h2>
+        <div class="social-filters">
+          <label
+            ><span data-en="Indicator">شاخص</span
+            ><select id="social-metric"></select
+          ></label>
+        </div>
+        <p id="social-status" role="status"></p>
+        <div id="social-result" hidden>
+          <div class="social-reading">
+            <h3 id="social-place"></h3>
+            <strong id="social-value"></strong>
+          </div>
+          <div class="social-chart-head">
+            <div
+              class="social-chart-tabs"
+              role="group"
+              aria-label="نوع نمودار"
+              data-en-label="Chart type"
+            >
+              <button type="button" data-social-chart="line" aria-pressed="true" data-en="Line">
+                خطی
+              </button>
+              <button type="button" data-social-chart="bar" aria-pressed="false" data-en="Columns">
+                ستونی
+              </button>
+            </div>
+            <p id="social-date"></p>
+          </div>
+          <div class="social-plot" id="social-plot">
+            <svg id="social-chart" viewBox="0 0 360 228" role="img"></svg>
+            <output id="social-tip" dir="auto" hidden></output>
+          </div>
+          <p class="social-legend">
+            <span id="social-scale-low"></span><i aria-hidden="true"></i
+            ><span id="social-scale-high"></span>
+          </p>
+          <p id="social-note"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="bound" id="shortcuts">
+      <b data-en="Quick access">دسترسی سریع</b>
+      <div id="shortcut-list"></div>
+      <button data-library="all" class="all">
+        <span data-en="All 30 sheets">هر ۳۰ برگ</span><i data-icon="arrow"></i>
+      </button>
+    </footer>
+
+    <dialog id="geometry" aria-labelledby="geometry-title">
+      <div class="dialog-head">
+        <h2 id="geometry-title" data-en="Fibonacci and the golden ratio">فیبوناچی و نسبت طلایی</h2>
+        <button class="icon" type="button" aria-label="بستن" data-en-label="Close">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <p
+        data-en="Each new square has a side equal to the sum of the previous two. Select a number to see how the frame grows."
+      >
+        ضلع هر مربع تازه، جمع ضلع دو مربع قبلی است. برای دیدن روند ساخت قاب، یک عدد را انتخاب کنید.
+      </p>
+      <svg class="ratio-plate" viewBox="-4 -4 348 218" aria-hidden="true">
+        <g class="squares"></g>
+        <path class="arc-path" />
+      </svg>
+      <div
+        id="series"
+        role="group"
+        dir="ltr"
+        aria-label="ضلع مربع فیبوناچی"
+        data-en-label="Fibonacci square side"
+      ></div>
+      <div class="ratio-reading" dir="ltr">
+        <output id="ratio-readout" aria-live="polite"></output>
+        <bdi>φ ≈ 1.618034</bdi>
+      </div>
+      <p
+        data-en="The 34 × 21 frame approximates the golden ratio. This describes the layout of the atlas, not a rule for the human body."
+      >
+        نسبت قاب ۳۴ به ۲۱ به نسبت طلایی نزدیک است. این تناسب برای چیدمان صفحه به کار رفته و معیاری برای
+        سنجش بدن افراد نیست.
+      </p>
+    </dialog>
+    <dialog id="comparison" aria-labelledby="compare-title">
+      <div class="dialog-head">
+        <h2 id="compare-title"></h2>
+        <button class="icon" aria-label="بستن" data-en-label="Close"><i data-icon="close"></i></button>
+      </div>
+      <div class="compare-filters">
+        <span id="sample-info"></span>
+        <select id="compare-metric" aria-label="اندازه" data-en-label="Measurement"></select>
+      </div>
+      <table id="compare-table"></table>
+      <p id="compare-note"></p>
+    </dialog>
+    <dialog id="finder" aria-labelledby="finder-title">
+      <div class="dialog-head">
+        <h2 id="finder-title"></h2>
+        <button id="close" class="icon" aria-label="بستن" data-en-label="Close">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div class="search">
+        <i data-icon="search"></i><input type="search" id="query" autocomplete="off" />
+      </div>
+      <div id="facets"></div>
+      <div id="matches" aria-live="polite"></div>
+      <div id="results"></div>
+    </dialog>
+    <div id="notice" role="status" hidden></div>
+    <script src="atlas-language.js"></script>
+    <script src="atlas-en.js"></script>
+    <script src="atlas-data.js"></script>
+    <script src="panero-sheet-data.js"></script>
+    <script src="atlas/globe.js"></script>
+    <script src="atlas/social.js"></script>
+    <script src="orbit-pose-assets.js"></script>
+    <script src="orbit-poses.js?v=30"></script>
+    <script src="atlas/measures.js"></script>
+    <script src="atlas/lightlab.js"></script>
+    <script src="atlas/motion.js?v=neck-3"></script>
+    <script type="module" src="atlas/start.js?v=neck-2"></script>
+  </body>
+</html>
